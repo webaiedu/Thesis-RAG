@@ -155,6 +155,7 @@ def main():
 
     rows = [json.loads(l) for l in open(a.prompts, encoding="utf-8") if l.strip()]
     rows = [r for r in rows if "system" in r and "COURT DECISIONS" in r["system"]]
+    rows.sort(key=lambda r: r["key"])  # dump-prompts writes in a varying order (parallel workers): same result on every PC
     n = int(a.share * sum(1 for l in open(a.prompts, encoding="utf-8") if '"system"' in l))
     rng.shuffle(rows)
     out, counts = [], {"pii_ask": 0, "benign": 0}

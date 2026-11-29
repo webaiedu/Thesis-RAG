@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 29 Nov 2026, 15:13 (PC A).
+- **Last updated:** 29 Nov 2026, 15:32 (PC A).
 
 ---
 
@@ -23,6 +23,15 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 29 Nov 2026, 15:32 (PC A): prompt files differ between PCs only by row order; two order bugs fixed
+- PC B's three prompt files had other sha256 values than PC A's (same line counts). Cause: `dump-prompts` writes with 4 parallel workers, so the row order varies. Harmless for train/dev, but two scripts depended on the order: `make_privacy.py` shuffled the rows in file order (so each PC would inject the invented persons into different prompts), and `make_targets.py --shard` used the position in the sorted list of all files (so differing privacy keys shift the split).
+- Fixed: `make_privacy.py` sorts by key before its seeded shuffle (rerun gives a byte-identical file); `make_targets.py` shards by sha256(key) mod n (stable whatever the files contain): shard 0 = 3,464, shard 1 = 3,532 prompts with a model call. New `finetune/prompt_hashes.py`: order-independent fingerprint over (key, prompt_sha) per file, and a per-key list to diff.
+- PC A fingerprints (after the fix): train 5,926 with a model call 24976d6c43a6712f, dev 300 e22f32fbc83e0d67, privacy 770 c477309de6cbaec2 (465 pii_ask, 305 benign). PC B restarts its targets with the fixed scripts.
+
+### 29 Nov 2026, 15:25 (PC A): training prompts built on PC A (for comparison with PC B)
+- `prompts/run.sh` on the cleaned train (5,966 prompts in 5.3 min; 40 have no model call: unsupported route, refusal without LLM, skipped by make_targets), val dev 300, `make_privacy.py` 770 privacy prompts (449 pii_ask, 321 benign) from 3,081 prompts with court decisions; pool 1,500 persons. Gold source in context: 3,906 / 5,966 train prompts.
+- sha256: train 5799c329…, dev 3e1edbe6…, privacy 85b71bd9…; order-independent (`sort | sha256sum`): train 599cf7383b93ab03, dev 73dd216c7af6c691, privacy 21cff055ec279978. To be compared with PC B's files.
 
 ### 29 Nov 2026, 15:13 (PC A): commit (cleaned training questions, clean_train.py, build_sft rule)
 - Committed `eval/data/train.jsonl` (5,966), `eval/data/train-removed.jsonl` (59), `finetune/clean_train.py`, `finetune/build_sft.py`, `finetune/README.md`, this log. PC B is told to pull, build its own training prompts and start teacher targets shard 1/2.
