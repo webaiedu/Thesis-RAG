@@ -1,0 +1,15 @@
+# Install torch first (setup_env.sh: torch==2.14.1 from the cu130 index), then this file.
+transformers==5.23.0      # same version as retrieval/.venv
+peft
+accelerate
+safetensors
+sentencepiece
+protobuf
+huggingface_hub
+bitsandbytes              # 4-bit QLoRA for the 80B (160 GB in bf16 does not fit 128 GB)
+flash-linear-attention    # fast Gated DeltaNet kernels for Qwen3-Next (pure Triton)
+numpy
+scipy                     # paired tests (stats.py)
+pandas
+sentence-transformers==6.3.0   # same as retrieval/.venv; bge-m3 fine-tune (train_embed.py)
+datasets

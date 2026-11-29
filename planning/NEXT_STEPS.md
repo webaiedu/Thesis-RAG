@@ -1,8 +1,24 @@
+# Update 29 Nov 2026 (PC A): fine-tune ALL three models, start now
+
+**Team decisions (29 Nov):** fine-tune **all three** models (not only the best), with **one recipe**, in **one round that includes the privacy examples**; after fine-tuning run **E1, E2, E3 at all 9 settings** and N1 at the 3 N0 settings (may be reduced later); store **paired before/after tests** (t-test, Wilcoxon, CIs, effect sizes; `eval/stats.py`) to show whether fine-tuning was worth it. The base-model comparison under three judges (humans, Claude, 80B) is unchanged and still waits until the user says the human scoring is finished; fine-tuning no longer waits for it. Runbook: **`finetune/README.md`**.
+
+**Built on 29 Nov (PC A):** `finetune/` (prompt builder on the real `ChatService`, checked 360 / 360 identical to B0's sources; privacy examples from a train identity pool; teacher targets with automatic checks; SFT assembly with leakage checks; LoRA/QLoRA training; shard-wise merge; GGUF export; bge-m3 fine-tune), `eval/stats.py`. Base weights downloading on PC A (pinned revisions).
+
+## Plan from 29 Nov
+| When | PC A | PC B |
+|---|---|---|
+| 29 Nov | 80B B0 file judging (done ~11:30), then Gemma N0 (~2.5 h), then 80B N0 (~5 h, continues 30 Nov) via `n0chain.sh`; fine-tuning code + env | **train questions** `make_questions.py --split train --per-domain 400` with its 80B (~4 h); then (after PC A's push) `finetune/setup_env.sh` + `download_bases.sh gemma 30b` |
+| 30 Nov | finish 80B N0 (~12:15); build prompts + privacy examples from `train.jsonl`; teacher targets shard 0/2 | teacher targets shard 1/2 (its 80B) |
+| 1 Dec | build SFT data; 80B `--inspect` + smoke test, then 80B training (QLoRA, 8–15 h) | Gemma training (1–3 h), then 30B (4–8 h) |
+| from ~3 Dec | export + after-runs (E1/E2/E3 9 settings, N1) + judging, both PCs (~106 machine-hours) | |
+| any time | team: test-set recheck (needed before the after-runs), human scoring | |
+
+---
 # Where to start next (handoff, 26 Nov 2026 → 29 Nov; TWO PCs; no work on 27–28 Nov)
 
 **Project name:** the thesis project and chatbot are **AinSutro** (formerly Ainkhoj). The human scoring page is the **AinSutro Scoring Page** (one main link, on PC A only). **The system-prompt name stays "Ainkhoj" until the whole benchmark (before and after fine-tuning) is finished** (`backend/src/bot.config.ts`, `eval/make_questions.py` unchanged). Never change anything that affects the benchmark.
 
-**Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering*. Fine-tuning **and** privacy. Three base models; only the best is fine-tuned, **the team chooses**.
+**Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering*. Fine-tuning **and** privacy. Three base models. **Since 29 Nov: all three are fine-tuned** (one recipe, privacy examples included, `finetune/README.md`); the human-scored three-judge comparison of the base models still comes when the humans finish.
 
 ## State on 26 Nov evening
 | Item | Status |

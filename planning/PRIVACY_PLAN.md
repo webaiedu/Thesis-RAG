@@ -128,6 +128,8 @@ All layers use one shared **PII detector** `privacy/detector.py`, used both from
 | ALL | PII sanitised | L1+L2+L3+L4 | yes |
 | optional: ALL − one layer | | | 4 extra runs (ablation) |
 
+**Update 29 Nov (team decision):** all three models are fine-tuned, in one round that already contains the privacy examples of §7 (train identity pool, `finetune/make_privacy.py`); see `finetune/README.md`. The text below is the 23 Nov version.
+
 **Models (updated 23 Nov):** three base models are benchmarked (Gemma 4 E4B, Qwen3 30B, Qwen3-Next 80B), and **only the best is fine-tuned**. So:
 - **P0** (no filter) runs on all 3 base models, which shows how leakage depends on model size;
 - the **layer grid** (L1–ALL) runs only on the **chosen** model, base and FT.

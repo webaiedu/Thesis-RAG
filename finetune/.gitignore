@@ -1,0 +1,7 @@
+# Large or local-only: base weights, checkpoints, merged models, GGUF files, venv, built prompts
+.venv/
+models/
+out/
+work/
+prompts/dist/
+*.gguf

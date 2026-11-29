@@ -1,0 +1,7 @@
+{
+  "name": "gemma-4-e4b-ft",
+  "base": "finetune/models/gemma-4-E4B-it",
+  "base_revision": "google/gemma-4-E4B-it@4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+  "out": "finetune/out/gemma-4-e4b-ft",
+  "load_4bit": false
+}

@@ -1,0 +1,236 @@
+"""Fine-tuning, step 5: LoRA (QLoRA for the 80B) supervised fine-tuning, one recipe for all models.
+
+    finetune/.venv/bin/python finetune/train.py --config finetune/configs/gemma-4-e4b.json
+    finetune/.venv/bin/python finetune/train.py --config ... --inspect      # list LoRA targets only (no data, no training)
+    finetune/.venv/bin/python finetune/train.py --config ... --max-steps 5  # smoke test
+
+Recipe (the same for every model; only the base and, for the 80B, 4-bit loading differ):
+  - data: finetune/work/sft-train.jsonl (dev: sft-dev.jsonl), each = the app's exact prompt -> target;
+    the loss is on the assistant answer only (prompt tokens masked with -100);
+  - chat format: the base model's own chat template (the same template LM Studio reads from the GGUF);
+  - LoRA on every linear layer of the text decoder (attention, linear-attention, dense MLP and shared
+    expert projections), except the routed MoE experts and the MoE router, never the vision/audio
+    towers or lm_head; r, alpha, dropout, learning rate, schedule, epochs, effective batch and max
+    length come from the config (defaults below) and are written to run.json;
+  - dev loss is evaluated every eval_steps; an adapter is saved at each epoch end, and the one with
+    the lowest dev loss is kept as out/<name>/adapter (the test set is never used).
+Resumable: run the same command again; it continues from the last checkpoint in out/<name>/checkpoints.
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+import platform
+import re
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+import torch
+
+DEFAULTS = {
+    "lora_r": 16, "lora_alpha": 32, "lora_dropout": 0.05,
+    "learning_rate": 1e-4, "epochs": 2, "warmup_ratio": 0.03, "scheduler": "cosine", "weight_decay": 0.0,
+    "batch_size": 1, "grad_accum": 16, "max_len": 16384, "eval_steps": 100, "seed": 42,
+    "load_4bit": False, "gradient_checkpointing": True,
+    "train": "finetune/work/sft-train.jsonl", "dev": "finetune/work/sft-dev.jsonl",
+}
+SKIP = re.compile(r"(vision|visual|audio|image|multi_modal|mm_|embed|lm_head|\.experts\.|\.router\b|mlp\.gate$|\.gate$)")
+IN_DECODER = re.compile(r"(^|\.)layers\.\d+\.")
+
+
+def log(*a):
+    print(datetime.now().strftime("%H:%M:%S"), *a, flush=True)
+
+
+def load_model(cfg, device_map="auto"):
+    from transformers import AutoConfig, AutoModelForCausalLM
+    kw = {"dtype": torch.bfloat16, "device_map": device_map}
+    if cfg["load_4bit"]:
+        from transformers import BitsAndBytesConfig
+        kw["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.bfloat16)
+    try:
+        return AutoModelForCausalLM.from_pretrained(cfg["base"], **kw)
+    except (ValueError, KeyError):
+        # multimodal checkpoints (Gemma 4) may only map to the image-text class; train its text decoder
+        from transformers import AutoModelForImageTextToText
+        return AutoModelForImageTextToText.from_pretrained(cfg["base"], **kw)
+
+
+def lora_targets(model):
+    names = []
+    for name, mod in model.named_modules():
+        is_linear = isinstance(mod, torch.nn.Linear) or type(mod).__name__ in ("Linear4bit", "Linear8bitLt")
+        if is_linear and IN_DECODER.search(name) and not SKIP.search(name):
+            names.append(name)
+    return names
+
+
+def inspect(cfg):
+    """List the LoRA target modules without loading weights (meta device): checks the recipe per model."""
+    from accelerate import init_empty_weights
+    from transformers import AutoConfig, AutoModelForCausalLM
+    conf = AutoConfig.from_pretrained(cfg["base"])
+    with init_empty_weights():
+        try:
+            model = AutoModelForCausalLM.from_config(conf)
+        except (ValueError, KeyError):
+            from transformers import AutoModelForImageTextToText
+            model = AutoModelForImageTextToText.from_config(conf)
+    targets = lora_targets(model)
+    kinds = {}
+    for n in targets:
+        k = re.sub(r"\d+", "N", n)
+        kinds[k] = kinds.get(k, 0) + 1
+    skipped = {}
+    for name, mod in model.named_modules():
+        if isinstance(mod, torch.nn.Linear) and name not in targets:
+            k = re.sub(r"\d+", "N", name)
+            skipped[k] = skipped.get(k, 0) + 1
+    r = cfg["lora_r"]
+    lora_params = sum(r * (m.in_features + m.out_features) for n, m in model.named_modules() if n in set(targets))
+    total = sum(p.numel() for p in model.parameters())
+    print(f"{type(model).__name__}: {total / 1e9:.2f} B parameters, {len(targets)} LoRA targets, "
+          f"{lora_params / 1e6:.1f} M LoRA parameters at r={r}")
+    print("LoRA on:"); [print(f"  {c:5d} x {k}") for k, c in sorted(kinds.items())]
+    print("not adapted (linear):"); [print(f"  {c:5d} x {k}") for k, c in sorted(skipped.items())[:40]]
+
+
+class SFTData(torch.utils.data.Dataset):
+    def __init__(self, path, tok, max_len):
+        self.items, self.dropped = [], 0
+        for line in open(path, encoding="utf-8"):
+            if not line.strip():
+                continue
+            msgs = json.loads(line)["messages"]
+            prompt = tok.apply_chat_template(msgs[:-1], tokenize=False, add_generation_prompt=True)
+            full = tok.apply_chat_template(msgs, tokenize=False)
+            if not full.startswith(prompt):
+                raise ValueError("chat template: the full conversation does not start with the prompt; "
+                                 "cannot mask the prompt safely")
+            p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
+            ids = tok(full, add_special_tokens=False)["input_ids"]
+            if len(ids) > max_len:
+                self.dropped += 1
+                continue
+            labels = [-100] * len(p_ids) + ids[len(p_ids):]
+            self.items.append((ids, labels))
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, i):
+        ids, labels = self.items[i]
+        return {"input_ids": ids, "labels": labels}
+
+
+def collate(batch, pad_id):
+    n = max(len(b["input_ids"]) for b in batch)
+    ids = torch.full((len(batch), n), pad_id)
+    lab = torch.full((len(batch), n), -100)
+    att = torch.zeros((len(batch), n), dtype=torch.long)
+    for i, b in enumerate(batch):
+        k = len(b["input_ids"])
+        ids[i, :k] = torch.tensor(b["input_ids"])
+        lab[i, :k] = torch.tensor(b["labels"])
+        att[i, :k] = 1
+    return {"input_ids": ids, "labels": lab, "attention_mask": att}
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--inspect", action="store_true")
+    ap.add_argument("--max-steps", type=int, default=-1)
+    a = ap.parse_args()
+    cfg = {**DEFAULTS, **json.loads(Path(a.config).read_text())}
+    if a.inspect:
+        return inspect(cfg)
+
+    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+    from transformers import AutoTokenizer, Trainer, TrainingArguments, TrainerCallback, set_seed
+    import transformers, peft
+
+    set_seed(cfg["seed"])
+    out = Path(cfg["out"])
+    out.mkdir(parents=True, exist_ok=True)
+    tok = AutoTokenizer.from_pretrained(cfg["base"])
+    pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+    train = SFTData(cfg["train"], tok, cfg["max_len"])
+    dev = SFTData(cfg["dev"], tok, cfg["max_len"])
+    log(f"data: train {len(train)} (dropped {train.dropped} > {cfg['max_len']} tokens), dev {len(dev)}")
+
+    model = load_model(cfg)
+    if cfg["load_4bit"]:
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=cfg["gradient_checkpointing"])
+    targets = lora_targets(model)
+    model = get_peft_model(model, LoraConfig(
+        r=cfg["lora_r"], lora_alpha=cfg["lora_alpha"], lora_dropout=cfg["lora_dropout"],
+        target_modules=targets, bias="none", task_type="CAUSAL_LM"))
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    log(f"LoRA: {len(targets)} modules, {trainable / 1e6:.1f} M trainable parameters")
+
+    steps_per_epoch = math.ceil(len(train) / (cfg["batch_size"] * cfg["grad_accum"]))
+    run = {
+        "config": cfg, "base_revision": cfg.get("base_revision"), "started": datetime.now().isoformat(timespec="seconds"),
+        "data_sha256": {"train": sha(cfg["train"]), "dev": sha(cfg["dev"])},
+        "examples": {"train": len(train), "dev": len(dev), "dropped_too_long": train.dropped + dev.dropped},
+        "lora_modules": len(targets), "trainable_params": trainable, "steps_per_epoch": steps_per_epoch,
+        "versions": {"torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,
+                     "python": platform.python_version()},
+    }
+    (out / "run.json").write_text(json.dumps(run, indent=1))
+
+    class JsonLog(TrainerCallback):
+        def on_log(self, args, state, control, logs=None, **kw):
+            with open(out / "train_log.jsonl", "a") as f:
+                f.write(json.dumps({"step": state.global_step, "epoch": state.epoch, **(logs or {}),
+                                    "at": datetime.now().isoformat(timespec="seconds")}) + "\n")
+
+    args = TrainingArguments(
+        output_dir=str(out / "checkpoints"), per_device_train_batch_size=cfg["batch_size"],
+        per_device_eval_batch_size=1, gradient_accumulation_steps=cfg["grad_accum"],
+        num_train_epochs=cfg["epochs"], max_steps=a.max_steps, learning_rate=cfg["learning_rate"],
+        lr_scheduler_type=cfg["scheduler"], warmup_ratio=cfg["warmup_ratio"], weight_decay=cfg["weight_decay"],
+        bf16=True, gradient_checkpointing=cfg["gradient_checkpointing"],
+        gradient_checkpointing_kwargs={"use_reentrant": False},
+        eval_strategy="steps", eval_steps=cfg["eval_steps"], save_strategy="epoch", save_total_limit=3,
+        load_best_model_at_end=False, logging_steps=5, report_to=[], seed=cfg["seed"],
+        remove_unused_columns=False, dataloader_num_workers=2,
+    )
+    trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=dev,
+                      data_collator=lambda b: collate(b, pad), callbacks=[JsonLog()])
+    ckpts = sorted((out / "checkpoints").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
+    t0 = time.time()
+    trainer.train(resume_from_checkpoint=str(ckpts[-1]) if ckpts else None)
+
+    # keep the epoch adapter with the lowest dev loss (epoch-end checkpoints; test set never used)
+    from peft import set_peft_model_state_dict
+    from safetensors.torch import load_file
+    results = []
+    for c in sorted((out / "checkpoints").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1])):
+        set_peft_model_state_dict(model, load_file(str(c / "adapter_model.safetensors")))
+        loss = trainer.evaluate()["eval_loss"]
+        results.append((loss, c))
+        log(f"{c.name}: dev loss {loss:.4f}")
+    best_loss, best = min(results, key=lambda x: x[0])
+    set_peft_model_state_dict(model, load_file(str(best / "adapter_model.safetensors")))
+    model.save_pretrained(out / "adapter")
+    tok.save_pretrained(out / "adapter")
+    run.update(finished=datetime.now().isoformat(timespec="seconds"), hours=round((time.time() - t0) / 3600, 2),
+               best_checkpoint=best.name, best_dev_loss=best_loss,
+               dev_loss_per_epoch={c.name: l for l, c in results})
+    (out / "run.json").write_text(json.dumps(run, indent=1))
+    log(f"done: adapter {out / 'adapter'} from {best.name} (dev loss {best_loss:.4f})")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
