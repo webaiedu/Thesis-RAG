@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 29 Nov 2026, 15:32 (PC A).
+- **Last updated:** 29 Nov 2026, 15:47 (PC A).
 
 ---
 
@@ -23,6 +23,19 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 29 Nov 2026, 15:47 (PC A): PC B targets running; commit
+- PC B (reported): 5/5 test targets ok (prompt_sha present, sections/cases cited from the excerpts); real run shard 1/2 started 15:41, "3532 targets to write", expected end ~00:30–01:00. Its earlier 50 targets (old split) were moved aside.
+- Committed: `make_targets.py --keys`, `build_sft.py` (target with the matching prompt_sha), `finetune/prompt-diff-keys.txt`, README step 8 (fine-tuned index built once on PC A and copied), this log. 80B N0: law judging 450 / 1,095 at 15:46.
+
+### 29 Nov 2026, 15:43 (PC A): correction to 15:37 (cause of the 6 differing prompts) and plan for the fine-tuned index
+- Correction: PC B did not build its own index; it copied PC A's `retrieval/chroma_db` on day one (`benchmark/SECOND_PC.md`). The likelier cause of the 6 differences is a tiny numeric difference in the fp16 query embedding on the two GPUs, which flips near-ties. The decision (PC A's prompts are the reference) and the benchmark check (0 source differences in B0) are unchanged.
+- Plan for E1/E3 (fine-tuned bge-m3): build the model (`finetune/out/bge-m3-ft`) and its index (`retrieval/chroma_db_ft`) once on PC A, copy both folders to PC B (rsync or USB, as in `SECOND_PC.md`), check sha256 of both folders on both PCs, then dump the test-set prompts with the new index on both PCs (`prompts/run.sh --all-settings --route-cache`) and compare with `prompt_hashes.py`: the test prompts must be identical before any E1/E3 run starts on PC B. If some differ, those E1/E3 runs are done on PC A.
+
+### 29 Nov 2026, 15:37 (PC A): 6 of 6,996 training prompts differ on PC B (retrieval near-ties); benchmark unaffected
+- PC B's fingerprints: dev and privacy identical to PC A; train differs. Diff of the per-key hashes (`finetune/prompt-hashes-pcB.tsv`, bcefdce) vs PC A: 6 keys differ (`finetune/prompt-diff-keys.txt`), all routed tax/labour + cases. PC A rebuilt these 6 twice: identical to its own file both times, so PC A is deterministic; the difference is PC B's retrieval (separately built HNSW index, approximate search, near-ties).
+- Benchmark check: in B0, the sources of every answer are identical across the three models / two PCs wherever route and corrected query are the same (law 3,285 pairs, files 684 pairs, 0 differences). So the "before" runs used the same retrieval on both PCs.
+- Decision: PC A's prompt files are the reference. `make_targets.py --keys FILE` writes only the listed prompts (PC A writes the 3 of the 6 that are in shard 1); `build_sft.py` keeps, per key, the target whose prompt_sha matches the reference prompt (toy test: the matching one is chosen). PC B continues with its own files, unchanged.
 
 ### 29 Nov 2026, 15:32 (PC A): prompt files differ between PCs only by row order; two order bugs fixed
 - PC B's three prompt files had other sha256 values than PC A's (same line counts). Cause: `dump-prompts` writes with 4 parallel workers, so the row order varies. Harmless for train/dev, but two scripts depended on the order: `make_privacy.py` shuffled the rows in file order (so each PC would inject the invented persons into different prompts), and `make_targets.py --shard` used the position in the sorted list of all files (so differing privacy keys shift the split).

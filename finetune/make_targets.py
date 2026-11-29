@@ -137,6 +137,8 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--shard", default="0/1", help="i/n: only prompts whose key hash mod n == i (split over PCs)")
+    ap.add_argument("--keys", help="file with one key per line: only these prompts, whatever the shard "
+                                   "(e.g. prompts that differ between the PCs, written on PC A)")
     a = ap.parse_args()
     si, sn = (int(x) for x in a.shard.split("/"))
 
@@ -151,7 +153,11 @@ def main():
         rows += [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
     rows = [r for r in rows if "system" in r]
     # shard by a hash of the key: stable whatever the other files contain or their row order
-    rows = [r for r in rows if int(hashlib.sha256(r["key"].encode()).hexdigest(), 16) % sn == si]
+    if a.keys:
+        want = {l.strip() for l in open(a.keys, encoding="utf-8") if l.strip()}
+        rows = [r for r in rows if r["key"] in want]
+    else:
+        rows = [r for r in rows if int(hashlib.sha256(r["key"].encode()).hexdigest(), 16) % sn == si]
     done = set()
     if os.path.exists(a.out):
         done = {json.loads(l)["key"] for l in open(a.out, encoding="utf-8") if l.strip()}

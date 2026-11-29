@@ -47,20 +47,24 @@ MISMATCH = []
 
 
 def assemble(prompt_files, target_files, qs):
-    targets = {}
+    targets = {}  # key -> ok targets (a key can have one from each PC)
     for p in target_files:
         for t in jl(p):
             if t.get("ok"):
-                targets[t["key"]] = t
+                targets.setdefault(t["key"], []).append(t)
     out = []
     for p in prompt_files:
         for r in jl(p):
-            t = targets.get(r.get("key"))
-            if not t or "system" not in r:
+            cands = targets.get(r.get("key")) or []
+            if not cands or "system" not in r:
                 continue
-            if t.get("prompt_sha") and t["prompt_sha"] != prompt_sha(r):
-                MISMATCH.append(r["key"])  # target was written for a different prompt text
+            # the target must have been written for exactly this prompt text (PC A's prompt files are the
+            # reference; 6 train prompts differ on PC B by retrieval near-ties, 29 Nov, redone on PC A)
+            match = [t for t in cands if not t.get("prompt_sha") or t["prompt_sha"] == prompt_sha(r)]
+            if not match:
+                MISMATCH.append(r["key"])
                 continue
+            t = match[-1]
             q = qs.get(r["id"], {})
             out.append({
                 "key": r["key"],

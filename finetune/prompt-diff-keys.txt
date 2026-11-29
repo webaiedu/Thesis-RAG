@@ -1,0 +1,6 @@
+q-1e42e2c8b8c2|mid|high
+q-28b6ea5ae207|mid|low
+q-5c560b72d965|high|high
+q-ba1bab60286f|mid|auto
+q-bda92be25fe1|high|high
+q-d75cfd1bcc24|high|low

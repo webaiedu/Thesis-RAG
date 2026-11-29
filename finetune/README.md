@@ -17,7 +17,7 @@ Everything is local and free. The benchmark code, prompts, test sets and judge a
 | 5 | `build_sft.py` (assemble, leakage checks; the same files for all models) | PC A | seconds |
 | 6 | `train.py --config configs/<model>.json` (first `--inspect`, then `--max-steps 5`, then the full run) | PC B: Gemma, then 30B; PC A: 80B | Gemma 1–3 h, 30B 4–8 h, 80B 8–15 h |
 | 7 | `export.sh configs/<model>.json` (merge, GGUF Q4_K_M, into LM Studio; CPU) and `export.sh configs/<model>.json --base` (quantization control), then **`check_gpu.sh configs/<model>.json [--base]`**: loads it in LM Studio like the benchmark (131072, Parallel 4, `--gpu max`) and must print GPU CHECK PASSED (new CUDA llama-server process in `nvidia-smi` holding ≥ 90% of the GGUF size, ≥ 15 tokens/s) | where trained | 0.5–3 h each |
-| 8 | `train_embed.py` (bge-m3 for E1/E3), then the separate index `retrieval/chroma_db_ft` | either | ~1–2 h |
+| 8 | `train_embed.py` (bge-m3 for E1/E3), then the separate index `retrieval/chroma_db_ft`, **built once on PC A**; copy `finetune/out/bge-m3-ft` and `retrieval/chroma_db_ft` to PC B (rsync/USB, as in `benchmark/SECOND_PC.md`), compare folder sha256 on both PCs, then dump the test prompts with the new index on both PCs (`prompts/run.sh --all-settings --route-cache …`) and compare with `prompt_hashes.py`: must be identical before E1/E3 runs on PC B (otherwise those runs go to PC A) | PC A, then copy | ~1–2 h |
 | 9 | after-runs with `npm run eval` (E1/E2/E3 9 settings, N1 3 settings), `score.py judge/report`, then `python3 eval/stats.py <before> <after> --name …` | both | ~106 machine-hours for all three models (below) |
 
 ## The recipe (identical for all models)
