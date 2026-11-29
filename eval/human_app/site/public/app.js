@@ -18,6 +18,11 @@ const FILTERS = {
 };
 const GROUP_NAME = { en: 'English', bn: 'Bangla', other: 'Other', pdf: 'PDF', scan: 'Scanned PDF', photo: 'Photo', word: 'Word document' };
 const SEC_NAME = { law: 'Law Answers', file: 'File Answers' };
+const QSEC_NAME = { law: 'Law Questions', file: 'File Questions' };
+// Two tasks (29 Nov): 'answers' = score the chatbot's answers (main task); 'questions' = legal experts check each
+// benchmark question once: keep or remove (eval/human_app/store, QReview/QState/QRatings).
+let MODE = 'answers', QPROG = null, QHIST = [];
+function secName(sec) { return (MODE === 'questions' ? QSEC_NAME : SEC_NAME)[sec]; }
 // Every model the thesis compares; a model is selectable once its answers are in the scoring page
 const MODELS = [['all', 'All models'], ['gemma', 'Gemma 4 E4B'], ['qwen3-30b', 'Qwen3 30B'], ['qwen3-next-80b', 'Qwen3-Next 80B']];
 const MODEL_NAME = Object.fromEntries(MODELS);
@@ -36,6 +41,7 @@ function fillModels() {
 }
 
 let auth = null, USER = null, B = null, cur = 0, busy = false, SECTION = 'law', FILES = null, PROGRESS = null;
+MODE = store('ainsutro-mode') === 'questions' ? 'questions' : 'answers';
 
 // ---------------------------------------------------------------- small helpers
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
@@ -171,7 +177,7 @@ function status(msg, retry) {
 function progress(p) {
   if (!p) return;
   PROGRESS = p;
-  $('team').innerHTML = `Team <b>${num(p.done)}</b> / ${num(p.total)}`;
+  if (MODE === 'answers') $('team').innerHTML = `Team <b>${num(p.done)}</b> / ${num(p.total)}`;
   $('meCount').textContent = `You have rated ${num(p.mine)} answers`;
   const mb = p.mineByModel || {};
   $('meModels').innerHTML = MODELS.filter(m => m[0] !== 'all')
@@ -184,6 +190,7 @@ function progress(p) {
 /** Law/File buttons: answers rated in the section, out of ALL answers in the scoring page (team request),
  *  or out of the selected model's answers. */
 function sectionCounts() {
+  if (MODE === 'questions') return qSectionCounts();
   const p = PROGRESS; if (!p || !p.sections) return;
   const m = modelValue(), G = p.groups || {};
   const all = m === 'all' ? p.total : ((G[m + '|'] || {}).total || 0);
@@ -198,6 +205,7 @@ function sectionCounts() {
 
 /** The progress line under the header: the current section, team count and yours (shown on phones too). */
 function strip() {
+  if (MODE === 'questions') return qStrip();
   const p = PROGRESS, s = p && p.sections && p.sections[SECTION];
   if (!s) { $('pstrip').classList.add('hidden'); return; }
   $('pstrip').classList.remove('hidden');
@@ -227,7 +235,7 @@ function fillFilter() {
 function pickSection(sec) {
   SECTION = sec; store('ainsutro-section', sec);
   fillFilter();
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sec === sec)));
+  document.querySelectorAll('.controls .seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sec === sec)));
   strip();
 }
 
@@ -239,6 +247,7 @@ async function fileIndex() {
 
 let LOADS = 0;                       // only the newest load may change the page (fast clicks, slow networks)
 async function next(promise) {
+  if (MODE === 'questions') return qNext(promise);
   TTS.stop();
   const my = ++LOADS;
   status('Loading the next question');
@@ -255,7 +264,14 @@ async function next(promise) {
   if (my !== LOADS) return;
   const first = B.answers.findIndex(a => !a.rating && !a.locked);
   show(first < 0 ? 0 : first);
+  showWork('answers');
+}
+
+/** Show the work area for one task: the answer and its rating, or the question check. */
+function showWork(kind) {
   $('status').classList.add('hidden');
+  document.querySelector('.judge').classList.toggle('hidden', kind !== 'answers');
+  $('qjudge').classList.toggle('hidden', kind !== 'questions');
   const w = $('work'); w.classList.remove('hidden'); w.classList.remove('enter'); void w.offsetWidth; w.classList.add('enter');
   window.scrollTo(0, 0);
   $('work').querySelector('.case').scrollTop = 0;
@@ -397,6 +413,168 @@ async function save(ev) {
   finally { busy = false; $('save').disabled = false; $('save').firstChild.textContent = 'Save and next '; }
 }
 
+// ---------------------------------------------------------------- questions rating (29 Nov)
+/** Labels of the wide switch button, the Law/File buttons and the account menu for the current task. */
+function modeLabels() {
+  const q = MODE === 'questions';
+  document.body.classList.toggle('qmode', q);
+  $('modeLbl').textContent = q ? 'Answer rating' : 'Questions rating';
+  $('modeSub').textContent = q ? 'Back to scoring the chatbot\'s answers' : 'Check if each question is good or should be removed';
+  $('modeBtn').setAttribute('aria-label', q ? 'Switch to Answer rating: score the chatbot\'s answers'
+                                            : 'Switch to Questions rating: check if each question is good or should be removed');
+  $('secLawLbl').textContent = secName('law'); $('secFileLbl').textContent = secName('file');
+  $('reviewBar').querySelector('span').textContent = q ? 'You are changing your earlier choice for this question. Your new choice replaces the old one.'
+    : 'You are changing your earlier scores for this question. Your new score replaces the old one.';
+  if (q && QPROG) $('team').innerHTML = `Questions <b>${num(QPROG.done)}</b> / ${num(QPROG.total)}`;
+  else if (!q && PROGRESS) $('team').innerHTML = `Team <b>${num(PROGRESS.done)}</b> / ${num(PROGRESS.total)}`;
+  $('team').title = q ? 'Questions rated by all experts' : 'Answers rated by the whole team';
+}
+
+function setMode(m) {
+  if (m === MODE || busy) return;
+  useMode(m);
+  next();
+}
+/** Switch the task without loading (the caller loads what it wants, e.g. a reopened question). */
+function useMode(m) {
+  if (m === MODE) return;
+  MODE = m; store('ainsutro-mode', m);
+  $('reviewBar').classList.add('hidden');
+  modeLabels();
+  pickSection(SECTION);
+}
+
+function qProg(p) {
+  if (!p) return;
+  QPROG = p;
+  if (MODE === 'questions') $('team').innerHTML = `Questions <b>${num(p.done)}</b> / ${num(p.total)}`;
+  qStrip();
+  topHeight();
+}
+
+function qSectionCounts() {
+  const p = QPROG; if (!p || !p.sections) return;
+  ['law', 'file'].forEach(sec => {
+    const x = p.sections[sec], el = $(sec === 'law' ? 'secLaw' : 'secFile');
+    el.innerHTML = `<span class="pc">${pctText(x.done, x.total)}</span><span class="nn">${num(x.done)} of ${num(x.total)}</span>`;
+    el.title = `${num(x.done)} of ${num(x.total)} ${sec} questions rated (${pctText(x.done, x.total)})`;
+  });
+}
+
+function qStrip() {
+  const p = QPROG, s = p && p.sections && p.sections[SECTION];
+  if (!s) { $('pstrip').classList.add('hidden'); return; }
+  $('pstrip').classList.remove('hidden');
+  const v = filterValue(), x = v === 'all' ? s : (p.groups[SECTION + ':' + v] || { done: 0, total: 0 });
+  qSectionCounts();
+  const label = [QSEC_NAME[SECTION], v !== 'all' ? GROUP_NAME[v] : ''].filter(Boolean).map(esc).join(' · ');
+  $('ptext').innerHTML = `Questions rating · ${label}: <b>${num(x.done)}</b> of ${num(x.total)} questions rated (${pctText(x.done, x.total)})` +
+    `<span class="sep">·</span>All questions: ${num(p.done)} of ${num(p.total)}<span class="sep">·</span>You: <b>${num(p.mine)}</b>`;
+  $('pfill').style.width = (x.done ? Math.max(0.5, Math.min(100, x.total ? 100 * x.done / x.total : 0)) : 0) + '%';
+}
+
+async function qNext(promise) {
+  TTS.stop();
+  const my = ++LOADS;
+  status('Loading the next question');
+  let got;
+  try { got = await (promise || api('qnext', { section: SECTION, filter: filterObj() })); }
+  catch (e) { if (my === LOADS) status(e.message || String(e), true); return; }
+  if (my !== LOADS || MODE !== 'questions') return;
+  B = got;
+  qProg(B.qprogress);
+  $('reviewBar').classList.toggle('hidden', !B.review);
+  if (B.empty) return status(B.msg);
+  if (B.section && B.section !== SECTION) pickSection(B.section);
+  await renderQuestion();
+  if (my !== LOADS) return;
+  qRender();
+  showWork('questions');
+}
+
+function qRender() {
+  const lang = B.question.lang === 'bn' ? 'Bangla' : 'English';
+  $('qNo').innerHTML = `<b>${esc(B.no)}</b>${esc(B.area)}`;
+  $('qInfo').innerHTML = [['', B.type_label], ['', lang], ['id ', B.qid]].filter(m => m[1])
+    .map(([k, v]) => `<span>${esc(k)}<b>${esc(v)}</b></span>`).join('');
+  $('qExpect').innerHTML = `Expected behaviour of a good chatbot: <b>${esc(B.expected)}</b>`;
+  const src = B.sources || [];
+  $('qSrcCount').textContent = src.length > 1 ? `(${src.length})` : '';
+  $('qSources').innerHTML = src.length ? src.map((x, i) => {
+    const l = isBangla(x.text) ? 'bn' : 'en';
+    return `<div class="qsrc"><div class="qsrc-top"><span class="qsrc-label">${esc(x.label)}</span>` +
+      `<button class="spk" type="button" data-src="${i}" aria-label="Read this source aloud"></button></div>` +
+      `<div class="plain qsrc-text" lang="${l}">${esc(x.text)}</div></div>`;
+  }).join('') : '<p class="qsrc-none">No law source: this question is not answered from Bangladesh law (see the expected behaviour above).</p>';
+  $('qSources').querySelectorAll('.spk').forEach(b => { b.innerHTML = icon('i-volume'); b.onclick = () => TTS.speak(src[Number(b.dataset.src)].text, b); });
+  setVal('qv', B.mine ? B.mine.verdict : null);
+  $('qNote').value = B.mine ? B.mine.note : '';
+  $('qErr').textContent = '';
+  $('qForm').classList.toggle('locked', !!B.locked);
+  $('qLocked').classList.toggle('hidden', !B.locked);
+  $('qSkipBtn').classList.toggle('hidden', !!B.review || !!B.mine);
+  $('qBack').disabled = !qPrev();
+}
+
+/** The question before this one among those I rated in this visit (for Back). */
+function qPrev() {
+  const i = B ? QHIST.lastIndexOf(B.qid) : -1;
+  return i > 0 ? QHIST[i - 1] : (i < 0 ? QHIST[QHIST.length - 1] : null);
+}
+function qBack() { const p = qPrev(); if (p) next(api('qopen', { qid: p })); }
+
+async function qSave(ev) {
+  if (ev) ev.preventDefault();
+  if (busy || !B || B.empty || B.mode !== 'questions' || B.locked) return;
+  const verdict = val('qv');
+  if (!verdict) { $('qErr').textContent = 'Choose “Good, keep” or “Remove”.'; return; }
+  busy = true; $('qSave').disabled = true; $('qSave').firstChild.textContent = 'Saving ';
+  const B0 = B;
+  try {
+    const res = await api('qsubmit', { row: B0.row, qid: B0.qid, verdict, note: $('qNote').value.trim(),
+                                       next: B0.review ? null : { section: SECTION, filter: filterObj() } });
+    B0.mine = res.saved;
+    if (QHIST.indexOf(B0.qid) < 0) QHIST.push(B0.qid);
+    if (B !== B0) return;
+    if (B0.review) { toast(`Saved: ${verdict === 'keep' ? 'Good, keep' : 'Remove'}`); qRender(); return; }
+    busy = false;
+    toast(`${B0.no} saved: ${verdict === 'keep' ? 'Good, keep' : 'Remove'}. Here is the next question`);
+    return next(res.next ? Promise.resolve(res.next) : undefined);
+  } catch (e) {
+    const m = (e && e.message) || String(e);
+    if (/^TAKEN:/.test(m)) { toast(m.replace(/^TAKEN:\s*/, '')); busy = false; next(); return; }
+    $('qErr').textContent = m;
+  } finally { busy = false; $('qSave').disabled = false; $('qSave').firstChild.textContent = 'Save and next '; }
+}
+
+/** "My rated questions": every question I rated, newest first; tap one to see or change the choice. */
+async function qOpenMine() {
+  closeMenu();
+  const d = $('mineDlg');
+  $('mineTitle').textContent = 'My rated questions';
+  $('mineList').innerHTML = '<p class="fine">Loading</p>'; $('mineFilters').classList.add('hidden');
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  let list;
+  try { list = await api('qmine'); }
+  catch (e) { $('mineList').innerHTML = `<p class="err">${esc(e.message || e)}</p>`; return; }
+  if (!list.length) { $('mineList').innerHTML = '<p class="fine">You have not rated any questions yet.</p>'; return; }
+  const keep = list.filter(x => x.verdict === 'keep').length;
+  $('mineList').innerHTML = `<p class="mine-total">You have rated <b>${list.length}</b> question${list.length === 1 ? '' : 's'}: ` +
+    `<b>${keep}</b> keep, <b>${list.length - keep}</b> remove.</p>` + list.map(x => {
+      const when = x.last ? new Date(x.last).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
+      return `<button type="button" class="mine-row" data-q="${esc(x.qid)}">` +
+        `<span class="verdict-tag ${x.verdict === 'keep' ? 'keep' : 'remove'}">${x.verdict === 'keep' ? 'Good, keep' : 'Remove'}</span>` +
+        `<span class="q" lang="${isBangla(x.question) ? 'bn' : 'en'}">${esc(x.no)} · ${esc(x.question)}</span>` +
+        `<span class="meta">${esc(QSEC_NAME[x.section] || '')} · ${esc(when)}</span>` +
+        `<span class="edit">See and change my choice ›</span></button>`;
+    }).join('');
+  $('mineList').querySelectorAll('.mine-row').forEach(b => b.onclick = () => {
+    d.close ? d.close() : d.removeAttribute('open');
+    useMode('questions');
+    next(api('qopen', { qid: b.dataset.q }));
+  });
+}
+
 // ---------------------------------------------------------------- sign-in
 function inAppBrowser() { return /FBAN|FBAV|FB_IAB|Instagram|Messenger|WhatsApp|Line\/|MicroMessenger|Snapchat|; wv\)|TikTok/i.test(navigator.userAgent); }
 
@@ -471,7 +649,8 @@ async function start(user) {
   $('accountBtn').innerHTML = user.photoURL ? `<img src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer">` : esc(name.slice(0, 1).toUpperCase());
   $('accountBtn').title = name;
   if (store('ainsutro-guide-seen') !== '1') guide(true);
-  pickSection(store('ainsutro-section') === 'file' ? 'file' : 'law');   // Law Answers unless the rater chose File
+  modeLabels();
+  pickSection(store('ainsutro-section') === 'file' ? 'file' : 'law');   // Law unless the rater chose File
   await next();
 }
 
@@ -557,6 +736,7 @@ function renderMine() {
       (c.sec === 'file' ? 'file type' : 'language') + ' or model above.</p>';
   $('mineList').querySelectorAll('.mine-row').forEach(b => b.onclick = () => {
     const d = $('mineDlg'); d.close ? d.close() : d.removeAttribute('open');
+    useMode('answers');
     next(api('open', { bundle: b.dataset.b }));
   });
 }
@@ -591,6 +771,7 @@ async function nativeShare() {
 }
 
 async function openMine() {
+  $('mineTitle').textContent = 'My scored answers';
   closeMenu();
   const d = $('mineDlg');
   $('mineList').innerHTML = '<p class="fine">Loading</p>'; $('mineFilters').classList.add('hidden');
@@ -616,12 +797,19 @@ function wire() {
   document.querySelectorAll('.spk').forEach(b => { b.innerHTML = icon('i-volume'); b.type = 'button'; b.onclick = () => B && TTS.speak(SAY[b.dataset.say](), b); });
   scale($('corr'), 'corr', CORR);
   $('rateForm').addEventListener('submit', save);
+  $('modeBtn').onclick = () => setMode(MODE === 'questions' ? 'answers' : 'questions');
+  $('qForm').addEventListener('submit', qSave);
+  $('qForm').addEventListener('change', e => { if (e.target.name === 'qv') { mark('qv'); $('qErr').textContent = ''; } });
+  $('qForm').addEventListener('focusin', e => { if (e.target.name === 'qv') e.target.parentElement.classList.add('focus'); });
+  $('qForm').addEventListener('focusout', e => { if (e.target.name === 'qv') e.target.parentElement.classList.remove('focus'); });
+  $('qBack').onclick = qBack;
+  $('qSkipBtn').onclick = () => { if (B && B.mode === 'questions' && confirm('Give this question to another expert?')) next(api('qskip', { row: B.row, qid: B.qid, section: SECTION, filter: filterObj() })); };
   $('rateForm').addEventListener('change', e => { if (e.target.type === 'radio') { mark(e.target.name); $('err').textContent = ''; } });
   $('rateForm').addEventListener('focusin', e => { if (e.target.type === 'radio') e.target.parentElement.classList.add('focus'); });
   $('rateForm').addEventListener('focusout', e => { if (e.target.type === 'radio') e.target.parentElement.classList.remove('focus'); });
   $('back').onclick = () => { if (cur > 0) show(cur - 1); };
   $('skipBtn').onclick = () => { if (B && confirm('Give this whole question (all 9 answers) to someone else?')) next(api('skip', { row: B.row, bundle: B.bundle, section: SECTION, filter: filterObj() })); };
-  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { if (SECTION === b.dataset.sec) return; pickSection(b.dataset.sec); next(); });
+  document.querySelectorAll('.controls .seg button').forEach(b => b.onclick = () => { if (SECTION === b.dataset.sec) return; pickSection(b.dataset.sec); next(); });
   $('guideBtn').onclick = () => guide(true);
   $('guideOk').onclick = () => guide(false);
   $('guide').addEventListener('close', () => store('ainsutro-guide-seen', '1'));
@@ -653,6 +841,7 @@ function wire() {
   $('switchBtn').onclick = async () => { await auth.signOut(); signIn(); };
   $('signinBtn').onclick = signIn;
   $('mineBtn').onclick = openMine;
+  $('qMineBtn').onclick = qOpenMine;
   document.querySelectorAll('#mineFilters .seg button').forEach(b => b.onclick = () => { store('ainsutro-mine-sec', b.dataset.v); renderMine(); });
   $('mineGroup').onchange = () => { store('ainsutro-mine-grp-' + mineChoice().sec, $('mineGroup').value); renderMine(); };
   $('mineModel').onchange = () => { store('ainsutro-mine-model', $('mineModel').value); renderMine(); };
@@ -675,6 +864,10 @@ function wire() {
     if (!B || B.empty || $('work').classList.contains('hidden') || $('guide').open || $('mineDlg').open || $('shareDlg').open || e.altKey || e.ctrlKey || e.metaKey) return;
     const el = document.activeElement;
     if (el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || (el.tagName === 'INPUT' && el.type === 'text'))) return;
+    if (MODE === 'questions') {
+      if (e.key === 'Enter' && !(el && el.tagName === 'BUTTON')) { e.preventDefault(); qSave(); }
+      return;
+    }
     if (/^[1-5]$/.test(e.key)) { setVal('corr', e.key); $('err').textContent = ''; }
     if (e.key === 'Enter' && !(el && el.tagName === 'BUTTON')) { e.preventDefault(); save(); }
   });

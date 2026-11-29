@@ -332,8 +332,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
   .grid9 button { height: 40px; }
 }
 
-/* laptops and tablets: the controls get their own row under the logo, the account stays top right */
-@media (max-width: 1240px) {
+/* laptops and tablets: the controls get their own row under the logo, the account stays top right
+   (1500 px since 29 Nov: with the wide Questions rating button and counts like "4 of 11,907" the middle column was too narrow) */
+@media (max-width: 1500px) {
   .top { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "mark right" "ctrl ctrl"; }
 }
 @media (max-width: 1080px) {
@@ -408,4 +409,71 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
   .paper { padding: 14px 12px 18px; }
   .scale .t { font-size: 10px; }
   legend .hint { display: block; margin: 2px 0 0; }
+}
+
+/* Questions rating (29 Nov): the wide switch button fills the space between the title and Share; on smaller screens it
+   is a full-width row above Law / File */
+.mode-btn { flex: 1 1 100%; order: -1; display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 40px; padding: 6px 14px;
+            border: 1px solid var(--accent); border-bottom-width: 2px; border-radius: 10px; background: var(--accent-soft); color: var(--text);
+            cursor: pointer; text-align: left; font-size: 14px;
+            transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .1s var(--ease); }
+.mode-btn:hover { filter: brightness(.97); }
+.mode-btn:active { transform: translateY(1px); }
+.mode-btn .i { width: 18px; height: 18px; color: var(--accent-text); }
+.mode-btn .go { margin-left: auto; }
+.mode-text { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; min-width: 0; }
+.mode-text b { font-weight: 600; color: var(--accent-text); white-space: nowrap; }
+.mode-sub { font-size: 12.5px; line-height: 16px; color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
+body.qmode .mode-btn { background: var(--surface); border-color: var(--line-strong); }
+body.qmode .mode-btn .i, body.qmode .mode-text b { color: var(--text); }
+body.qmode .model-pick { display: none; }
+
+/* the question check, on the right (under the question on phones) */
+.qhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.qno { font-size: 14px; color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
+.qno b { font: 600 16px/24px var(--mono); color: var(--text); margin-right: 8px; }
+.qpaper .meta-row { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.qexpect { padding: 10px 14px; border-radius: 10px; background: var(--raised); font-size: 14px; color: var(--text-2); }
+.qexpect b { color: var(--text); font-weight: 500; }
+.qsrc-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--muted); margin: 20px 0 4px; }
+.qsrc { padding: 12px 0; border-top: 1px solid var(--line); }
+.qsrc:first-child { border-top: 0; }
+.qsrc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.qsrc-label { font-size: 14px; font-weight: 600; line-height: 20px; min-width: 0; overflow-wrap: anywhere; }
+.qsrc-text { margin-top: 6px; max-height: 420px; overflow: auto; overscroll-behavior: contain; padding: 10px 14px; border-radius: 10px;
+             background: var(--raised); font-size: 14px; }
+.qsrc-none { font-size: 14px; color: var(--muted); }
+.verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.verdict label { display: flex; align-items: flex-start; gap: 10px; min-height: 64px; padding: 12px 14px; border-radius: 12px;
+                 border: 1px solid var(--line-strong); border-bottom-width: 2px; background: var(--surface); cursor: pointer; user-select: none;
+                 transition: background-color .15s var(--ease), border-color .15s var(--ease); }
+.verdict label:hover { border-color: var(--accent); }
+.verdict input { position: absolute; opacity: 0; pointer-events: none; }
+.verdict .i { width: 22px; height: 22px; margin-top: 1px; stroke-width: 2; }
+.verdict label > span { display: flex; flex-direction: column; min-width: 0; }
+.verdict b { font-size: 15px; font-weight: 600; }
+.verdict .t { font-size: 12.5px; line-height: 16px; color: var(--muted); overflow-wrap: anywhere; }
+.verdict .v-keep .i { color: var(--good); }
+.verdict .v-remove .i { color: var(--bad); }
+.verdict .v-keep.on { background: var(--good); border-color: var(--good); color: #fff; }
+.verdict .v-remove.on { background: var(--bad); border-color: var(--bad); color: #fff; }
+.verdict label.on .i, .verdict label.on .t { color: inherit; }
+.verdict label.focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qrule { margin: 0 0 12px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.rate.locked .verdict, .rate.locked .qrule, .rate.locked #qNote, .rate.locked #qSave, .rate.locked #qErr, .rate.locked fieldset { display: none; }
+.mine-row .verdict-tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.verdict-tag.keep { background: var(--accent-soft); color: var(--good); }
+.verdict-tag.remove { background: rgba(198, 40, 40, .1); color: var(--bad); }
+@media (max-width: 640px) {
+  .mode-btn { min-height: 44px; }
+  .mode-sub { display: none; }
+  .qno b { font-size: 15px; }
+}
+@media (max-width: 400px) {
+  .verdict { grid-template-columns: minmax(0, 1fr); }
+  .verdict label { min-height: 52px; }
+}
+/* the smallest phones: "File Questions" + its % don't fit side by side; the progress line below shows the counts */
+@media (max-width: 360px) {
+  .controls .seg .count { display: none; }
 }

@@ -1,3 +1,25 @@
+# State at the end of 29 Nov 2026 (PC A) → start of 30 Nov
+
+| Item | Status |
+|---|---|
+| **B0 (with RAG)** | all 3 models answered **and judged** |
+| **N0 (no RAG)** | **all 3 models answered and judged** (law 1,095 + files 228 each, 0 errors). No comparison until the human scoring is finished |
+| **Training questions** | `eval/data/train.jsonl` **5,966** (cleaned from 6,025 by `finetune/clean_train.py`: no source shared with test/val in any domain, no duplicates; removed rows in `train-removed.jsonl`) |
+| **Training prompts** | built on both PCs (train 5,966, dev 300, privacy 770). Dev + privacy identical on both PCs; 6 train prompts differ on PC B (retrieval near-ties): **PC A's files are the reference**, `build_sft.py` picks the target with the matching `prompt_sha` |
+| **Teacher targets** | **PC B: shard 1/2 running overnight** (3,532; 92% ok in the first 200; ends ~02:45). **PC A: shard 0/2 (3,464) + `--keys finetune/prompt-diff-keys.txt` NOT started yet** (first job 30 Nov, after `check_gpu.sh … --base` and a 5-target test) |
+| **Same setup on both PCs** | `finetune/env_check.py --compare finetune/env-reference.json` = SAME on PC B. All GGUF exports on PC A only (one llama.cpp v1.1.0). Fine-tuned bge-m3 index built once on PC A and copied |
+| **Dry run** | `build_sft.py` on the real prompts with stand-in targets: 6,696 train / 296 dev, no leakage; only a handful of Qwen examples may exceed 16,384 tokens |
+| **AinSutro Scoring Page** | **Questions rating** built and tested (store 33/33, page 28/28 at 14 sizes × 2 browsers), **not published yet**: publish first thing 30 Nov (`eval/HUMAN_GUIDE.md`, "Questions rating") |
+| **Expert review document** | `~/Desktop/AinSutro_Legal_Question_Set_Expert_Review.docx/.pdf` (441 questions, 232 pages) with the supervisor; corrections come back as keep/remove only |
+
+## Plan from 30 Nov
+| When | PC A | PC B |
+|---|---|---|
+| 30 Nov | publish Questions rating (store + `human.py push-qreview` + page) and check it live; `check_gpu.sh configs/gemma-4-e4b.json --base`; 5-target test; **targets shard 0/2 + the 3 near-tie keys** (~11 h); `human.py pull/status` | targets shard 1/2 finishes (~02:45); report counts; then idle or train Gemma once the SFT data exists |
+| when both halves are done | `build_sft.py` (both target files), `train.py --inspect` + `--max-steps` **with the longest example** (memory), then 80B QLoRA | Gemma training, then 30B (copy adapters to PC A for export) |
+| then | exports (PC A only) + GPU checks, fine-tuned bge-m3 + index (PC A, copied to PC B), after-runs E1/E2/E3 (9 settings) + N1, judging, `eval/stats.py` | after-runs with the copied GGUFs (sha256 checked) |
+
+---
 # Update 29 Nov 2026 (PC A): fine-tune ALL three models, start now
 
 **Team decisions (29 Nov):** fine-tune **all three** models (not only the best), with **one recipe**, in **one round that includes the privacy examples**; after fine-tuning run **E1, E2, E3 at all 9 settings** and N1 at the 3 N0 settings (may be reduced later); store **paired before/after tests** (t-test, Wilcoxon, CIs, effect sizes; `eval/stats.py`) to show whether fine-tuning was worth it. The base-model comparison under three judges (humans, Claude, 80B) is unchanged and still waits until the user says the human scoring is finished; fine-tuning no longer waits for it. Runbook: **`finetune/README.md`**.

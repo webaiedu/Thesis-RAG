@@ -26,7 +26,7 @@
 <!-- fonts load without blocking the page (slow or filtered networks still get the page at once, in system fonts) -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="app.css?v=15">
+<link rel="stylesheet" href="app.css?v=16">
 </head>
 <body>
 
@@ -60,9 +60,14 @@
   <header class="top">
     <div class="wordmark"><svg class="mark" viewBox="0 0 24 24"><use href="#i-scale"/></svg><span class="wm-name">AinSutro<span class="wm-sub">Scoring Page</span><span class="phase" title="These are the chatbot's answers before fine-tuning">(Before fine-tune)</span></span></div>
     <div class="controls">
+      <button type="button" class="mode-btn" id="modeBtn" aria-describedby="modeSub">
+        <svg class="i" viewBox="0 0 24 24"><use href="#i-help"/></svg>
+        <span class="mode-text"><b id="modeLbl">Questions rating</b><span class="mode-sub" id="modeSub">Check if each question is good or should be removed</span></span>
+        <svg class="i go" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+      </button>
       <nav class="seg" aria-label="Section">
-        <button data-sec="law" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><use href="#i-scale"/></svg><span class="lbl">Law Answers</span><span class="count" id="secLaw"></span></button>
-        <button data-sec="file" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg><span class="lbl">File Answers</span><span class="count" id="secFile"></span></button>
+        <button data-sec="law" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><use href="#i-scale"/></svg><span class="lbl" id="secLawLbl">Law Answers</span><span class="count" id="secLaw"></span></button>
+        <button data-sec="file" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg><span class="lbl" id="secFileLbl">File Answers</span><span class="count" id="secFile"></span></button>
       </nav>
       <label class="model-pick" title="Rate answers of this model"><span>Model</span><select id="modelSel"></select></label>
     </div>
@@ -81,6 +86,11 @@
       <button class="menu-btn main" id="mineBtn" role="menuitem">
         <svg class="i" viewBox="0 0 24 24"><use href="#i-list"/></svg>
         <span class="mb-text"><b>My scored answers</b><span class="sub">See and change the scores you gave</span></span>
+        <svg class="i go" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+      </button>
+      <button class="menu-btn main" id="qMineBtn" role="menuitem">
+        <svg class="i" viewBox="0 0 24 24"><use href="#i-help"/></svg>
+        <span class="mb-text"><b>My rated questions</b><span class="sub">See and change your keep / remove choices</span></span>
         <svg class="i go" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
       </button>
       <label class="menu-toggle"><input type="checkbox" id="hideModel"> Hide model names (blind rating)</label>
@@ -190,6 +200,37 @@
         </div>
       </form>
     </section>
+
+    <!-- questions rating: is the question (with its reference answer and source) good? keep or remove -->
+    <section class="qjudge hidden" id="qjudge" aria-label="Question rating">
+      <div class="qhead">
+        <div class="qno" id="qNo"></div>
+        <button class="btn ghost small" id="qSkipBtn" title="Give this question to another expert">Skip question</button>
+      </div>
+      <article class="paper qpaper">
+        <div class="meta-row" id="qInfo"></div>
+        <div class="qexpect" id="qExpect"></div>
+        <h3 class="qsrc-h">Source of the reference answer <span class="meta" id="qSrcCount"></span></h3>
+        <div id="qSources"></div>
+      </article>
+      <form class="rate" id="qForm" autocomplete="off">
+        <p class="locked-note hidden" id="qLocked">Another expert has already rated this question. Go on to the next one.</p>
+        <fieldset>
+          <legend>Is this question good? <span class="hint">the question, its reference answer and its source together</span></legend>
+          <div class="verdict" id="qVerdict">
+            <label class="v-keep"><input type="radio" name="qv" value="keep"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg><span><b>Good, keep</b><span class="t">correct and clear, no change needed</span></span></label>
+            <label class="v-remove"><input type="radio" name="qv" value="remove"><svg class="i" viewBox="0 0 24 24"><use href="#i-x"/></svg><span><b>Remove</b><span class="t">wrong, unclear or not answerable from the source</span></span></label>
+          </div>
+        </fieldset>
+        <p class="qrule">Only these two choices: every model was already scored with these exact questions, so a question can be kept or removed, but not changed or added.</p>
+        <textarea id="qNote" rows="2" placeholder="Reason or comment, optional: e.g. the reference answer is wrong, the source does not support it, the question is unclear"></textarea>
+        <p class="err" id="qErr" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="btn" id="qBack"><svg class="i" viewBox="0 0 24 24"><use href="#i-left"/></svg>Back</button>
+          <button type="submit" class="btn primary" id="qSave">Save and next <kbd>Enter</kbd></button>
+        </div>
+      </form>
+    </section>
   </div>
 </div>
 
@@ -208,6 +249,7 @@
     </ol>
     <h4>Where everything is</h4>
     <table class="where">
+      <tr><td><b>Questions rating / Answer rating</b><span>top, the wide button</span></td><td>Switches between the two tasks. <b>Answer rating</b> (the main task): score the chatbot's answers. <b>Questions rating</b> (for legal experts): check each benchmark question once and choose <b>Good, keep</b> or <b>Remove</b>. See “Questions rating” below.</td></tr>
       <tr><td><b>Law Answers / File Answers</b><span>top</span></td><td>The two sections. The % shows how much the team has rated. File questions are about a document the user uploaded.</td></tr>
       <tr><td><b>Model</b><span>top, next to File Answers</span></td><td>Rate one model's answers, or All models. A greyed-out model is not in yet. Every model answered the same questions; each question of each model goes to one rater only.</td></tr>
       <tr><td><b>Language / File type</b><span>next to the progress line</span></td><td>Law: English (default), Bangla, or Other (typos, informal or Banglish wording, follow-ups, general and out-of-scope questions). File: all types, or only PDF, scanned PDF, photo or Word document.</td></tr>
@@ -215,7 +257,7 @@
       <tr><td><b>Share</b><span>top right (and on the sign-in page)</span></td><td>Send the page to others: copy the link, or share it by WhatsApp, Messenger, Telegram, Facebook, LinkedIn, email or your phone's share menu. It always shares the one main link.</td></tr>
       <tr><td><b>(Before fine-tune)</b><span>next to the title</span></td><td>You are scoring the chatbot's answers <b>before</b> fine-tuning. A later round will score the answers after fine-tuning.</td></tr>
       <tr><td><b>Guide</b> (book icon)<span>top right</span></td><td>Opens this guide. Switch English / বাংলা at its top.</td></tr>
-      <tr><td><b>Your picture or initial</b><span>top right</span></td><td>Your account panel: how many answers you rated per model, <b>My scored answers</b> (see and change your earlier scores), Hide model names, Switch account, Sign out.</td></tr>
+      <tr><td><b>Your picture or initial</b><span>top right</span></td><td>Your account panel: how many answers you rated per model, <b>My scored answers</b> (see and change your earlier scores), <b>My rated questions</b> (see and change your keep / remove choices), Hide model names, Switch account, Sign out.</td></tr>
       <tr><td><b>Numbers 1–9</b> (3 × 3 grid)<span>above the answer</span></td><td>The 9 answers of this question: effort in rows, technicality in columns. Green = you rated it. Grey dashed = scored by another rater (locked). Outlined = the one open now. Tap a number to open that answer.</td></tr>
       <tr><td><b>Speaker button</b><span>next to each title</span></td><td>Reads the text aloud with your browser's voice. Tap again to stop.</td></tr>
       <tr><td><b>Source excerpts</b><span>under the answer</span></td><td>Tap to open the law sections, court decisions or file text the chatbot was given. You need them for Faithfulness.</td></tr>
@@ -243,6 +285,13 @@
       <li>Open the same link again: you stay signed in and get your question back (it waits 3 hours if you haven't scored any of it yet, 7 days once you have).</li>
       <li>Always use the one link the team shared (it ends in <b>web.app</b>). It works on phones, tablets and computers in Chrome, Safari, Edge or Firefox. Don't open it inside Messenger, WhatsApp or Facebook: Google blocks sign-in there.</li>
     </ul>
+    <h4>Questions rating (for legal experts)</h4>
+    <p>Press the wide <b>Questions rating</b> button at the top. Choose <b>Law Questions</b> or <b>File Questions</b> and a language or file type, like for the answers. For each question you see the question (and the earlier conversation, if any), the <b>reference answer</b>, the <b>source</b> it comes from (the law section or court decision, with its text) and, for file questions, the attached document. Check them together and choose:</p>
+    <ul>
+      <li><b>Good, keep</b>: the question is clear, the reference answer is correct and the source supports it.</li>
+      <li><b>Remove</b>: the reference answer is wrong, the source does not support it, the question is unclear or cannot be answered from the source, or it is not a fair question for another reason. A short reason in the comment box helps us (optional).</li>
+    </ul>
+    <p class="fine">There are only these two choices on purpose: every model was already scored with these exact questions, so a question can be removed from the results, but not changed or added. Each question goes to one expert. You can change your choice later: tap your picture or initial → <b>My rated questions</b> (under My scored answers). Press <b>Answer rating</b> (the same wide button) to go back to scoring answers.</p>
     <h4>Correctness: the same legal result as the reference?</h4>
     <table>
       <tr><td><b>5 Perfect</b></td><td>all key points right, nothing wrong</td></tr>
@@ -294,6 +343,7 @@
     </ol>
     <h4>কোথায় কী আছে</h4>
     <table class="where">
+      <tr><td><b>Questions rating / Answer rating</b><span>উপরে, চওড়া বোতাম</span></td><td>দুটি কাজের মধ্যে বদলায়। <b>Answer rating</b> (মূল কাজ): চ্যাটবটের উত্তরে স্কোর দিন। <b>Questions rating</b> (আইন বিশেষজ্ঞদের জন্য): প্রতিটি বেঞ্চমার্ক প্রশ্ন একবার দেখে <b>Good, keep</b> বা <b>Remove</b> বেছে নিন। নিচে “Questions rating” দেখুন।</td></tr>
       <tr><td><b>Law Answers / File Answers</b><span>উপরে</span></td><td>দুটি অংশ। % দেখায় টিম কতটা স্কোর দিয়েছে। File প্রশ্ন হলো ব্যবহারকারীর আপলোড করা ডকুমেন্ট নিয়ে।</td></tr>
       <tr><td><b>Model</b><span>উপরে, File Answers-এর পাশে</span></td><td>একটি মডেলের উত্তর, অথবা All models বেছে নিন। ধূসর মডেল এখনো যোগ হয়নি। সব মডেল একই প্রশ্নের উত্তর দিয়েছে; প্রতিটি মডেলের প্রতিটি প্রশ্ন শুধু একজন রেটার পান।</td></tr>
       <tr><td><b>Language / File type</b><span>অগ্রগতির লাইনের পাশে</span></td><td>Law: English (ডিফল্ট), Bangla, অথবা Other (বানান ভুল, অনানুষ্ঠানিক বা Banglish, follow-up, সাধারণ ও আওতার বাইরের প্রশ্ন)। File: সব ধরন, অথবা শুধু PDF, স্ক্যান করা PDF, ছবি বা Word ডকুমেন্ট।</td></tr>
@@ -301,7 +351,7 @@
       <tr><td><b>Guide</b> (বই আইকন)<span>উপরে ডানে</span></td><td>এই নির্দেশিকা খোলে। উপরে English / বাংলা বদলান।</td></tr>
       <tr><td><b>Share</b><span>উপরে ডানে (সাইন-ইন পেজেও)</span></td><td>পেজটি অন্যদের পাঠান: লিংক কপি করুন, অথবা WhatsApp, Messenger, Telegram, Facebook, LinkedIn, ইমেইল বা ফোনের শেয়ার মেনু দিয়ে শেয়ার করুন। সবসময় একটি মূল লিংকই শেয়ার হয়।</td></tr>
       <tr><td><b>(Before fine-tune)</b><span>শিরোনামের পাশে</span></td><td>আপনি fine-tuning-এর <b>আগের</b> উত্তরগুলোতে স্কোর দিচ্ছেন। পরে fine-tuning-এর পরের উত্তরগুলোর জন্য আরেকটি পর্ব হবে।</td></tr>
-      <tr><td><b>আপনার ছবি বা নামের অক্ষর</b><span>উপরে ডানে</span></td><td>আপনার অ্যাকাউন্ট প্যানেল: প্রতিটি মডেলে আপনি কতগুলো স্কোর দিয়েছেন, <b>My scored answers</b> (আগের স্কোর দেখা ও বদলানো), Hide model names, Switch account, Sign out।</td></tr>
+      <tr><td><b>আপনার ছবি বা নামের অক্ষর</b><span>উপরে ডানে</span></td><td>আপনার অ্যাকাউন্ট প্যানেল: প্রতিটি মডেলে আপনি কতগুলো স্কোর দিয়েছেন, <b>My scored answers</b> (আগের স্কোর দেখা ও বদলানো), <b>My rated questions</b> (keep / remove সিদ্ধান্ত দেখা ও বদলানো), Hide model names, Switch account, Sign out।</td></tr>
       <tr><td><b>১–৯ নম্বর</b> (৩ × ৩ গ্রিড)<span>উত্তরের উপরে</span></td><td>এই প্রশ্নের ৯টি উত্তর: সারিতে effort, কলামে technicality। সবুজ = আপনি স্কোর দিয়েছেন। ধূসর ড্যাশ = অন্য রেটার স্কোর দিয়েছেন (লক করা)। দাগ দেওয়া = এখন খোলা উত্তর। নম্বরে চাপ দিয়ে সেই উত্তর খুলুন।</td></tr>
       <tr><td><b>স্পিকার বোতাম</b><span>প্রতিটি শিরোনামের পাশে</span></td><td>ব্রাউজারের ভয়েসে লেখা পড়ে শোনায়। আবার চাপলে থামে।</td></tr>
       <tr><td><b>Source excerpts</b><span>উত্তরের নিচে</span></td><td>চাপ দিলে চ্যাটবটকে দেওয়া আইনের ধারা, আদালতের রায় বা ফাইলের লেখা খুলবে। Faithfulness-এর জন্য দরকার।</td></tr>
@@ -329,6 +379,13 @@
       <li>একই লিংক আবার খুলুন: আপনি সাইন ইন থাকবেন এবং আপনার প্রশ্ন ফিরে পাবেন (একটিও স্কোর না দিলে ৩ ঘণ্টা, দিলে ৭ দিন অপেক্ষা করে)।</li>
       <li>সবসময় টিমের দেওয়া একটি লিংকই ব্যবহার করুন (শেষে <b>web.app</b>)। ফোন, ট্যাবলেট ও কম্পিউটারে Chrome, Safari, Edge বা Firefox-এ চলে। Messenger, WhatsApp বা Facebook-এর ভেতরে খুলবেন না: সেখানে Google সাইন ইন বন্ধ রাখে।</li>
     </ul>
+    <h4>Questions rating (আইন বিশেষজ্ঞদের জন্য)</h4>
+    <p>উপরের চওড়া <b>Questions rating</b> বোতাম চাপুন। উত্তরের মতোই <b>Law Questions</b> বা <b>File Questions</b> এবং ভাষা বা ফাইলের ধরন বেছে নিন। প্রতিটি প্রশ্নে দেখবেন প্রশ্নটি (আগের কথোপকথন থাকলে সেটিও), <b>রেফারেন্স উত্তর</b>, উত্তরটি যে <b>সোর্স</b> থেকে নেওয়া (আইনের ধারা বা আদালতের রায়, লেখাসহ) এবং ফাইল প্রশ্নে সংযুক্ত ডকুমেন্ট। সব একসাথে দেখে বেছে নিন:</p>
+    <ul>
+      <li><b>Good, keep</b>: প্রশ্ন স্পষ্ট, রেফারেন্স উত্তর সঠিক এবং সোর্স তা সমর্থন করে।</li>
+      <li><b>Remove</b>: রেফারেন্স উত্তর ভুল, সোর্স তা সমর্থন করে না, প্রশ্ন অস্পষ্ট বা সোর্স থেকে উত্তর দেওয়া যায় না, অথবা অন্য কোনো কারণে প্রশ্নটি ন্যায্য নয়। মন্তব্যের ঘরে ছোট একটি কারণ লিখলে আমাদের সাহায্য হয় (ঐচ্ছিক)।</li>
+    </ul>
+    <p class="fine">ইচ্ছাকৃতভাবে শুধু এই দুটি বিকল্প: সব মডেলকে ঠিক এই প্রশ্নগুলো দিয়েই স্কোর দেওয়া হয়েছে, তাই কোনো প্রশ্ন ফলাফল থেকে বাদ দেওয়া যায়, কিন্তু বদলানো বা নতুন যোগ করা যায় না। প্রতিটি প্রশ্ন একজন বিশেষজ্ঞ পান। পরে আপনার সিদ্ধান্ত বদলাতে পারেন: আপনার ছবি বা নামের অক্ষর → <b>My rated questions</b> (My scored answers-এর নিচে)। উত্তরে স্কোর দিতে ফিরতে <b>Answer rating</b> (একই চওড়া বোতাম) চাপুন।</p>
     <h4>Correctness: রেফারেন্সের মতো একই আইনি ফল দিয়েছে কি?</h4>
     <table>
       <tr><td><b>5 Perfect</b></td><td>সব মূল বিষয় সঠিক, কিছুই ভুল নয়</td></tr>
@@ -423,6 +480,9 @@
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
   <symbol id="i-switch" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
@@ -436,6 +496,6 @@
 <script src="vendor/marked-12.0.2.min.js"></script>
 <script src="vendor/purify-3.1.6.min.js"></script>
 <script src="config.js?v=1"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

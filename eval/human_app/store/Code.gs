@@ -42,7 +42,16 @@ const HEAD = {
   Ratings: ['time', 'rater', 'key', 'bundle', 'qid', 'model', 'effort', 'technicality', 'correctness',
             'faithfulness', 'technicality_fit', 'language_ok', 'refused', 'note', 'second', 'rater_name', 'rubric'],
   Acks: ['time', 'rater', 'rater_name', 'version'],     // the legal-background acknowledgement on the sign-in page
+  // Questions rating (29 Nov): legal experts check the benchmark QUESTIONS themselves (the same 441 as the expert-
+  // review Word document, eval/expert_review). Only "keep" or "remove": the answers were already judged with these
+  // exact questions, so a question can be dropped from the results but never changed or added.
+  QReview: ['qid', 'no', 'area', 'type_label', 'expected', 'sources'],          // imported (human.py push-qreview)
+  QState: ['qid', 'no', 'claim_rater', 'claim_time', 'done_rater', 'skipped_by'], // one row per question, one expert each
+  QRatings: ['time', 'rater', 'rater_name', 'qid', 'no', 'verdict', 'note', 'version'],
 };
+const Q_CLAIM_HOURS = 3;          // a question an expert opened but did not rate goes back to the others after 3 h
+const QR_VERSION = 'qr-1';
+const VERDICTS = ['keep', 'remove'];
 // The acknowledgement text raters tick (eval/human_app/site/public/index.html, #ackText). Change the version
 // whenever the wording changes; everyone is then asked again.
 const ACK_VERSION = 'ack-1';
@@ -221,7 +230,7 @@ function auditModel(model) {
 
 /** Import CSV rows sent by human.py push (header first). Only Questions, Chunks and Answers; existing ids are skipped. */
 function importRows(name, rows) {
-  const tabName = { questions: 'Questions', chunks: 'Chunks', answers: 'Answers' }[String(name)];
+  const tabName = { questions: 'Questions', chunks: 'Chunks', answers: 'Answers', qreview: 'QReview' }[String(name)];
   if (!tabName || !Array.isArray(rows) || rows.length < 1) throw new Error('import_rows: bad name or rows');
   clearDataCache();
   return withLock(() => importInto(tabName, rows.map(r => r.map(v => (v == null ? '' : String(v)))), Date.now()));
@@ -376,7 +385,9 @@ function doPost(e) {
                     progress: () => progressFor('', true), ratings: exportRatings, acks: exportAcks,
                     // human.py push: the same import as the Drive folder, sent directly (rows incl. the header row)
                     import_rows: () => importRows(d.name, d.rows), build_queue: () => ({ added: buildQueue() }),
-                    audit: () => auditModel(d.model), bench: () => bench(d.n), bench3: () => bench3(d.n) };
+                    audit: () => auditModel(d.model), bench: () => bench(d.n), bench3: () => bench3(d.n),
+                    // questions rating
+                    qbuild: () => ({ added: qBuild() }), qratings: exportQRatings, qprogress: () => qProgress('') };
     if (req.action.indexOf('admin_') === 0) {
       if (req.secret !== API_SECRET) throw new Error('forbidden');
       const f = admin[req.action.slice(6)];
@@ -397,6 +408,16 @@ function doPost(e) {
       }
       else if (req.action === 'skip') out = { result: skip(u, d.row, d.bundle, d.section, d.filter) };
       else if (req.action === 'progress') out = { result: progressFor(u.id, false) };
+      // questions rating
+      else if (req.action === 'qnext') out = { result: qNext(u, d.section, d.filter) };
+      else if (req.action === 'qsubmit') {
+        const res = qSubmit(u, d.row, d.qid, d.verdict, d.note);
+        if (d.next) res.next = qNext(u, d.next.section, d.next.filter);       // the next question at once
+        out = { result: res };
+      }
+      else if (req.action === 'qskip') out = { result: qSkip(u, d.row, d.qid, d.section, d.filter) };
+      else if (req.action === 'qmine') out = { result: qMine(u) };
+      else if (req.action === 'qopen') out = { result: qOpen(u, d.qid) };
       else throw new Error('unknown action');
     }
   } catch (err) {
@@ -915,4 +936,195 @@ function progressFor(id, withRaters) {
       .map(k => ({ rater: k, name: names[k], n: counts[k] }));
   }
   return out;
+}
+
+// ------------------------------------------------------------------ questions rating (29 Nov)
+// Legal experts check each benchmark question once: question + reference answer + its source. "keep" or "remove"
+// (with an optional reason). One expert per question, like the answers: a question is claimed by the expert who
+// opened it (Q_CLAIM_HOURS), and done once rated. The expert can change their own verdict later (qopen).
+const QST = colIndex(HEAD.QState);
+
+/** One QState row per QReview question that has none yet, in the document's order (A-001…, then B-001…). */
+function qBuild() {
+  return withLock(() => {
+    const have = new Set(column(tab('QState'), 1));
+    const rows = rowsOf(tab('QReview'), 2).filter(r => r[0] && !have.has(String(r[0])))
+      .map(r => [String(r[0]), String(r[1]), '', '', '', '']);
+    if (rows.length) appendText(tab('QState'), rows);
+    return rows.length;
+  });
+}
+
+function qClaimLive(r, now) {
+  return r[QST.claim_rater] && r[QST.claim_time] && now - new Date(r[QST.claim_time]).getTime() < Q_CLAIM_HOURS * 3600 * 1000;
+}
+
+/** The expert's open question in this section/group, or the next free one (document order). */
+function qNext(u, section, filter) {
+  section = section === 'file' ? 'file' : 'law';
+  const qi = qinfoLite(), want = wanted(section, filter);
+  const row = withLock(() => {
+    const sh = tab('QState');
+    const vals = rowsOf(sh, HEAD.QState.length);
+    MEMO.qstate = vals;
+    if (!vals.length) return 0;
+    const now = Date.now();
+    let mine = -1, best = -1;
+    for (let i = 0; i < vals.length; i++) {
+      const r = vals[i];
+      if (r[QST.done_rater]) continue;
+      if (!matches(qi[String(r[QST.qid])], section, want)) {
+        if (r[QST.claim_rater] === u.id) { r[QST.claim_rater] = ''; r[QST.claim_time] = ''; writeRow(sh, i + 2, r); } // outside my new choice: give it back
+        continue;
+      }
+      const live = qClaimLive(r, now);
+      if (live && r[QST.claim_rater] === u.id) { mine = i; break; }
+      if (live || list(r[QST.skipped_by]).indexOf(u.id) >= 0) continue;
+      if (best < 0) best = i;
+    }
+    const i = mine >= 0 ? mine : best;
+    if (i < 0) return -1;
+    if (mine < 0) {
+      vals[i][QST.claim_rater] = u.id;
+      vals[i][QST.claim_time] = new Date(now).toISOString();
+      writeRow(sh, i + 2, vals[i]);
+    }
+    return i + 2;
+  });
+  if (row === 0) return { empty: true, msg: 'The questions for rating have not been imported yet.' };
+  if (row < 0) {
+    return { empty: true, section: section, qprogress: qProgress(u.id),
+             msg: 'No ' + (section === 'file' ? 'file' : 'law') + ' questions are left to rate in this group right now. ' +
+                  'Choose another ' + (section === 'file' ? 'file type' : 'language') + ' above, or the other section.' };
+  }
+  const b = qLoad(row, u);
+  b.section = section;
+  return b;
+}
+
+/** Row number (2-based) of a qid in a tab whose first column is the qid. */
+function rowOfQid(name, qid) {
+  const i = column(tab(name), 1).indexOf(String(qid));
+  if (i < 0) throw new Error('Unknown question ' + qid);
+  return i + 2;
+}
+
+/** Everything the page shows for one question: the question as on the scoring page, its source, my verdict. */
+function qLoad(row, u) {
+  const st = tab('QState').getRange(row, 1, 1, HEAD.QState.length).getValues()[0];
+  const qid = String(st[QST.qid]);
+  const qrow = rowOfQid('Questions', qid);
+  const q = objOf(HEAD.Questions, tab('Questions').getRange(qrow, 1, 1, HEAD.Questions.length).getValues()[0]);
+  const tr = translationFor(qrow, q);
+  const rv = objOf(HEAD.QReview, tab('QReview').getRange(rowOfQid('QReview', qid), 1, 1, HEAD.QReview.length).getValues()[0]);
+  let sources = [];
+  try { sources = JSON.parse(rv.sources || '[]'); } catch (e) { sources = []; }
+  let mine = null;
+  rowsOf(tab('QRatings'), HEAD.QRatings.length).forEach(r => {
+    if (String(r[1]) === u.id && String(r[3]) === qid) mine = { verdict: String(r[5]), note: String(r[6] || '') };  // later rows win
+  });
+  return {
+    mode: 'questions', row: row, qid: qid, no: String(rv.no || st[QST.no]), area: String(rv.area || ''),
+    type_label: String(rv.type_label || ''), expected: String(rv.expected || ''), sources: sources, mine: mine,
+    locked: !!st[QST.done_rater] && st[QST.done_rater] !== u.id,
+    question: {
+      qid: q.qid, lang: q.lang, domain: q.domain, type: q.type, expected_route: q.expected_route, file: q.file,
+      history: q.history, question: q.question, reference: q.reference, file_truth: q.file_truth,
+      question_tr: tr[0], reference_tr: tr[1], tr_lang: q.lang === 'bn' ? 'en' : 'bn',
+    },
+    qprogress: qProgress(u.id),
+  };
+}
+
+/** Save the expert's verdict ("keep" or "remove", optional reason). One expert per question; they may change it. */
+function qSubmit(u, row, qid, verdict, note) {
+  if (VERDICTS.indexOf(verdict) < 0) throw new Error('Choose "Good, keep" or "Remove".');
+  return withLock(() => {
+    const sh = tab('QState');
+    qid = String(qid);
+    row = Number(row);
+    if (!(row >= 2 && String(sh.getRange(row, 1).getValue()) === qid)) row = rowOfQid('QState', qid);
+    const r = sh.getRange(row, 1, 1, HEAD.QState.length).getValues()[0];
+    const done = String(r[QST.done_rater] || '');
+    if (done && done !== u.id) throw new Error('TAKEN: Another expert has already rated this question. Here is the next one.');
+    if (!done && r[QST.claim_rater] && r[QST.claim_rater] !== u.id && qClaimLive(r, Date.now())) {
+      throw new Error('TAKEN: This question is now with another expert. Here is the next one.');
+    }
+    appendText(tab('QRatings'), [[new Date().toISOString(), u.id, u.name, qid, String(r[QST.no]), verdict,
+                                  String(note || '').slice(0, 2000), QR_VERSION]]);
+    r[QST.done_rater] = u.id;
+    r[QST.claim_rater] = '';
+    r[QST.claim_time] = '';
+    writeRow(sh, row, r);
+    MEMO.qstate = null;
+    return { saved: { verdict: verdict, note: String(note || '').slice(0, 2000) }, changed: done === u.id };
+  });
+}
+
+/** Give the question to another expert (only before rating it). */
+function qSkip(u, row, qid, section, filter) {
+  withLock(() => {
+    const sh = tab('QState');
+    const at = rowOfQid('QState', qid);
+    const r = sh.getRange(at, 1, 1, HEAD.QState.length).getValues()[0];
+    if (r[QST.done_rater] === u.id) throw new Error('You have already rated this question.');
+    const s = list(r[QST.skipped_by]);
+    if (s.indexOf(u.id) < 0) s.push(u.id);
+    r[QST.skipped_by] = s.join(',');
+    if (r[QST.claim_rater] === u.id) { r[QST.claim_rater] = ''; r[QST.claim_time] = ''; }
+    writeRow(sh, at, r);
+  });
+  MEMO.qstate = null;
+  return qNext(u, section, filter);
+}
+
+/** The questions this expert rated (latest verdict each, newest first). */
+function qMine(u) {
+  const by = {};
+  rowsOf(tab('QRatings'), HEAD.QRatings.length).forEach(r => {
+    if (String(r[1]) !== u.id) return;
+    const t = r[0] instanceof Date ? r[0].toISOString() : String(r[0]);
+    by[String(r[3])] = { qid: String(r[3]), no: String(r[4]), verdict: String(r[5]), note: String(r[6] || ''), last: t };
+  });
+  const qi = qinfo();
+  return Object.keys(by).map(k => {
+    const o = by[k], q = qi[k] || {};
+    o.section = q.sec || 'law'; o.group = q.group || ''; o.question = String(q.question || '').slice(0, 200);
+    return o;
+  }).sort((a, b) => (a.last < b.last ? 1 : -1));
+}
+
+/** One of my rated questions again, to see or change my verdict. */
+function qOpen(u, qid) {
+  const mine = rowsOf(tab('QRatings'), HEAD.QRatings.length).some(r => String(r[1]) === u.id && String(r[3]) === String(qid));
+  if (!mine) throw new Error('You can only reopen questions you have rated.');
+  const b = qLoad(rowOfQid('QState', qid), u);
+  b.section = (qinfoLite()[String(qid)] || {}).sec || 'law';
+  b.review = true;
+  return b;
+}
+
+/** Questions rated: all, per section, per section:group, and by this expert. */
+function qProgress(id) {
+  const vals = MEMO.qstate || rowsOf(tab('QState'), HEAD.QState.length);
+  const qi = qinfoLite(), out = { done: 0, total: vals.length, mine: 0, sections: { law: { done: 0, total: 0 }, file: { done: 0, total: 0 } }, groups: {} };
+  vals.forEach(r => {
+    const info = qi[String(r[QST.qid])] || { sec: 'law', group: 'other' };
+    const d = r[QST.done_rater] ? 1 : 0;
+    out.done += d;
+    if (id && r[QST.done_rater] === id) out.mine++;
+    const s = out.sections[info.sec === 'file' ? 'file' : 'law'];
+    s.total++; s.done += d;
+    const g = out.groups[info.sec + ':' + info.group] || (out.groups[info.sec + ':' + info.group] = { done: 0, total: 0 });
+    g.total++; g.done += d;
+  });
+  return out;
+}
+
+function exportQRatings() {
+  return rowsOf(tab('QRatings'), HEAD.QRatings.length).map(r => {
+    const o = {};
+    HEAD.QRatings.forEach((h, i) => { o[h] = r[i] instanceof Date ? r[i].toISOString() : String(r[i]); });
+    return o;
+  });
 }

@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 29 Nov 2026, 15:57 (PC A).
+- **Last updated:** 29 Nov 2026, 16:47 (PC A).
 
 ---
 
@@ -23,6 +23,18 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 29 Nov 2026, 16:47 (PC A): end of day: N0 complete for all 3 models; Questions rating built and tested (not published)
+- **80B N0 files:** 228 answers (15 pilot + 213), 0 errors, 0 cut; judged 228 / 228, 0 judge errors (16:10–16:46); report `eval/runs/N0/qwen3-next-80b-files/summary.md`. `n0chain.sh` ended "ALL N0 DONE (no compare)". **No-RAG (N0) is now complete and judged for all three models** (law 1,095 + files 228 each). No comparison (waits for the human scoring).
+- **Questions rating on the AinSutro Scoring Page (team/supervisor request):** experts check each of the 441 benchmark questions (same numbering as the expert-review Word document): Good, keep / Remove (reason optional), one expert per question, changeable later. Wide switch button "Questions rating" / "Answer rating" above Law/File; Law Questions / File Questions with the same language / file-type choices; read-aloud on question, reference, translations and every source; account panel has a separate **My rated questions** button. Store: new tabs QReview / QState / QRatings and actions (`eval/human_app/store/Code.gs`); page `index.html` / `app.js` (v18) / `app.css` (v16; the header controls get their own row below 1,500 px, and the section % is hidden below 360 px, so nothing is clipped); `human.py push-qreview` and `pull` → `eval/data/human/question_reviews.jsonl`; guide (English + Bangla) and `eval/HUMAN_GUIDE.md` updated. All free (Sheets + Apps Script, Firebase Hosting free plan, browser voices).
+- **Tested:** store 33/33 (Node, in-memory Sheet), page 28/28 (Chromium + Firefox, 14 sizes from 320 px to 2,560 px); screenshots checked (phone, laptop, account panel, Keep/Remove form).
+- **Not published yet** (the user stopped for the day): tomorrow first `clasp push` + `clasp deploy` (same address), `human.py push-qreview`, page build + `firebase deploy`, then a live check.
+- **PC B:** teacher targets shard 1/2 running overnight (~3,532; 92% ok in the first 200; expected end ~02:45). **PC A's half (shard 0/2, 3,464 + the 3 near-tie keys) not started yet:** first job tomorrow after the GPU check and the 5-target test (the 80B is loaded, idle).
+
+### 29 Nov 2026, 16:20 (PC A): 80B N0 law done and verified; PC B targets 92% ok
+- 80B N0 (no RAG) law: 1,095 answers (15 pilot + 1,080), 1,095 unique keys, 0 errors, 0 cut; judged 1,095 / 1,095 (judge j1 aebea71088b8, 0 judge errors), report `eval/runs/N0/qwen3-next-80b/summary.md` (answers 13:22–15:34, judging 15:34–16:09). No comparison between models (waits for the human scoring).
+- 80B N0 files started 16:10 (pilot 15 ok, 0 errors).
+- PC B (3a517e4): first 200 targets 184 ok (92.0%), 0 errors; rejections: Bangla question answered without Bangla 7, sections not in the excerpts 6, mentions the hidden note 2, gold case not cited 1. Rate ~5.3/min, end ~02:45. env_check: SAME.
 
 ### 29 Nov 2026, 15:57 (PC A): same training setup on both PCs: env_check.py; all exports on PC A
 - New `finetune/env_check.py`: fingerprints Python, key packages (torch 2.14.1+cu130, transformers 5.23.0, peft 0.22.0, accelerate 1.16.0, bitsandbytes 0.50.2, fla 0.6.0, triton 3.8.0, …), the full `pip freeze` (8e60c3bea2b13f86), torch CUDA 13.0, every base-model file (hf commit + etag = sha256 as published; gemma 7293b074c9b9ec08, 30B 7c7146dc168814d7, 80B 2aa29376eac886d2) and the three configs. Reference saved as `finetune/env-reference.json` (committed); PC B runs `--compare` and must print SAME before it trains.

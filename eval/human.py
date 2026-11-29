@@ -304,6 +304,49 @@ def push(args):
     print("new questions in the queue:", store_call("admin_build_queue")["added"])
 
 
+def push_qreview(args):
+    """Questions rating (29 Nov): send the 441 questions' review data (number A-001…/B-001…, area, type, expected
+    behaviour, source texts) from the expert-review document's data file to the store, then build its queue.
+    The question texts themselves are the scoring page's (Questions tab); make_data.py has checked they match."""
+    data = json.loads((HERE / "expert_review" / "questions-review.json").read_text(encoding="utf-8"))
+    items = list(data["law"]) + [q for d in data["files"] for q in d["questions"]]
+    head = ["qid", "no", "area", "type_label", "expected", "sources"]
+    rows = []
+    for x in items:
+        budget, srcs = CELL_LIMIT - 2000, []
+        for s in x.get("sources") or []:
+            t = s["text"][: max(0, budget - len(s["label"]) - 40)]
+            budget -= len(t) + len(s["label"]) + 40
+            srcs.append({"label": s["label"], "text": t + (" …" if len(t) < len(s["text"]) else "")})
+        typ = x["type"] + (f" · {x['format']}" if x.get("format") else "")
+        rows.append([x["id"], x["no"], x["area"], typ, x["expected"], json.dumps(srcs, ensure_ascii=False)])
+    added, part, size = 0, [], 0
+    for r in rows + [None]:
+        if r is not None:
+            part.append(r)
+            size += sum(len(v.encode()) for v in r) + 20
+        if part and (r is None or size > 1_500_000):
+            res = store_call("admin_import_rows", {"name": "qreview", "rows": [head] + part})
+            if res.get("left"):
+                sys.exit(f"the store stopped early ({res}); run push-qreview again (rows already in are skipped)")
+            added += res["added"]
+            part, size = [], 0
+    print(f"questions rating: {len(rows)} questions, {added} new; queue +{store_call('admin_qbuild')['added']}")
+
+
+def pull_qreviews():
+    """Every keep/remove choice of the questions rating (rater ids anonymous) -> data/human/question_reviews.jsonl."""
+    rows = store_call("admin_qratings")
+    out = [{"time": r["time"], "rater": pseudonym(r["rater"]), "qid": r["qid"], "no": r["no"], "verdict": r["verdict"],
+            "note": r["note"], "version": r["version"]} for r in rows if (r.get("rater") or "").strip()]
+    G.write_jsonl(OUT / "question_reviews.jsonl", out)
+    latest = {}
+    for r in out:                       # the expert's latest choice per question counts
+        latest[r["qid"]] = r["verdict"]
+    print(f"questions rating: {len(out)} choices, {len(latest)} questions rated "
+          f"({dict(Counter(latest.values()))}) -> {OUT}/question_reviews.jsonl")
+
+
 def pull(args):
     if args.file:
         with open(args.file, encoding="utf-8-sig", newline="") as f:
@@ -327,6 +370,8 @@ def pull(args):
     print(f"pulled {len(good)} human ratings from {len(rows)} rows"
           + (f", skipped {len(bad)}: {bad[:5]}" if bad else "") + f" -> {OUT}/ratings.jsonl")
     print("raters:", dict(Counter(c["rater"] for c in good)))
+    if not args.file:
+        pull_qreviews()
 
 
 def load_human():
@@ -585,6 +630,7 @@ def main():
     p.add_argument("file", nargs="?", help="the Sheet's Ratings tab saved as CSV (default: fetch it from the store)")
     p = sub.add_parser("push", help="send the exported CSVs straight to the store (no Drive upload)")
     p.add_argument("--model", action="append", choices=list(MODELS), help="only this model's answers (default: all exported)")
+    sub.add_parser("push-qreview", help="questions rating: send the review data of the 441 questions to the store")
     sub.add_parser("status")
     p = sub.add_parser("claude-batch")
     p.add_argument("--size", type=int, default=20)
@@ -592,7 +638,7 @@ def main():
     p.add_argument("file")
     sub.add_parser("analyze")
     a = ap.parse_args()
-    {"export": export, "push": push, "pull": pull, "status": status, "claude-batch": claude_batch, "claude-add": claude_add,
+    {"export": export, "push": push, "push-qreview": push_qreview, "pull": pull, "status": status, "claude-batch": claude_batch, "claude-add": claude_add,
      "analyze": analyze}[a.cmd](a)
 
 
