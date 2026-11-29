@@ -12,7 +12,8 @@ Output (identical for all three models, so the recipe is the same):
   sft-stats.json   counts, shares, token-free length stats, sha256 of both files
 
 Refuses to write (exit 1) if:
-  - a train/dev question shares an id, its text or a gold source (chunk id or section/case group)
+  - a train/dev question shares an id, its text or a gold source (chunk id, gold_group, or the same
+    act + section / case citation / chunk text in ANY domain: clean_train.source_keys)
     with the test sets (eval/data/test.jsonl, test_files.jsonl), or a train question with val;
   - --test-pool is given and any of its identifier values occurs anywhere in the training text
     (the privacy test canaries must never be trained on).
@@ -24,6 +25,9 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from clean_train import source_keys  # domain-independent source keys (chunk id, act+section / citation, text)
 
 
 def jl(path):
@@ -92,9 +96,16 @@ def main():
         test.update(questions(p))
     norm = lambda s: re.sub(r"\s+", " ", (s or "").strip().lower())
     test_text = {norm(q.get("question")) for q in test.values()}
-    test_gold = {c for q in test.values() for c in q.get("gold_chunk_ids") or []}
+    test_gold = {k for q in test.values() for k in source_keys(q)}
     test_groups = {q.get("gold_group") for q in test.values() if q.get("gold_group")}
-    val_gold = {c for q in vaq.values() for c in q.get("gold_chunk_ids") or []}
+    val_gold = {k for q in vaq.values() for k in source_keys(q)}
+    # dev (val) is never trained on, only used to pick the epoch: val questions whose source is also a
+    # test source (6 on 29 Nov, from sections present in two domains) are left out of dev, not refused.
+    n_dev = len(dev)
+    dev = [r for r in dev if not (r["meta"]["id"] in vaq and (source_keys(vaq[r["meta"]["id"]]) & test_gold
+                                                             or vaq[r["meta"]["id"]].get("gold_group") in test_groups))]
+    if len(dev) < n_dev:
+        print(f"dev: left out {n_dev - len(dev)} examples whose source is also a test source")
     for name, rows, qs in (("train", train, trq), ("dev", dev, vaq)):
         for r in rows:
             q = qs.get(r["meta"]["id"])
@@ -103,9 +114,9 @@ def main():
                 continue
             if q["id"] in test or norm(q["question"]) in test_text:
                 problems.append(f"{name}: {q['id']} is also a test question")
-            if set(q.get("gold_chunk_ids") or []) & test_gold or q.get("gold_group") in test_groups:
+            if source_keys(q) & test_gold or q.get("gold_group") in test_groups:
                 problems.append(f"{name}: {q['id']} shares a gold source with the test set")
-            if name == "train" and set(q.get("gold_chunk_ids") or []) & val_gold:
+            if name == "train" and source_keys(q) & val_gold:
                 problems.append(f"train: {q['id']} shares a gold source with val (dev)")
     if a.test_pool:
         values = set()

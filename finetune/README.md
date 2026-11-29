@@ -9,6 +9,7 @@ Everything is local and free. The benchmark code, prompts, test sets and judge a
 |---|---|---|---|
 | 0 | `setup_env.sh` (venv `finetune/.venv`, torch cu130), `download_bases.sh [gemma] [30b] [80b]` (pinned revisions = the originals of the benchmarked GGUFs), llama.cpp for the export (`~/tools/llama.cpp`, release **v1.1.0** tarball, downloaded 29 Nov; CPU build of `llama-quantize`) | each PC | ~1 h (downloads 16 + 61 + 163 GB) |
 | 1 | `eval/make_questions.py --split train --per-domain 400 --out data/train.jsonl` (80B) | PC B | ~4 h |
+| 1b | `clean_train.py`: removes train questions whose source (chunk id, act + section or case citation, or chunk text, in ANY domain) is also a test/val source, and duplicates; removed rows with reasons in `eval/data/train-removed.jsonl` (29 Nov: 6,025 → 5,966) | PC A | seconds |
 | 2 | `prompts/run.sh --in eval/data/train.jsonl --out finetune/work/prompts-train.jsonl` and `--in eval/data/val.jsonl --out finetune/work/prompts-dev.jsonl --limit 300`; retrieval server must run | PC A | ~15 min |
 | 2b | check: `prompts/run.sh --in eval/data/test.jsonl --out finetune/work/prompts-check-test.jsonl --limit 40 --all-settings --route-cache eval/runs/route-cache.jsonl`, then `python3 finetune/check_prompts.py finetune/work/prompts-check-test.jsonl eval/runs/B0/gemma/answers.jsonl` must say 0 different (29 Nov: 360 / 360 identical) | PC A | 1 min |
 | 3 | `make_privacy.py --prompts finetune/work/prompts-train.jsonl --out finetune/work/prompts-privacy.jsonl` (train identity pool, ~13% privacy examples) | PC A | seconds |

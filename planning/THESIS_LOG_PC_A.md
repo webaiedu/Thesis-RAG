@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 29 Nov 2026, 15:12 (PC A).
+- **Last updated:** 29 Nov 2026, 15:13 (PC A).
 
 ---
 
@@ -24,7 +24,19 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
-### 29 Nov 2026, 15:12 (PC A): commit (Gemma N0, expert-review scripts, fine-tune fixes)
+### 29 Nov 2026, 15:13 (PC A): commit (cleaned training questions, clean_train.py, build_sft rule)
+- Committed `eval/data/train.jsonl` (5,966), `eval/data/train-removed.jsonl` (59), `finetune/clean_train.py`, `finetune/build_sft.py`, `finetune/README.md`, this log. PC B is told to pull, build its own training prompts and start teacher targets shard 1/2.
+
+### 29 Nov 2026, 15:11 (PC A): training questions cleaned (6,025 → 5,966); stricter leakage rule
+- PC B pushed `eval/data/train.jsonl` (c0babe5, 6,025 questions). As shared files are edited on PC A, PC A cleaned it with the new `finetune/clean_train.py` (backup of the full file: sha256 b68f0485…, scratchpad `train-full-6025.jsonl`).
+- Rule: a training question is removed if any of its gold sources is the same source as a test or val gold source, ignoring the domain: the same chunk id, the same act title + section (cases: citation) or the same chunk text. This is stricter than `gold_group`, which includes the domain (the root cause: ~100 sections exist in two domain files, and the hand-written / file test questions were picked outside the split). Then duplicate ids and duplicate question texts keep their first copy.
+- Removed 59 (`eval/data/train-removed.jsonl`, with `removed_reason`): test_source 41, val_source 4, same question as test/val 1, duplicate_id 1 (q-d69f60e90edd), duplicate_text 12; 23 source sections/cases. PC B's read-only estimate with the older rule was 39.
+- Kept 5,966: cases 620, children_women 556, criminal 761, education 708, family 418, labour 758, land 690, tax 751, uncategorized 704. Re-check: 0 problems, ids unique.
+- `build_sft.py` now uses the same domain-independent rule (`clean_train.source_keys`). Val vs test: 6 val questions share a source with the test set; val is only the dev set (epoch choice, never trained on), so `build_sft.py` leaves those out of dev and reports it instead of refusing.
+- Thesis wording: "Training questions whose source section (in any domain file) or case also served a test or validation question were removed (n = 45), as were 14 duplicates and one copy of a test-set question, leaving 5,966."
+- Test sets, val and the benchmark code are unchanged.
+
+### 29 Nov 2026, 15:07 (PC A): commit (Gemma N0, expert-review scripts, fine-tune fixes)
 - Committed: Gemma N0 law + files (answered and judged), `eval/expert_review/` (scripts, `questions-review.json`; not the .docx/.pdf), `finetune/` (`check_gpu.sh`, `export.sh`, `README.md`, prompt hash in `make_targets.py`/`build_sft.py`), this log. Not yet: 80B N0 (still running).
 - Personal data kept out of git: the members' names, student IDs and e-mails in the review document now come from `eval/expert_review/contacts.json` (gitignored); `build_doc.js` only reads it.
 
