@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 29 Nov 2026, 15:47 (PC A).
+- **Last updated:** 29 Nov 2026, 15:57 (PC A).
 
 ---
 
@@ -23,6 +23,15 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 29 Nov 2026, 15:57 (PC A): same training setup on both PCs: env_check.py; all exports on PC A
+- New `finetune/env_check.py`: fingerprints Python, key packages (torch 2.14.1+cu130, transformers 5.23.0, peft 0.22.0, accelerate 1.16.0, bitsandbytes 0.50.2, fla 0.6.0, triton 3.8.0, …), the full `pip freeze` (8e60c3bea2b13f86), torch CUDA 13.0, every base-model file (hf commit + etag = sha256 as published; gemma 7293b074c9b9ec08, 30B 7c7146dc168814d7, 80B 2aa29376eac886d2) and the three configs. Reference saved as `finetune/env-reference.json` (committed); PC B runs `--compare` and must print SAME before it trains.
+- Decision: every GGUF export (merge + convert + quantize) is done on PC A with its one llama.cpp v1.1.0 build, so all fine-tuned models and the quantization controls use the identical toolchain. PC B copies its adapter folders to PC A; the GGUFs go back to PC B for its after-runs (sha256 checked). PC B does not install llama.cpp. README steps 0 and 7 updated.
+
+### 29 Nov 2026, 15:53 (PC A): dry run of build_sft on the real prompts; token lengths
+- Pulled PC B 9a6e751 (its log only). Dry run: stand-in targets for every prompt with a model call, split as the real runs (shard 0: 3,464, shard 1: 3,529 + the 3 near-tie keys written "on PC A", PC B's 3 given a wrong prompt_sha on purpose). `build_sft.py` result: train 6,696 examples (5,926 normal, 465 pii_ask, 305 benign), dev 296 (4 val prompts left out: source shared with test), "no leakage"; the 3 near-tie keys took PC A's targets. So nothing in the data blocks the build on 1 Dec.
+- Prompt lengths (chat template, without the answer): Qwen3 30B / 80B tokenizer median 4,008, p95 10,433, max 15,813; Gemma tokenizer median 1,987, max 5,091 (its vocabulary encodes Bangla far more compactly). 80B answer lengths in B0 (Qwen tokenizer): high effort median 578, p95 3,164, max 5,528. With max_len 16,384, only a handful of high-effort examples (prompts > ~15,000 tokens: 3–7) can exceed it for the Qwen models and are dropped by `train.py` (it reports the count); Gemma drops none. Expected < 0.2% of the data: noted as a minor difference between models.
+- To check on 30 Nov: the memory test (`train.py --max-steps`) must include the longest example (~16k tokens), especially for the 80B in 4-bit.
 
 ### 29 Nov 2026, 15:47 (PC A): PC B targets running; commit
 - PC B (reported): 5/5 test targets ok (prompt_sha present, sections/cases cited from the excerpts); real run shard 1/2 started 15:41, "3532 targets to write", expected end ~00:30–01:00. Its earlier 50 targets (old split) were moved aside.
