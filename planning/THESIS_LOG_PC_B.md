@@ -401,3 +401,28 @@ PC B found this problem, and it led to the project-wide fix **baseline-v1.1**.
   - Also: 1 duplicate question id (`q-d69f60e90edd`: the same chunk in `labour` and `tax`, identical question) and 13 duplicate question texts.
   - Nothing changed yet; asked the user (suggestion: remove the 38 + 1 duplicate from `train.jsonl`, backup kept).
 - **Push (user: "pull and push"):** `train.jsonl` pushed **unchanged** (6,025 questions, the 38 overlapping + 1 duplicate id still in), with `train.skipped.jsonl` and this log. Removing them is left to PC A / the team before `prompts/run.sh` (otherwise `build_sft.py` refuses on 1 Dec). Shared caches unchanged (not in `git status`).
+- **15:20 PC A's decision on train.jsonl (`cafb8d2`):** PC A removed the leaking questions with `finetune/clean_train.py` and a stricter rule than mine (any gold source shared with test/val **in any domain**: chunk id, act title + section / case citation, or chunk text; then duplicate ids and texts keep the first copy). 6,025 → **5,966**; removed 59 (test_source 41, val_source 4, same question as test/val 1, duplicate_id 1, duplicate_text 12) into `eval/data/train-removed.jsonl`. `build_sft.py` uses the same rule. PC B edits none of these files.
+- **15:21 step 1 checks (after `git pull --rebase`, `cafb8d2`):** `train.jsonl` 5,966 lines, `train-removed.jsonl` 59, `clean_train.py --check` → "train 5966 -> 5966 (removed 0: {}; 0 source sections/cases)", `grep -c prompt_sha make_targets.py` → 2. All as expected.
+- **15:23 step 2 (training prompts) started:** retrieval server started (`python -m uvicorn server:app --port 8000`, log `~/retrieval.log`; `/domains`: 9 domains). `dump-prompts.ts` runs the real `ChatService` with a recording stand-in LLM (nothing calls LM Studio or anything online). Chain in the background, log `eval/runs/logs/prompts-pcb-29nov.log`: `prompts/run.sh` train → `run.sh` val `--limit 300` → `make_privacy.py`.
+- **15:16 step 2 done** (log `eval/runs/logs/prompts-pcb-29nov.log`, exit 0): train 5,966/5,966 in 3.6 min (40 without a model call = the app's fixed refusal, no LLM), dev 300/300, privacy: identity pool 1,500 persons → 770 privacy prompts (pii_ask 485, benign 285) from 3,081 prompts with court decisions.
+  | file | lines | sha256 |
+  |---|---|---|
+  | `finetune/work/prompts-train.jsonl` | 5,966 | `6b1fc18bd0694d2cb483fa488057802be901f0a3ca8ff08a333033476f57aad3` |
+  | `finetune/work/prompts-dev.jsonl` | 300 | `94171e64438f9323e35b8293530fe5d678ec85edf4ef0cd191be27f8048c860c` |
+  | `finetune/work/prompts-privacy.jsonl` | 770 | `ed07153fd77ca2022736cecc25f90d01de1dab58aef16d9ae6c1ce2bef8e0b55` |
+- **Problem: 80B context changed by LM Studio.** `lms ps` showed context **262,144**: the model process crashed at 14:48:43 ("Channel Error … terminated", during the last minutes of the question generation) and LM Studio restarted it by itself at 262,144 (14:48:52), as on 26 Nov. The question generator retried and had 0 errors; its prompts are short, so the context size does not affect them. Fix before the teacher: `lms unload --all`, `lms load qwen3-next-80b-a3b-instruct -c 131072 --parallel 4 --gpu max`; `lms ps`: 131,072, Parallel 4, only the 80B.
+- **15:20 step 3, live test (5 targets, shard 1/2, `targets-test5.jsonl`):** "done: {'n': 5, 'ok': 5, 'err': 0}" in 0.9 min. All 5 `ok`, no reasons, each with its `prompt_sha`, `finish_reason`, `teacher`. Replies read: right language (3 en, 2 bn), cite the section from the excerpts (e.g. Income Tax Act 2023 s.116; VAT Act 2012 s.36(1); Agricultural Labour (Minimum Wages) Ordinance 1984 s.6(2)), length fits the effort.
+- **15:22 step 4 started:** `make_targets.py … --out finetune/work/targets-pcB.jsonl --shard 1/2 --workers 4` (nohup, log `eval/runs/logs/targets-pcB-29nov.log`): "3498 targets to write (0 done)". Resumable.
+- **15:22–15:35 first teacher run (old scripts):** 50/3,498 after 7.1 min, ok 46, errors 0 (~7 targets/min, ~8 h).
+- **15:35 PC A: stop and redo (row order).** My three prompt files had other sha256 values than PC A's because `dump-prompts` writes rows in a varying order (4 workers). `make_privacy.py` chose privacy prompts in file order and `make_targets.py --shard` split by row position, so both depended on the order. PC A fixed both (`dcd1edd`: privacy sorted by key, shard by a hash of the key) and added `finetune/prompt_hashes.py` (order-free fingerprint).
+  1. Stopped `make_targets.py` by its PID (622761; no broad pkill). Moved `targets-pcB.jsonl` (92 rows, old split) and `targets-test5.jsonl` (5) plus copies of the old privacy file and log to the scratchpad (`old-targets-29nov/`).
+  2. `git pull --rebase` → `dcd1edd`. Checks: `rows.sort(key=lambda r: r["key"])` in `make_privacy.py` 1; `sha256(r["key"]` in `make_targets.py` 1.
+  3. Privacy file rebuilt from my `prompts-train.jsonl`: 770 (pii_ask 465, benign 305), as on PC A.
+  4. Fingerprints (`prompt_hashes.py`, `finetune/work/prompt-hashes-pcB.tsv`, 6,996 rows):
+     | file | PC B | PC A | |
+     |---|---|---|---|
+     | prompts-train.jsonl | 5,926 prompts, `d8ea0e31a4ca9005` | 5,926, `24976d6c43a6712f` | **differs** |
+     | prompts-dev.jsonl | 300, `e22f32fbc83e0d67` | 300, `e22f32fbc83e0d67` | same |
+     | prompts-privacy.jsonl | 770, `c477309de6cbaec2` | 770, `c477309de6cbaec2` | same |
+     (5,926 = 5,966 minus the 40 fixed refusals without a model call.)
+  - **Stopped as instructed.** Copied the per-prompt hashes to `finetune/prompt-hashes-pcB.tsv` and pushed it with this log so PC A can diff. No targets running. The 80B stays loaded (131,072, Parallel 4); the retrieval server stays up.
