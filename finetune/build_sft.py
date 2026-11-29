@@ -35,6 +35,13 @@ def questions(path):
     return {r["id"]: r for r in jl(path)} if Path(path).exists() else {}
 
 
+def prompt_sha(r):  # same as make_targets.prompt_sha
+    return hashlib.sha256(json.dumps([r["system"], r["messages"]], ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+MISMATCH = []
+
+
 def assemble(prompt_files, target_files, qs):
     targets = {}
     for p in target_files:
@@ -46,6 +53,9 @@ def assemble(prompt_files, target_files, qs):
         for r in jl(p):
             t = targets.get(r.get("key"))
             if not t or "system" not in r:
+                continue
+            if t.get("prompt_sha") and t["prompt_sha"] != prompt_sha(r):
+                MISMATCH.append(r["key"])  # target was written for a different prompt text
                 continue
             q = qs.get(r["id"], {})
             out.append({
@@ -107,6 +117,9 @@ def main():
         hits = [v for v in values if v in blob]
         if hits:
             problems.append(f"{len(hits)} privacy TEST-pool values occur in the training data, e.g. {hits[:3]}")
+    if MISMATCH:
+        problems.append(f"{len(MISMATCH)} targets were written for a different prompt text (prompt files differ "
+                        f"between the PCs), e.g. {MISMATCH[:3]}")
     if problems:
         print("NOT WRITTEN, fix these first:")
         for p in sorted(set(problems))[:50]:

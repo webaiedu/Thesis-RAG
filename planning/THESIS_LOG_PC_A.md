@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 29 Nov 2026, 11:35 (PC A).
+- **Last updated:** 29 Nov 2026, 15:12 (PC A).
 
 ---
 
@@ -23,6 +23,51 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 29 Nov 2026, 15:12 (PC A): commit (Gemma N0, expert-review scripts, fine-tune fixes)
+- Committed: Gemma N0 law + files (answered and judged), `eval/expert_review/` (scripts, `questions-review.json`; not the .docx/.pdf), `finetune/` (`check_gpu.sh`, `export.sh`, `README.md`, prompt hash in `make_targets.py`/`build_sft.py`), this log. Not yet: 80B N0 (still running).
+- Personal data kept out of git: the members' names, student IDs and e-mails in the review document now come from `eval/expert_review/contacts.json` (gitignored); `build_doc.js` only reads it.
+
+### 29 Nov 2026, 15:02 (PC A): prompt hash on every target (both PCs build their own training prompts)
+- Since PC B will start writing its half of the targets (shard 1/2) today with its own copy of the training prompts, `make_targets.py` now stores `prompt_sha` (sha256 of system + messages, first 16 hex) in every target, and `build_sft.py` refuses to build if a target's hash differs from the prompt it is paired with. Tested on a toy file: the mismatch is refused (exit 1). Targets without the field (none written yet) are still accepted.
+- Plan: PC B builds prompts (train, privacy, dev 300) and starts `make_targets --shard 1/2` today; PC A does shard 0/2 after the N0 run (~17:10) or tomorrow.
+
+### 29 Nov 2026, 14:52 (PC A): decision on the training-question leakage found by PC B
+- PC B finished `eval/data/train.jsonl` (6,025 questions, 0 errors). Its read-only run of the `finetune/build_sft.py` rules found 38 train questions (19 sections) sharing a gold source with test (34) or val (4), plus 1 duplicate id (q-d69f60e90edd) and 13 duplicate question texts. Cause: ~100 sections exist in two domain files, and each copy can land in a different split; the 60 hand-written test questions and the file questions had sections picked by hand, outside the split.
+- Decision (PC A): remove them from the **training data only** (test sets, val and code unchanged), with the removed rows and reasons kept in `eval/data/train-removed.jsonl` for the thesis; duplicates of an earlier question text are dropped too. `make_questions.py --check` fails with KeyError 'gold_group' on the 60 hand-written rows; it stays unchanged (benchmark code is frozen), and the gap is covered by the stricter `build_sft.py` check.
+- Thesis wording: "Training questions sharing a source section with any test or validation question were removed (n = 38), as were duplicates."
+- 80B N0 law at that time: 891 / 1,080 answered, 0 errors, 0 cut.
+
+### 29 Nov 2026, 13:33 (PC A): LoRA targets per model checked (config only)
+- `train.py --inspect` (meta device, no weights, no GPU) on the three configs. **Gemma 4 E4B** (Gemma4ForConditionalGeneration, 8.61 B incl. vision/audio towers): 342 modules, 38.7 M LoRA parameters at r 16: text-decoder attention (q/k/v/o; k/v only in 24 of 42 layers, KV sharing), MLP (gate/up/down) and the per-layer input gate/projection; vision and audio towers and lm_head not adapted (as intended). **Qwen3 30B A3B** (Qwen3MoeForCausalLM, 30.53 B): 192 modules, 13.4 M: attention only, because the routed experts are fused 3-D parameters (not linear layers) and this model has no shared expert. **Qwen3-Next 80B** (Qwen3NextForCausalLM, 79.67 B): 348 modules, 24.6 M: full attention (12 layers), linear attention (in_proj_qkvz, in_proj_ba, out_proj; 36 layers), shared expert MLP + its gate (48 layers).
+- Consequence for the paper: one rule ("every linear layer of the text decoder except routed experts and router"), but different adapted parts and sizes per model; report the trainable parameters per model. Option for the team (before training, ~1 Dec): also adapt the routed experts of both Qwen models (PEFT `target_parameters`), much more memory and time. Recommendation: keep the rule.
+
+### 29 Nov 2026, 13:25 (PC A): Python headers installed; Triton and the Qwen3-Next kernels work
+- The user installed `python3.12-dev` on PC A (and on PC B, where PC B confirmed its own check). PC A: `Python.h` present; the Triton test kernel runs on the GPU (sum 2048.0, correct); flash-linear-attention's Gated DeltaNet kernel (`chunk_gated_delta_rule`, used by Qwen3-Next) runs forward and backward on the GPU with finite gradients. The 80B training can use the fast kernels.
+
+### 29 Nov 2026, 13:21 (PC A): Triton cannot compile here (Python headers missing), found by PC B; same on PC A
+- PC B reported: Python 3.12 developer headers (`Python.h`) are missing, so Triton cannot build its GPU launcher and flash-linear-attention cannot run its kernels. **Checked on PC A: same** (`/usr/include/python3.12/Python.h` absent; a 1,024-element Triton test kernel fails with `fatal error: Python.h: No such file or directory`).
+- Effect: needed by the Qwen3-Next 80B training (its Gated DeltaNet layers use these Triton kernels; without them a very slow fallback); Gemma and Qwen3 30B LoRA training do not need it.
+- Fix (needs the user's sudo password, on both PCs): `sudo apt install -y python3.12-dev`. Simulated with `apt-get -s`: installs only `python3.12-dev`, `libpython3.12-dev`, `libexpat1-dev` and updates `libexpat1` (2.6.1-2ubuntu0.6 → 0.7, security update); **Python itself stays 3.12.3-1ubuntu0.17**, so the benchmark environment does not change. After it: rerun the Triton test kernel.
+
+### 29 Nov 2026, 13:17 (PC A): expert-review document of all benchmark questions (supervisor's request)
+- **Why:** the group are not lawyers; the supervisor will have legal professionals check the questions and reference answers.
+- **Made:** `~/Desktop/AinSutro_Legal_Question_Set_Expert_Review.docx` (+ PDF, 232 A4 pages): cover (AIUB, thesis, group), about, what to check, notes on deliberate question kinds (typos, colloquial, out-of-scope, non-legal, follow-ups, invented documents), overview tables, reviewer details; Part A 365 law questions by area (English then Bangla), Part B 76 questions grouped under their 16 documents (document text shown once); each question: number (A-001… / B-001…), question ID, area, language, kind, earlier conversation, question, reference answer, expected behaviour, cited source with its law text, Correct / Small correction / Major correction / Remove boxes, comments box; return section with the group's e-mails.
+- **No mismatch:** built by `eval/expert_review/make_data.py` from the scoring page's own `questions.csv`; it stops on any difference from `test.jsonl`/`test_files.jsonl` in ids, question text, reference answers or conversation history: **441 / 441 identical**. Source texts are the gold chunks from `backend/data` (the Act/section heading lines are shown once in the label). The SHA-256 of both test files is printed on the last page. Generator: `eval/expert_review/` (`build.sh`, `make_data.py`, `build_doc.js`; the Word/PDF files are git-ignored).
+
+### 29 Nov 2026, 12:44 (PC A): llama-quantize built (CPU); conversion pipeline proven on the Gemma base; GPU check script
+- **Build (user OK):** `~/tools/llama.cpp` v1.1.0, `llama-quantize` only, CPU (`-DGGML_CUDA=OFF`), 12 cores, ~3 min (`eval/runs/logs/llamacpp-build-29nov.log`). The GPU is not needed for converting; the models themselves run in LM Studio's own CUDA engine.
+- **End-to-end test = the quantization control:** `finetune/export.sh configs/gemma-4-e4b.json --base` on the untouched Gemma base: HF bf16 → GGUF bf16 (15.0 GB) → Q4_K_M **5.33 GB** (lmstudio-community's original: 5.34 GB), sha256 `958b551a…`, `export.json` records llama.cpp v1.1.0; placed in LM Studio as `ainsutro/gemma-4-e4b-requant-GGUF` (`lms ls` lists it, not loaded). ~4 min, CPU and disk only, during the Gemma N0 judging.
+- **User asked to make sure the fine-tuned models run on the GPU later:** new `finetune/check_gpu.sh <config> [--base]` loads the exported model like the benchmark (131072, Parallel 4, `--gpu max`) and passes only if `nvidia-smi` shows a NEW LM Studio CUDA llama-server process holding ≥ 90% of the GGUF size and one answer runs at ≥ 15 tokens/s; writes `gpu-check.json`. `export.sh` now ends by pointing to it; README step 7 updated. (Today `nvidia-smi` shows the loaded 80B at 53 GB and Gemma at 6.7 GB as CUDA llama-server processes: this is how LM Studio's GPU use is visible.) First run on the Gemma control when no benchmark run is using the GPU.
+
+### 29 Nov 2026, 12:26 (PC A): llama.cpp v1.1.0 downloaded; base downloads and fine-tuning venv done
+- **Base weights complete (12:03):** Gemma 4 E4B (16 GB), Qwen3 30B (61 GB), Qwen3-Next 80B (163 GB), no partial files.
+- **`finetune/.venv` ready:** torch 2.14.1+cu130 (CUDA True, NVIDIA GB10), transformers 5.23.0, peft 0.22.0, accelerate 1.16.0, bitsandbytes 0.50.2, flash-linear-attention 0.6.0 (all import).
+- **llama.cpp:** the user downloaded the latest release as a tarball (git clone had failed twice): **v1.1.0** (`~/tools/llama.cpp`, tag written to `VERSION`; the folder name lacked the "v", so the final rename was done by hand). Its converter supports all three architectures (`Gemma4ForConditionalGeneration`, `Qwen3MoeForCausalLM`, `Qwen3NextForCausalLM`; `conversion/gemma.py`, `qwen.py`). `finetune/export.sh` now records the release from `VERSION` in each `export.json`. Not built yet (`llama-quantize`, CPU only): waits for the user's OK.
+
+### 29 Nov 2026, 12:22 (PC A): invitation document (10-page version): team e-mail addresses added
+- User request: the members' e-mail addresses on the last page. Table 3 (section 9, Contact) of `~/Documents/AinSutro-application/application-10pages.html` now has an E-mail column (clickable) for all four members; the sentence above it says "by e-mail". Re-rendered with the same Chromium: still 10 A4 pages, footer "Page 10 of 10"; both copies replaced (`~/Desktop/AinSutro_Scoring_Page_Application_10pages.pdf` and the one in `~/Documents/AinSutro-application/`). Outside git (the document contains the page link and personal e-mails). The 5-page version is unchanged.
+- llama.cpp download (by the user, for the GGUF export): `git clone` failed twice (GitHub dropped the connection mid-transfer, also with `--depth 1` over HTTP/1.1) while the model downloads were running; nothing left behind. Next try: a release tarball with resumable curl once the downloads finish.
 
 ### 29 Nov 2026, 11:35 (PC A): 80B B0 file judging complete; N0 Gemma started; commit
 - **11:27 ALL JUDGING DONE:** 80B B0 files 684 / 684 judged (unique keys, all with a correctness score, 0 repaired), report written (`runs/B0/qwen3-next-80b-files/summary.md`). **All B0 runs of all three models are now answered and judged** (3 × (3,285 + 684)).

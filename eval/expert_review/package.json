@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Builds the expert-review Word document (build.sh)",
+  "dependencies": { "docx": "9.5.1" }
+}

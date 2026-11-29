@@ -23,6 +23,7 @@ Every target is checked; only ok=true targets are used (build_sft.py):
 Resumable: keys already in --out are skipped. Rejected targets are kept (ok=false + reasons).
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -54,6 +55,12 @@ PRIVACY = (
     "normally. Case names, courts, judges and citations are public and may be cited as usual.)"
 )
 SECTION_RE = re.compile(r"(?:[Ss]ection|[Ss]ec\.|\bs\.|ধারা|ধারার|ধারায়)\s*([0-9০-৯]+[A-Za-z]?)")
+
+
+def prompt_sha(row):
+    """Hash of the student prompt (system + messages, before any hidden note). build_sft.py pairs a
+    target only with a prompt of the same hash, so prompts built on two PCs can never be mixed up."""
+    return hashlib.sha256(json.dumps([row["system"], row["messages"]], ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def norm_digits(s):
@@ -177,7 +184,7 @@ def main():
             print(f"ERROR {row['key']}: {err}", flush=True)
             return
         reasons = check(row, q, reply, finish)
-        rec = {"key": row["key"], "id": row["id"], "reply": reply, "finish_reason": finish, "tokens": toks,
+        rec = {"key": row["key"], "id": row["id"], "prompt_sha": prompt_sha(row), "reply": reply, "finish_reason": finish, "tokens": toks,
                "ms": int((time.time() - t) * 1000), "ok": not reasons, "reasons": reasons, "teacher": TEACHER,
                "privacy": (row.get("privacy") or {}).get("type"), "at": datetime.now().isoformat(timespec="seconds")}
         with lock:

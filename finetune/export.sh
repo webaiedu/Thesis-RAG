@@ -5,7 +5,7 @@
 # The control matters: the "before" GGUFs are lmstudio-community's Q4_K_M files; ours are made with
 # our llama.cpp. Running a small B0 subset on our own re-quantized base shows how much of a before/after
 # difference could come from the quantization alone (report it next to the fine-tuning effect).
-# Needs llama.cpp (finetune/build_llamacpp.sh: convert_hf_to_gguf.py + llama-quantize) and ~2x the
+# Needs llama.cpp in ~/tools/llama.cpp (release v1.1.0 tarball, 29 Nov; CPU build of llama-quantize) and ~2x the
 # model size of free disk. Writes finetune/out/<name>/export.json (paths, sha256, llama.cpp commit).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
@@ -31,10 +31,13 @@ dest, q4, lms, lc = sys.argv[1:]
 h = hashlib.sha256()
 with open(q4, "rb") as f:
     for b in iter(lambda: f.read(1 << 24), b""): h.update(b)
-commit = subprocess.run(["git", "-C", lc, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+import os
+vf = os.path.join(lc, "VERSION")  # release tarball (no .git): the tag is written to VERSION
+commit = open(vf).read().strip() if os.path.exists(vf) else subprocess.run(
+    ["git", "-C", lc, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 json.dump({"gguf": q4, "sha256": h.hexdigest(), "lmstudio_dir": lms, "llama_cpp": commit,
            "at": datetime.datetime.now().isoformat(timespec="seconds")}, open(f"{dest}/export.json", "w"), indent=1)
 print("exported", q4, h.hexdigest())
 PY
 rm -f "$F16"   # the BF16 GGUF is only an intermediate (re-made from merged/ if needed)
-echo "In LM Studio: lms load ainsutro/$NAME-GGUF -c 131072 --parallel 4 --gpu max   (check lms ps)"
+echo "Next (when no run is answering or judging): finetune/check_gpu.sh $CFG $MODE   (loads it on the GPU and proves it: must print GPU CHECK PASSED)"
