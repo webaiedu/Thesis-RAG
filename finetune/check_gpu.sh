@@ -19,7 +19,10 @@ GGUF="$($PY -c "import json; print(json.load(open('$DEST/export.json'))['gguf'])
 ID="ainsutro-$NAME"
 apps() { nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits | grep llama-server || true; }
 BEFORE="$(apps | cut -d, -f1 | tr -d ' ' | sort)"
-lms load "ainsutro/$NAME-GGUF" --identifier "$ID" -c 131072 --parallel 4 --gpu max -y
+# LM Studio's model key is not the folder name (it lists e.g. "gemma-4-e4b-requant"): look it up by the folder
+KEY="$(lms ls --json | $PY -c "import json,sys; ks=[m['modelKey'] for m in json.load(sys.stdin) if str(m.get('path','')).startswith('ainsutro/$NAME-GGUF/')]; print(ks[0] if len(ks)==1 else '')")"
+[ -n "$KEY" ] || { echo "no single LM Studio model in ainsutro/$NAME-GGUF/ (run export.sh first; lms ls)"; exit 1; }
+lms load "$KEY" --identifier "$ID" -c 131072 --parallel 4 --gpu max -y
 sleep 5
 lms ps
 NEW="$(apps | while IFS=, read -r pid name mem; do echo "$BEFORE" | grep -qx "$(echo $pid)" || echo "$pid,$mem"; done | head -1)"
