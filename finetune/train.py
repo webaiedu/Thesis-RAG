@@ -15,6 +15,12 @@ Recipe (the same for every model; only the base and, for the 80B, 4-bit loading 
   - dev loss is evaluated every eval_steps; an adapter is saved at each epoch end, and the one with
     the lowest dev loss is kept as out/<name>/adapter (the test set is never used).
 Resumable: run the same command again; it continues from the last checkpoint in out/<name>/checkpoints.
+Day sessions only (30 Nov): a resume checkpoint every save_steps optimizer steps (only the newest is kept,
+besides the epoch-end ones). Stop cleanly with `touch out/<name>/STOP` or `kill <PID>` (SIGTERM): the current
+step finishes, a checkpoint is saved, the script exits ("stopped"); the same command continues (the Trainer
+restores the data order and random state). The model choice uses the epoch-end checkpoints only
+(out/<name>/epoch_ends.json), exactly as before. --max-steps N (memory test) trains on the N x batch x grad_accum
+LONGEST examples, so the longest one is in it, and writes no adapter.
 """
 import argparse
 import hashlib
@@ -23,6 +29,8 @@ import math
 import os
 import platform
 import re
+import shutil
+import signal
 import sys
 import time
 from datetime import datetime
@@ -33,7 +41,7 @@ import torch
 DEFAULTS = {
     "lora_r": 16, "lora_alpha": 32, "lora_dropout": 0.05,
     "learning_rate": 1e-4, "epochs": 2, "warmup_ratio": 0.03, "scheduler": "cosine", "weight_decay": 0.0,
-    "batch_size": 1, "grad_accum": 16, "max_len": 16384, "eval_steps": 100, "seed": 42,
+    "batch_size": 1, "grad_accum": 16, "max_len": 16384, "eval_steps": 100, "seed": 42, "save_steps": 20,
     "load_4bit": False, "gradient_checkpointing": True,
     "train": "finetune/work/sft-train.jsonl", "dev": "finetune/work/sft-dev.jsonl",
 }
@@ -167,6 +175,10 @@ def main():
     train = SFTData(cfg["train"], tok, cfg["max_len"])
     dev = SFTData(cfg["dev"], tok, cfg["max_len"])
     log(f"data: train {len(train)} (dropped {train.dropped} > {cfg['max_len']} tokens), dev {len(dev)}")
+    smoke = a.max_steps > 0
+    if smoke:   # memory test: only the longest examples, so the longest one is certainly trained on
+        train.items = sorted(train.items, key=lambda x: -len(x[0]))[: a.max_steps * cfg["batch_size"] * cfg["grad_accum"]]
+        log(f"memory test: {len(train)} longest examples, {len(train.items[0][0])}..{len(train.items[-1][0])} tokens")
 
     model = load_model(cfg)
     if cfg["load_4bit"]:
@@ -187,7 +199,50 @@ def main():
         "versions": {"torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,
                      "python": platform.python_version()},
     }
-    (out / "run.json").write_text(json.dumps(run, indent=1))
+    if not smoke and (out / "run.json").exists():      # resumed: keep the first start time
+        old = json.loads((out / "run.json").read_text())
+        run["started"] = old.get("started", run["started"])
+        run["resumed"] = old.get("resumed", []) + [datetime.now().isoformat(timespec="seconds")]
+    if not smoke:
+        (out / "run.json").write_text(json.dumps(run, indent=1))
+
+    # clean stop (day sessions): STOP file or SIGTERM/SIGINT -> save after the current step and exit
+    stop_file, stop = out / "STOP", {"asked": False}
+    if stop_file.exists():
+        stop_file.unlink()
+        log("removed an old STOP file")
+    def ask_stop(signum, frame):
+        if stop["asked"]:
+            raise KeyboardInterrupt
+        stop["asked"] = True
+        log(f"signal {signum}: stopping after the current step (send again to abort without saving)")
+    signal.signal(signal.SIGTERM, ask_stop)
+    signal.signal(signal.SIGINT, ask_stop)
+    ends_file = out / "epoch_ends.json"
+    epoch_ends = json.loads(ends_file.read_text()) if ends_file.exists() else []
+
+    class DaySessions(TrainerCallback):
+        def on_epoch_end(self, args, state, control, **kw):
+            if stop["asked"]:
+                return                                    # our stop also ends the epoch loop: not a real epoch end
+                                                          # (the Trainer's own flag is also set at the normal last epoch end)
+            control.should_save = True                    # the epoch-end checkpoints are the candidates
+            if state.global_step not in epoch_ends:
+                epoch_ends.append(state.global_step)
+                ends_file.write_text(json.dumps(epoch_ends))
+
+        def on_step_end(self, args, state, control, **kw):
+            if stop_file.exists():
+                stop["asked"] = True
+            if stop["asked"]:
+                control.should_save = True
+                control.should_training_stop = True
+
+        def on_save(self, args, state, control, **kw):    # keep epoch ends + the newest resume point only
+            for c in (out / "checkpoints").glob("checkpoint-*"):
+                s = int(c.name.split("-")[1])
+                if s != state.global_step and s not in epoch_ends:
+                    shutil.rmtree(c, ignore_errors=True)
 
     class JsonLog(TrainerCallback):
         def on_log(self, args, state, control, logs=None, **kw):
@@ -199,24 +254,39 @@ def main():
         output_dir=str(out / "checkpoints"), per_device_train_batch_size=cfg["batch_size"],
         per_device_eval_batch_size=1, gradient_accumulation_steps=cfg["grad_accum"],
         num_train_epochs=cfg["epochs"], max_steps=a.max_steps, learning_rate=cfg["learning_rate"],
-        lr_scheduler_type=cfg["scheduler"], warmup_ratio=cfg["warmup_ratio"], weight_decay=cfg["weight_decay"],
+        lr_scheduler_type=cfg["scheduler"], warmup_steps=cfg["warmup_ratio"],   # transformers 5: a value < 1 = ratio of all steps (was warmup_ratio) weight_decay=cfg["weight_decay"],
         bf16=True, gradient_checkpointing=cfg["gradient_checkpointing"],
         gradient_checkpointing_kwargs={"use_reentrant": False},
-        eval_strategy="steps", eval_steps=cfg["eval_steps"], save_strategy="epoch", save_total_limit=3,
+        eval_strategy="steps", eval_steps=cfg["eval_steps"],
+        save_strategy="no" if smoke else "steps", save_steps=cfg["save_steps"], save_total_limit=None,
         load_best_model_at_end=False, logging_steps=5, report_to=[], seed=cfg["seed"],
         remove_unused_columns=False, dataloader_num_workers=2,
     )
     trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=dev,
-                      data_collator=lambda b: collate(b, pad), callbacks=[JsonLog()])
+                      data_collator=lambda b: collate(b, pad),
+                      callbacks=[JsonLog()] if smoke else [JsonLog(), DaySessions()])
     ckpts = sorted((out / "checkpoints").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
     t0 = time.time()
-    trainer.train(resume_from_checkpoint=str(ckpts[-1]) if ckpts else None)
+    if ckpts and not smoke:
+        log(f"resuming from {ckpts[-1].name}")
+    trainer.train(resume_from_checkpoint=str(ckpts[-1]) if ckpts and not smoke else None)
+    if smoke:
+        peak = torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else 0
+        log(f"memory test done: {a.max_steps} steps, peak GPU memory {peak:.1f} GiB, {(time.time() - t0) / 60:.1f} min; no adapter written")
+        return 0
+    if stop["asked"]:
+        if stop_file.exists():
+            stop_file.unlink()
+        log(f"stopped at step {trainer.state.global_step}: checkpoint saved; run the same command to continue")
+        return 0
 
     # keep the epoch adapter with the lowest dev loss (epoch-end checkpoints; test set never used)
     from peft import set_peft_model_state_dict
     from safetensors.torch import load_file
     results = []
     for c in sorted((out / "checkpoints").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1])):
+        if int(c.name.split("-")[1]) not in epoch_ends:
+            continue                                      # resume points are not candidates
         set_peft_model_state_dict(model, load_file(str(c / "adapter_model.safetensors")))
         loss = trainer.evaluate()["eval_loss"]
         results.append((loss, c))
