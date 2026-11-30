@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 13:53 (PC A).
+- **Last updated:** 30 Nov 2026, 13:58 (PC A).
 
 ---
 
@@ -23,6 +23,12 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 13:58 (PC A): Scoring Page guide: how to judge C (question inside the file) and D (Banglish)
+- In the in-page guide's "Questions rating" part (English + Bangla), after Good, keep / Remove: "Two special kinds (added 30 Nov)".
+  - **C:** the Question box shows only the fixed "Summarize this file…"; read the real question in the attached document; keep if the reference answers it from the source.
+  - **D:** don't correct the spelling; the Bangla-script version is in the "Bangla translation" box and its A number is in the type line; check the meaning matches and the reference and source fit.
+- Deployed (`build.py` + Firebase). Live check: both new blocks and "Questions x / 513" are on the page, and `app.js?v=21` has the "Other: typos, informal, Banglish…" label.
 
 ### 30 Nov 2026, 13:53 (PC A): Banglish set added to the Questions rating (D-001…D-036; 513 total); expert-review Word document extended with Parts C and D
 - **Scoring page:** store `SPECIAL_TYPES` + `banglish`, so Banglish questions sit in the Law section's **Other** group instead of English. `clasp push -f` + `clasp deploy -i` on the same deployment id: **@15** "v15 banglish in Other group". The page's filter label and guide (en + bn) now name Banglish and D-001…D-036, total 513 (`app.js?v=21`). `build.py` + Firebase deploy, then the rows.
