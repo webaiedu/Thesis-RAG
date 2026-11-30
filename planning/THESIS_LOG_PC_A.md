@@ -24,6 +24,12 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 30 Nov 2026, 10:55 (PC A): transfer files between the PCs go through git (user's decision)
+- User: push every transfer file that fits in git so PC B can access it. `finetune/.gitignore` now ignores `work/*` except `targets-pcA.jsonl`, `targets-pcA-fix.jsonl`, `targets-pcB.jsonl`, `sft-train.jsonl.gz`, `sft-dev.jsonl.gz` (prompts, test targets and the context-262,144 targets stay local). New `finetune/transfer-sha256.txt`: sha256 + rows of every transferred file; the receiving PC runs `sha256sum -c` on it.
+- Committed now: `targets-pcA-fix.jsonl` (6 rows, sha256 a568e21c…). Later: `targets-pcA.jsonl` when PC A's run ends (~21:00–21:30), PC B commits `targets-pcB.jsonl` and adds its line to `transfer-sha256.txt` when its run ends (~17:30), SFT files gzipped after `build_sft.py`.
+- Not possible in git (GitHub refuses files > 100 MB): fine-tuned GGUFs (Gemma ~5 GB, 30B ~18 GB), fine-tuned bge-m3 (~2 GB) and its index (~1 GB): rsync over the LAN (PC A 172.16.38.121, SSH on) or USB, sha256 checked. LoRA adapters (B → A): git if every file is < 100 MB, decided when they exist.
+- Law and court texts inside the SFT prompts are already in the repo (`backend/data/*.jsonl` incl. `cases.jsonl`); the privacy examples use invented persons only.
+
 ### 30 Nov 2026, 10:45 (PC A): decision: both PCs keep the 80B at context 131,072; commit
 - User decision: both PCs keep the same context (131,072, Parallel 4) for the teacher targets and later runs. SFT files go to PC B through git (gzipped, because sft-train will be ~110 MB, above GitHub's 100 MB limit). How the target files move is still open (git or rsync).
 - Committed: `finetune/check_gpu.sh` (model key lookup), `planning/NEXT_STEPS.md` (teacher-target state), this log. Not committed: `finetune/work/` (targets), `finetune/out/` (gpu-check.json), `eval/runs/logs/`.

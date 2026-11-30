@@ -2,6 +2,13 @@
 .venv/
 models/
 out/
-work/
+# work/: local only, except the files that move between PC A and PC B through git (user's decision, 30 Nov):
+# the teacher targets of each PC and the gzipped SFT files (sft-train is > 100 MB raw). Checked with transfer-sha256.txt.
+work/*
+!work/targets-pcA.jsonl
+!work/targets-pcA-fix.jsonl
+!work/targets-pcB.jsonl
+!work/sft-train.jsonl.gz
+!work/sft-dev.jsonl.gz
 prompts/dist/
 *.gguf
