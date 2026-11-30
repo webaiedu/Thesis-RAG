@@ -1,3 +1,18 @@
+# State at 30 Nov 14:20 (PC A stopped for a shutdown) → resume
+
+Start prompt: `~/Desktop/"Tomorrows promt.txt"` (PC A). Details: `planning/THESIS_LOG_PC_A.md`, 30 Nov entries.
+
+| Item | Status |
+|---|---|
+| **Teacher targets PC A** (shard 0/2) | **1,708 / 3,464** (95.3% ok, 0 errors, 0 broken lines), stopped cleanly 14:19, **1,756 left**, resumable (`make_targets.py … --out finetune/work/targets-pcA.jsonl --shard 0/2 --workers 4`), ~3.5–4 h alone. 80B must be at **131072 / Parallel 4** |
+| **Teacher targets PC B** (shard 1/2) | 2,355 / 3,532 at 13:59 (95.9% ok today, 0 errors); expected end ~16:15–16:20; then push `targets-pcB.jsonl` + log, PC A checks it and adds the sha256 line |
+| **Split of PC A's rest** | optional, if PC B is idle: by key list (`--keys`), so no prompt is written twice; user decides |
+| **Temperature guard v2** | `benchmark/temp_guard.sh start\|stop\|status` (sudo) on both PCs; restart after every reboot; ≤ ~74 °C, no measurable slowdown |
+| **Add-on test sets** | `eval/data/test_files_only.jsonl` (36, question inside the file) and `eval/data/test_banglish.jsonl` (36, Banglish twins of Bangla questions); frozen sets unchanged; before-runs ~3 Dec (B0 9 settings + N0 3 settings, 864 answers per model for both) + 80B judging; after-runs with the others |
+| **Scoring page** | Questions rating live with **513** (441 + C-001…036 + D-001…036; store @15); Word doc with Parts C/D (297 pages) on the Desktop |
+| **Next** | finish targets → `build_sft.py` → training (PC A 80B QLoRA; PC B Gemma, then 30B) → exports on PC A + add-on before-runs (~3 Dec) → after-runs → judging → `eval/stats.py` |
+
+---
 # State at the end of 29 Nov 2026 (PC A) → start of 30 Nov
 
 | Item | Status |

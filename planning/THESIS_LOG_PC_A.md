@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 13:58 (PC A).
+- **Last updated:** 30 Nov 2026, 14:21 (PC A).
 
 ---
 
@@ -23,6 +23,13 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 14:21 (PC A): CHECKPOINT: PC A stopped for a shutdown (user)
+- **Teacher run stopped at 14:19** on the user's instruction (the PC shuts down for a while). The watcher was stopped first, then the run by its PID (128224), which exited in 2 s. My first stop command used a `pgrep` pattern that also matched its own shell and killed it; the watcher and my end-of-run waiter stopped, and the run was then stopped by its exact PID. Lesson, written into the start prompt: stop by exact PID only.
+- **`finetune/work/targets-pcA.jsonl`:** **1,708 / 3,464** rows, 1,628 ok (**95.3%**), 0 broken lines (the file ends with a newline), 1,708 unique keys, all with `prompt_sha`, 0 errors; last log line "1700/3464 ok 1621 errors 0 227.8 min". **1,756 left**, resumable with the same command. Not committed (only when complete).
+- **PC B** (last push 13:59): 2,355 / 3,532, 95.9% ok today, 0 errors, guard running; expected end ~16:15–16:20 if it keeps running.
+- The temperature guard and the 80B in LM Studio end with the shutdown (clocks reset at boot); restart both before resuming (start prompt, steps 1–2). The 15:30 reminder timer was stopped.
+- **Start prompt** for the next session: `~/Desktop/"Tomorrows promt.txt"`; state summary: `planning/NEXT_STEPS.md` top section "State at 30 Nov 14:20".
 
 ### 30 Nov 2026, 13:58 (PC A): Scoring Page guide: how to judge C (question inside the file) and D (Banglish)
 - In the in-page guide's "Questions rating" part (English + Bangla), after Good, keep / Remove: "Two special kinds (added 30 Nov)".
