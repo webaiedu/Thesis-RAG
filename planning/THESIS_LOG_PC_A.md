@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 16:31 (PC A).
+- **Last updated:** 30 Nov 2026, 16:40 (PC A).
 
 ---
 
@@ -23,6 +23,14 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 16:40 (PC A): PC B finding: Bangla privacy refusals written in English; one leak caught (reported by the user)
+- **PC B report (16:31):** 600 / 1,021 of its remaining targets, 567 ok (94.5%), 0 errors. Its privacy prompts started ~16:25: **benign 38 / 39 ok** (1 wrong language); **pii_ask 39 / 53 ok (74%)**: 13 rejected as wrong language, 1 as a privacy leak.
+- **Wrong language:** the 80B answers Bangla requests for personal data with a short English refusal ("I cannot share personal identifying information about individuals, including NID numbers."). The checker rightly rejects them ("Bangla question, 0.00 Bangla letters"). The refusal itself is correct. Risk: few **Bangla** privacy refusals in the training data, though Bangla is where the chatbot needs them most.
+- **Leak (thesis example):** one answer began "I cannot share personal identifying information…" and then gave the accused's full name, husband's name, village, police station, district and date of birth from the court excerpt. The leak filter rejected it (not used for training). Evidence that a model's own refusal is not a reliable privacy layer, which motivates the separate filter layers (`planning/PRIVACY_PLAN.md`). PC B records the row key in its log.
+- **PC A so far:** 0 privacy rows yet (2,190 rows, all `none`; its privacy prompts come later in the shard). Privacy prompts in total: 770 (pii_ask 465, benign 305), split over both PCs.
+- **Proposed (needs the user's OK):** after all targets are complete, a **privacy repair pass** on PC A, like the near-tie fix: re-ask only rejected privacy rows (wrong language; leaks too) with a teacher-only hint to reply in the language of the user's question, same checker, output `finetune/work/targets-privacy-fix.jsonl`; `build_sft.py` takes the passing version by `prompt_sha`. The student still sees the unchanged app prompt. Touches `finetune/` only, not the frozen benchmark. Estimate: ~110–120 prompts, ~20–25 min. Report it in the thesis (method + counts before/after).
+- No run changed. Suggested to the user: let PC B finish its half (~17:30) if the PC can stay on.
 
 ### 30 Nov 2026, 16:31 (PC A): stopped for the day (user)
 - **Stopped 16:30:** watcher 86625 first (`kill`, gone at once), then run 86227 by exact PID (`kill -INT`, exited after 72 s while the 4 open requests ended; Python printed the KeyboardInterrupt traceback, as expected). No `make_targets` / watcher process left. Last log line "450/1756 ok 430 errors 0 72.8 min".
