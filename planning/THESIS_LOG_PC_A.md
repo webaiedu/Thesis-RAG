@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 12:58 (PC A).
+- **Last updated:** 30 Nov 2026, 13:12 (PC A).
 
 ---
 
@@ -23,6 +23,15 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 13:12 (PC A): temperature guard v2 (no bouncing; start/stop/status commands)
+- **Problems with v1:** (1) it swung 63–76 °C, because it raised the clock after one cool reading and the GPU heated straight back up in a minute at full speed; (2) the restart line `sudo pkill -f temp_guard.sh; sudo -b …`, run twice by the user at 13:06, killed both guards, since `pkill -f` also matches its own `sudo` and two starts raced. From 13:06 PC A ran without a guard (79 °C at 13:15 uncapped; run unaffected).
+- **v2 (`benchmark/temp_guard.sh start|stop|restart|status`):** the ceiling starts at 2,400 MHz (uncapped the GPU reaches only ~2,430–2,470 MHz, power-limited). It acts on the 30-s average. Steps are 100 MHz, down at most every 60 s (two steps at ≥ 78 °C) when avg ≥ 74 °C, up only after avg ≤ 70 °C for 5 min. If it is hot again within 10 min of a step up, that step is blocked for 30 min, then 60, 120, up to 4 h. The floor is 1,500 MHz, so jobs never stop. `start` refuses to start a second copy; `stop` kills only the guard loop (never `sudo`), waits for it to exit and resets clocks.
+- **Tested on a simulated GPU** (`TEST=1`, 10-s steps, ±0.6 °C noise), 8 h per scenario. In all four (2 heat slopes × normal/hotter room) the max after the first 10 min was 72.7–74.3 °C and 0% of the time was above 75 °C. Ceiling changes: 0–9 in 8 h (v1: about one a minute). Average clock 79–93% of uncapped. Token generation is limited mostly by memory bandwidth, so the real slowdown is smaller: today at a 2,100–2,400 ceiling targets/min did not change measurably. start / second start / status / stop tested end to end.
+
+### 30 Nov 2026, 13:05 (PC A): temperature guard tuned (5-minute hold before raising the clock again)
+- **Observed 12:53–13:03:** the guard capped at 75–76 °C (2400, once 2100 MHz) and the GPU cooled to 63–68 °C within a minute. But it raised the ceiling again after one cool reading, and the GPU heated straight back to 75–76 °C: a 63–76 °C swing. The board-max sensor reached 82 °C; it is not controlled, only logged. **Run speed unaffected:** 50 targets per 6.5–7.2 min both before and after 12:53 (1,100/3,464 at 13:03, 0 errors).
+- **Change:** `HOLD=300`. The ceiling is raised only after the GPU has stayed at or below 70 °C for 5 minutes, so it stays at the lower step instead of bouncing. At 2400 MHz the GPU runs at ~2,360 MHz vs ~2,430 uncapped (~3%). Takes effect when the guard is restarted (`sudo pkill -f temp_guard.sh`, then `sudo -b bash benchmark/temp_guard.sh`).
 
 ### 30 Nov 2026, 12:58 (PC A): the 36 file-only items added to the Questions rating (C-001…C-036; 441 → 477)
 - The user asked (30 Nov) for the experts to check the new file-only items too. New `human.py push-qreview-fileonly` (`--dry` to preview): it sends the 36 Questions rows (same columns as `questions.csv`, test "file", rank 10001+, no double rating) and 36 QReview rows (number C-001…, area, type "Question written inside the file (nothing typed) · <format>", expected behaviour, gold source texts), then builds the questions queue. Store result: questions +36, qreview +36, queue +36. Live progress total **477** (law 365, file 112: photo 37, scan 37, word 17, pdf 21); 0 rated.
