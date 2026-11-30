@@ -55,7 +55,13 @@ function qBlock(q, extra) {
     }
     rows.push(new TableRow({ children: [labelCell("Earlier conversation"), cell(ps, BODY)] }));
   }
-  rows.push(new TableRow({ cantSplit: true, children: [labelCell("Question"), cell(lines(q.question, { bold: true, size: 22 }), BODY)] }));
+  rows.push(new TableRow({ cantSplit: true, children: [labelCell(q.file_question ? "Message sent" : "Question"), cell(lines(q.question, { bold: true, size: 22 }), BODY)] }));
+  if (q.file_question) {     // Part C: nothing was typed; the real question is inside the document
+    rows.push(new TableRow({ cantSplit: true, children: [labelCell("Question written in the document"), cell(lines(q.file_question, { bold: true, size: 22 }), BODY)] }));
+  }
+  if (q.twin_no) {           // Part D: the same question in Bangla script (Part A)
+    rows.push(new TableRow({ cantSplit: true, children: [labelCell("Same question in Bangla script"), cell([para([run(q.twin_no + ":  ", { bold: true, size: 20 }), run(q.twin_question, { size: 21 })])], BODY)] }));
+  }
   rows.push(new TableRow({ children: [labelCell("Reference answer"), cell(lines(q.reference, { size: 21 }), BODY)] }));
   if (!q.expected.startsWith("Answer from Bangladesh law")) {
     rows.push(new TableRow({ cantSplit: true, children: [labelCell("Expected behaviour"), cell(lines(q.expected, { size: 21, italics: true }), BODY)] }));
@@ -108,8 +114,9 @@ const cover = [
   para([run("Expert review of the benchmark questions and reference answers", { size: 28, color: TEXTGREY })], { alignment: AlignmentType.CENTER, spacing: { after: 900 } }),
   para([run("Undergraduate thesis", { size: 20, color: TEXTGREY })], { alignment: AlignmentType.CENTER }),
   para([run("Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering", { size: 22, italics: true })], { alignment: AlignmentType.CENTER, spacing: { after: 900 } }),
-  para([run(`${data.meta.questions} questions  ·  ${data.meta.law} law questions  ·  ${data.meta.file} questions about ${data.meta.documents} documents`, { size: 21 })], { alignment: AlignmentType.CENTER, spacing: { after: 120 } }),
-  para([run(`Question set version 1 (frozen 22 November 2026)  ·  Document prepared ${dateText}`, { size: 20, color: TEXTGREY })], { alignment: AlignmentType.CENTER, spacing: { after: 1400 } }),
+  para([run(`${data.meta.questions} questions  ·  ${data.meta.law} law questions  ·  ${data.meta.file} questions about ${data.meta.documents} documents`, { size: 21 })], { alignment: AlignmentType.CENTER, spacing: { after: 60 } }),
+  para([run(`${data.meta.fileonly} questions written inside ${data.meta.fileonly_documents} documents  ·  ${data.meta.banglish} questions in Banglish`, { size: 21 })], { alignment: AlignmentType.CENTER, spacing: { after: 120 } }),
+  para([run(`Question set version 1 (frozen 22 November 2026; Parts C and D added 30 November 2026)  ·  Document prepared ${dateText}`, { size: 20, color: TEXTGREY })], { alignment: AlignmentType.CENTER, spacing: { after: 1400 } }),
   para([run("Prepared by", { size: 20, bold: true, color: ACCENT })], { alignment: AlignmentType.CENTER, spacing: { after: 80 } }),
   ...[["Niloy Paul", "23-52773-2"], ["Arnob Sarker Supta", "23-52080-2"], ["Nipa Akter", "23-51573-2"], ["MD. Farhat Anjum", "23-52028-2"]]
     .map(([n, id]) => para([run(`${n}  (${id})`, { size: 20 })], { alignment: AlignmentType.CENTER, spacing: { after: 40 } })),
@@ -119,20 +126,24 @@ const cover = [
 // ---------------- introduction ----------------
 const counts = {};
 for (const q of data.law) { counts[q.area] = counts[q.area] || { English: 0, Bangla: 0 }; counts[q.area][q.lang]++; }
-const areaRows = Object.entries(counts).map(([a, c]) => [a, c.English, c.Bangla, c.English + c.Bangla]);
+const areaRows = Object.entries(counts).map(([a, c]) => [a, c.English, c.Bangla, 0, c.English + c.Bangla]);
 const fileLang = { English: 0, Bangla: 0 };
 for (const d of data.files) fileLang[d.lang] += d.questions.length;
-areaRows.push(["Questions about attached documents", fileLang.English, fileLang.Bangla, data.meta.file]);
-areaRows.push(["Total", areaRows.reduce((s, r) => s + r[1], 0), areaRows.reduce((s, r) => s + r[2], 0), data.meta.questions]);
+areaRows.push(["Questions about attached documents (Part B)", fileLang.English, fileLang.Bangla, 0, data.meta.file]);
+const foLang = { English: 0, Bangla: 0 };
+for (const d of data.fileonly) foLang[d.lang] += d.questions.length;
+areaRows.push(["Questions written inside a document (Part C)", foLang.English, foLang.Bangla, 0, data.meta.fileonly]);
+areaRows.push(["Law questions in Banglish (Part D)", 0, 0, data.meta.banglish, data.meta.banglish]);
+areaRows.push(["Total", ...[1, 2, 3].map((k) => areaRows.reduce((s, r) => s + r[k], 0)), data.meta.questions]);
 const typeCount = {};
-for (const q of data.law.concat(...data.files.map((d) => d.questions))) typeCount[q.type] = (typeCount[q.type] || 0) + 1;
+for (const q of data.law.concat(...data.files.map((d) => d.questions), ...data.fileonly.map((d) => d.questions), data.banglish)) typeCount[q.type] = (typeCount[q.type] || 0) + 1;
 
 const intro = [
   h1("1. About this document"),
   body("AinSutro is an AI assistant for Bangladesh law, developed as an undergraduate thesis at the Department of Computer Science, AIUB. It answers legal questions in Bangla and English using the text of Bangladesh Acts and judgments of the Supreme Court of Bangladesh (Supreme Court Online Bulletin), and it can read documents that users upload."),
   body(`To measure how accurate the assistant is, the research group prepared a fixed set of ${data.meta.questions} test questions. Each question has a short reference answer and the exact legal source (Act and section, or court decision) it is based on. Three AI models answered every question, an automatic judge scored their answers, and legal experts are now scoring the same answers on the AinSutro Scoring Page.`),
   body("The questions and reference answers were drafted with the help of an AI model from the cited legal text and then checked by the research group. The members of the group are computer science students, not lawyers. We therefore ask a legal professional to check that every question and reference answer is legally sound. Your corrections will be used to correct or remove questions before the final results are reported."),
-  body("This document contains every question exactly as it is used in the study and shown on the scoring page. Each question carries a fixed number (A-001 to A-365, B-001 to B-076) and a question ID; please keep both when you write a correction, so it can be matched to the study data.", { bold: true }),
+  body(`This document contains every question exactly as it is used in the study and shown on the scoring page. Each question carries a fixed number (A-001 to A-365, B-001 to B-076, C-001 to C-${String(data.meta.fileonly).padStart(3, "0")}, D-001 to D-${String(data.meta.banglish).padStart(3, "0")}) and a question ID; please keep both when you write a correction, so it can be matched to the study data. Parts C and D were added on 30 November 2026.`, { bold: true }),
   h1("2. What we ask you to check"),
   body("For each question, please read the question, the reference answer and the source text, and consider:"),
   bullet([run("Is the question clear and meaningful as a question about Bangladesh law?")]),
@@ -150,10 +161,12 @@ const intro = [
   bullet([run("A few questions are not legal at all ", { bold: true }), run("(for example, a cooking recipe). They test that the assistant also handles ordinary questions; they need no legal review.")]),
   bullet([run("Follow-up questions ", { bold: true }), run("are shown with the earlier part of the conversation; please judge the last question in that context.")]),
   bullet([run("Questions about documents (Part B) ", { bold: true }), run("refer to invented documents such as an appointment letter or a talaq notice. All names, numbers and places in them are fictitious. Each document is shown once, followed by its questions; the same document was given to the assistant as a typed file, a scanned PDF or a phone photo.")]),
+  bullet([run("Questions written inside a document (Part C) ", { bold: true }), run("test a user who attaches a document and types nothing. The assistant then receives only the fixed message \"Summarize this file and point out anything legally important.\" together with the document, and the person's real question is written in the document itself (shown under \"Question written in the document\"). Please judge whether the reference answer correctly answers that question.")]),
+  bullet([run("Banglish questions (Part D) ", { bold: true }), run("are Bangla questions typed in English letters, as many users write (some also mix in English words). Each has exactly the same meaning as a Bangla question in Part A, whose number is shown, and uses the same reference answer and source. Please do not correct the spelling; check only that the Banglish says the same thing as the Bangla question.")]),
   bullet([run("The legal source texts ", { bold: true }), run("are reproduced from the assistant's database (Acts as published on the Bangladesh Laws portal and judgments from the Supreme Court Online Bulletin). If you know that a provision has since been amended or repealed, please note it.")]),
   h1("4. The question set at a glance"),
   para([run("Table 1. Questions by legal area and language", { bold: true, size: 20 })], { spacing: { after: 80 } }),
-  simpleTable(["Legal area", "English", "Bangla", "Total"], areaRows, [5038, 1500, 1500, 1600]),
+  simpleTable(["Legal area", "English", "Bangla", "Banglish", "Total"], areaRows, [4438, 1250, 1250, 1300, 1400]),
   para("", { spacing: { after: 200 } }),
   para([run("Table 2. Questions by kind", { bold: true, size: 20 })], { spacing: { after: 80 } }),
   simpleTable(["Kind of question", "Questions"], Object.entries(typeCount).sort((a, b) => b[1] - a[1]), [7038, 2600]),
@@ -202,6 +215,41 @@ data.files.forEach((d, i) => {
   for (const q of d.questions) partB.push(...qBlock(q, `given as ${q.format}`));
 });
 
+// ---------------- Part C ----------------
+const FO_TITLES = {
+  "fo01-resignation": "Worker's letter about resigning", "fo02-shop-cash": "Shop owner's note about a cashier",
+  "fo03-second-marriage": "Wife's letter about a second marriage", "fo04-cheque": "Cheque return memo with a note",
+  "fo05-trade-licence": "Trade licence office message with a note", "fo06-preemption": "Letter about a co-sharer's land sold to an outsider",
+  "fo07-late-wages": "Workers' letter about late wages", "fo08-child-arrest": "Mother's letter about her arrested son",
+  "fo09-hindu-marriage": "Question about an unregistered Hindu marriage", "fo10-late-return": "Question about a late income tax return",
+  "fo11-land-grab": "Written statement about land taken by force", "fo12-leaflet": "Leaflet calling a shopkeeper a thief, with his question",
+};
+const partC = [para([new PageBreak()]),
+  h1(`Part C. Questions written inside a document (C-001 to C-${String(data.meta.fileonly).padStart(3, "0")})`),
+  body("Here the user attached the document and typed nothing, so the assistant received only the fixed message \"Summarize this file and point out anything legally important.\" The person's actual question is written in the document. Each document is invented (all names, numbers and places are fictitious) and is shown once, followed by its three items: the same document given as a typed file, a scanned PDF and a phone photo, with the same question and reference answer.")];
+for (const d of data.fileonly) {
+  partC.push(h2(`Document ${d.doc.toUpperCase().split("-")[0]}: ${FO_TITLES[d.doc] || d.doc} (${d.lang})`));
+  partC.push(new Table({
+    width: { size: W, type: WidthType.DXA }, columnWidths: [W],
+    rows: [new TableRow({ children: [cell(lines(d.text, { size: 19 }), W, { shading: { fill: LIGHT, type: ShadingType.CLEAR, color: "auto" } })] })],
+  }));
+  partC.push(para("", { spacing: { after: 160 } }));
+  for (const q of d.questions) partC.push(...qBlock(q, `given as ${q.format}`));
+}
+
+// ---------------- Part D ----------------
+const partD = [para([new PageBreak()]),
+  h1(`Part D. Law questions in Banglish (D-001 to D-${String(data.meta.banglish).padStart(3, "0")})`),
+  body("Bangla questions typed in English letters (\"Banglish\"), as many users write. Each is a Banglish version of a Bangla question in Part A with exactly the same meaning, so it uses the same reference answer and source; the Part A number and the Bangla text are shown in each block. Grouped by legal area. Please do not correct the spelling; check that the Banglish says the same thing as the Bangla question.")];
+area = null;
+for (const q of data.banglish) {
+  if (q.area !== area) {
+    area = q.area;
+    partD.push(h2(`${area} (${data.banglish.filter((x) => x.area === area).length} questions)`));
+  }
+  partD.push(...qBlock(q, q.style === "code_mixed" ? "mixed with English words" : "Banglish"));
+}
+
 // ---------------- closing ----------------
 const closing = [
   para([new PageBreak()]),
@@ -213,7 +261,7 @@ const closing = [
   body("Department of Computer Science, American International University-Bangladesh (AIUB)."),
   body("Thank you for your time and expertise.", { italics: true }),
   para("", { spacing: { after: 400 } }),
-  para([run("Reference for the research group: the questions in this document are identical to the frozen test set used in the study (SHA-256 of test.jsonl " + data.meta.sha256["test.jsonl"].slice(0, 16) + "…, test_files.jsonl " + data.meta.sha256["test_files.jsonl"].slice(0, 16) + "…) and to the questions on the AinSutro Scoring Page.", { size: 16, color: TEXTGREY })]),
+  para([run("Reference for the research group: the questions in this document are identical to the frozen test set used in the study (SHA-256 of test.jsonl " + data.meta.sha256["test.jsonl"].slice(0, 16) + "…, test_files.jsonl " + data.meta.sha256["test_files.jsonl"].slice(0, 16) + "…, test_files_only.jsonl " + data.meta.sha256["test_files_only.jsonl"].slice(0, 16) + "…, test_banglish.jsonl " + data.meta.sha256["test_banglish.jsonl"].slice(0, 16) + "…) and to the questions on the AinSutro Scoring Page.", { size: 16, color: TEXTGREY })]),
 ];
 
 const doc = new Document({
@@ -248,7 +296,7 @@ const doc = new Document({
       })] }),
       first: new Footer({ children: [para("")] }),
     },
-    children: [...cover, ...intro, ...partA, ...partB, ...closing],
+    children: [...cover, ...intro, ...partA, ...partB, ...partC, ...partD, ...closing],
   }],
 });
 

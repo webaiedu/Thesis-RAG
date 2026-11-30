@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 13:12 (PC A).
+- **Last updated:** 30 Nov 2026, 13:53 (PC A).
 
 ---
 
@@ -23,6 +23,25 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 13:53 (PC A): Banglish set added to the Questions rating (D-001…D-036; 513 total); expert-review Word document extended with Parts C and D
+- **Scoring page:** store `SPECIAL_TYPES` + `banglish`, so Banglish questions sit in the Law section's **Other** group instead of English. `clasp push -f` + `clasp deploy -i` on the same deployment id: **@15** "v15 banglish in Other group". The page's filter label and guide (en + bn) now name Banglish and D-001…D-036, total 513 (`app.js?v=21`). `build.py` + Firebase deploy, then the rows.
+- **New `human.py push-qreview-addons [--set all|fileonly|banglish] [--dry]`** (replaces `push-qreview-fileonly`). It reads the C/D numbers, areas, types and sources from `eval/expert_review/questions-review.json`, so the page and the Word document cannot disagree, and checks each item against its test file. For Banglish the Bangla-script twin is stored as the page's "Bangla translation" (instead of a Google translation of Banglish) and the type line names the twin's A number. Result: questions +36, qreview +36, queue +36 (the C rows were already in and were skipped). Live: **513** = law 401 (en 161, bn 158, other 82 = 46 + 36) + file 112; 0 rated. The C numbers were checked identical to the ones pushed at 12:58 (36/36).
+- **Word document** (`eval/expert_review/make_data.py` + `build_doc.js`, `build.sh`):
+  - **Part C** (12 documents, each shown once, then its 3 format items with "Message sent" + "Question written in the document").
+  - **Part D** (by area; each block shows "Same question in Bangla script: A-xxx" + its text; heading says Banglish or mixed with English words).
+  - Also updated: the cover (513 questions; "Parts C and D added 30 November 2026"), the intro, two new "points to keep in mind", Table 1 with a Banglish column and C/D rows, Table 2 types, and the sha256 of the two new test files in the reference line.
+  - `make_data.py` still stops if the 441 differ from the page or the test sets, and now also if a Banglish item's source differs from `test.jsonl`. **297 pages** (`~/Desktop/AinSutro_Legal_Question_Set_Expert_Review.docx/.pdf`). The 29 Nov version (441) was kept as `…_29Nov.docx/.pdf`.
+  - Checked visually: page 3 (Table 1), page 233 (Part C block), page 275 (Part D start).
+
+### 30 Nov 2026, 13:46 (PC A): new add-on test set "Banglish" (36 questions in Bangla with Latin letters)
+- **Why:** the user asked whether Banglish is tested. Only 4 test questions were Banglish (colloquial type, labelled en: talak/chairman, resignation notice, child kidnapping, house-breaking theft), so 108 answers across the 3 models. The file sets and the training data have none. The user decided to add a set like the file-only one.
+- **What:** `eval/banglish_questions.py` holds 36 hand-written Banglish versions of Bangla-script `generated` test questions, 4 per area (criminal, children_women, family, labour, land, tax, education, uncategorized, cases), picked by sha1("banglish-v1|id"). 15 are phonetic only and 21 code-mixed with English words (court, case, tax, university, document…). Each keeps its source's meaning, gold chunks and reference answer, so each can be compared with its Bangla-script twin (`source_id`). `eval/make_banglish.py` checks the source ids, that the text has no Bangla script, and the styles. Output: `eval/data/test_banglish.jsonl` (sha256 `c456f2de…`), `lang`/`type` = `banglish`.
+- **Nothing frozen changed:** `test.jsonl` sha256 `e085d165…` is unchanged (only read); runner, judge and prompts are unchanged. Training is unchanged too: it has 0 Banglish examples, which is a finding in itself (fine-tuning cannot have taught Banglish directly).
+- **Next:** team check of the Banglish wording. B0 + N0 for the 3 base models (432 answers each) together with the file-only runs ~3 Dec; with both add-ons that is 864 answers per model (Gemma ~45 min, 30B ~2 h, 80B ~2.2 h) + 2,592 80B judgments (~2 h). After fine-tuning: E1/E2/E3 + N1 with the other after-runs.
+
+### 30 Nov 2026, 13:16 (PC A): guard v2 running on PC A
+- The user started `sudo bash benchmark/temp_guard.sh start` at 13:13:57. Start line: `TOP=2400 HIGH=74 LOW=70 HOLD=300s … can_cap=1`. First reading: GPU 66 °C, 2,470 MHz, 89% load, ceiling 2,400 MHz. `status`: RUNNING.
 
 ### 30 Nov 2026, 13:12 (PC A): temperature guard v2 (no bouncing; start/stop/status commands)
 - **Problems with v1:** (1) it swung 63–76 °C, because it raised the clock after one cool reading and the GPU heated straight back up in a minute at full speed; (2) the restart line `sudo pkill -f temp_guard.sh; sudo -b …`, run twice by the user at 13:06, killed both guards, since `pkill -f` also matches its own `sudo` and two starts raced. From 13:06 PC A ran without a guard (79 °C uncapped when checked at ~13:08; run unaffected).

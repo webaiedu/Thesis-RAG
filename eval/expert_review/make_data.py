@@ -27,7 +27,9 @@ TYPES = {"generated": "Standard", "typo": "Contains deliberate spelling mistakes
          "follow_up": "Follow-up in a conversation", "multi_section": "Needs several sections",
          "case_law": "About a court decision", "out_of_scope": "Outside the covered law areas",
          "general": "Not a legal question", "file": "About an attached document",
-         "file_general": "Attached document, not legal"}
+         "file_general": "Attached document, not legal",
+         "file_only": "Question written inside the attached document (nothing typed)",
+         "banglish": "Bangla written in English letters (Banglish)"}
 EXPECTED = {"law": "Answer from Bangladesh law, citing the source.",
             "unsupported": "The assistant should say this area of law is not covered, without guessing.",
             "general": "An ordinary helpful answer; no law is needed."}
@@ -121,17 +123,59 @@ def main():
             x["no"] = f"B-{n:03d}"
         files.append(d)
 
-    out = {"meta": {"generated": date.today().isoformat(), "questions": len(page), "law": len(law), "file": n,
-                    "documents": len(files),
+    # ---- add-on sets (30 Nov 2026), not in the scoring page's export: numbered C-/D- here; human.py
+    #      push-qreview-addons sends exactly these numbers, so the page and this document always agree.
+    fmt_label = {"text": "typed file (PDF or Word)", "scan": "scanned PDF", "photo": "phone photo"}
+    fo = [json.loads(l) for l in open(EVAL / "data/test_files_only.jsonl", encoding="utf-8") if l.strip()]
+    prompt = fo[0]["question"]
+    fo_expected = ("The user typed nothing and only attached the file, so the app sent: \"" + prompt + "\" "
+                   "The question is written inside the file: the answer should answer it from Bangladesh law, citing the source.")
+    fo_docs = {}
+    for r in sorted(fo, key=lambda r: (r["doc"], ["text", "scan", "photo"].index(r["format"]))):
+        m = manifest[r["file"]]
+        d = fo_docs.setdefault(r["doc"], {"doc": r["doc"], "lang": "Bangla" if r["lang"] == "bn" else "English",
+                                          "text": m["truth"], "file_question": r["file_question"], "questions": []})
+        d["questions"].append({"id": r["id"], "lang": d["lang"], "domain": r["domain"],
+                               "area": DOMAINS.get(r["domain"], r["domain"]), "type": TYPES["file_only"],
+                               "expected": fo_expected, "question": r["question"], "history": [],
+                               "reference": r["reference_answer"], "file": r["file"], "format": fmt_label[r["format"]],
+                               "file_question": r["file_question"],
+                               "sources": [source(c) for c in r["gold_chunk_ids"]]})
+    fileonly, k = [fo_docs[x] for x in sorted(fo_docs)], 0
+    for d in fileonly:
+        for x in d["questions"]:
+            k += 1
+            x["no"] = f"C-{k:03d}"
+    a_no = {x["id"]: x["no"] for x in law}
+    bl = [json.loads(l) for l in open(EVAL / "data/test_banglish.jsonl", encoding="utf-8") if l.strip()]
+    for r in bl:
+        if r["source_id"] not in bench or bench[r["source_id"]]["question"] != r["source_question"]:
+            sys.exit(f"STOP: Banglish {r['id']}: its source question {r['source_id']} differs from test.jsonl")
+    bl.sort(key=lambda r: (ORDER.index(r["domain"]) if r["domain"] in ORDER else 99, a_no[r["source_id"]]))
+    banglish = []
+    for i, r in enumerate(bl, 1):
+        banglish.append({"no": f"D-{i:03d}", "id": r["id"], "lang": "Banglish", "domain": r["domain"],
+                         "area": DOMAINS.get(r["domain"], r["domain"]), "type": TYPES["banglish"],
+                         "expected": EXPECTED[r["expected_route"]], "question": r["question"], "history": [],
+                         "reference": r["reference_answer"], "file": "", "style": r["style"],
+                         "twin_no": a_no[r["source_id"]], "twin_id": r["source_id"], "twin_question": r["source_question"],
+                         "sources": [source(c) for c in r["gold_chunk_ids"]]})
+
+    out = {"meta": {"generated": date.today().isoformat(), "questions": len(page) + len(fo) + len(bl),
+                    "frozen": len(page), "law": len(law), "file": n, "documents": len(files),
+                    "fileonly": len(fo), "fileonly_documents": len(fileonly), "banglish": len(bl),
                     "sha256": {"test.jsonl": sha(EVAL / "data/test.jsonl"),
                                "test_files.jsonl": sha(EVAL / "data/test_files.jsonl"),
+                               "test_files_only.jsonl": sha(EVAL / "data/test_files_only.jsonl"),
+                               "test_banglish.jsonl": sha(EVAL / "data/test_banglish.jsonl"),
                                "questions.csv (scoring page)": sha(EVAL / "data/human/upload/questions.csv")},
                     "areas": DOMAINS},
-           "law": law, "files": files}
+           "law": law, "files": files, "fileonly": fileonly, "banglish": banglish}
     path = Path(__file__).parent / "questions-review.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1))
     print(f"OK: {len(page)} questions match the scoring page and the test sets "
-          f"({len(law)} law, {n} file questions on {len(files)} documents) -> {path}")
+          f"({len(law)} law, {n} file questions on {len(files)} documents); add-ons: {len(fo)} file-only "
+          f"(C, {len(fileonly)} documents), {len(bl)} Banglish (D) -> {path}")
 
 
 if __name__ == "__main__":

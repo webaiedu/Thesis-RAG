@@ -543,7 +543,7 @@ function sections() {
 // exactly the one the 80B judge and Claude score. Law: 'en' / 'bn' = normal law questions in that language,
 // 'other' = the special questions (typos, informal or Banglish wording, follow-ups, general, out of scope).
 // File: the type of the attached file.
-const SPECIAL_TYPES = ['typo', 'colloquial', 'follow_up', 'general', 'out_of_scope'];
+const SPECIAL_TYPES = ['typo', 'colloquial', 'follow_up', 'general', 'out_of_scope', 'banglish'];   // + banglish (30 Nov, D-001…)
 const LAW_GROUPS = ['en', 'bn', 'other'];
 const FILE_TYPES = ['pdf', 'scan', 'photo', 'word'];
 

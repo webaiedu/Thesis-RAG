@@ -10,4 +10,5 @@ verdict and comments. Requested by the supervisor (29 Nov 2026) so legal profess
   answers, conversation history). Sources = the gold chunks in `backend/data`. Output `questions-review.json`.
 - `build_doc.js` lays out the Word file (npm `docx`, installed into `node_modules/` by `build.sh`).
 - Numbers A-001…A-365 and B-001…B-076 plus the question ID let every correction be matched back.
+- **Parts C and D (added 30 Nov 2026):** C-001…C-036 = the file-only add-on (`eval/data/test_files_only.jsonl`; each document once, then its typed/scan/photo items, with "Message sent" and "Question written in the document"), D-001…D-036 = the Banglish add-on (`eval/data/test_banglish.jsonl`; each block shows its Bangla-script twin from Part A). `make_data.py` numbers them and stops if a Banglish item's source differs from `test.jsonl`; `human.py push-qreview-addons` sends exactly these numbers to the scoring page. 513 questions, 297 pages (30 Nov build); the 29 Nov version (441 questions) was kept on the Desktop as `…_29Nov.docx/.pdf`.
 - Contact names and e-mails for section 6: `contacts.json` (gitignored, personal data; `[[name, student id, e-mail], …]`).

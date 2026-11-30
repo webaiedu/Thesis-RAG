@@ -1,0 +1,7 @@
+test set: test_banglish.jsonl
+sha256: c456f2de06436d2ff05949ce27f075ee3f06a6e4c49a6113988fe9830c7daacd
+questions: 36
+source: test.jsonl sha256 e085d165b541068da649ad882324027141794fcf404636646c81d08db73c0f7d
+by domain: {"cases": 4, "children_women": 4, "criminal": 4, "education": 4, "family": 4, "labour": 4, "land": 4, "tax": 4, "uncategorized": 4}
+by style: {"phonetic": 15, "code_mixed": 21}
+team recheck: not done

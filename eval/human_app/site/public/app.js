@@ -13,7 +13,7 @@ const TECH_HINT = { low: 'plain words for a layperson', high: 'precise legal lan
 const EFFORTS = ['low', 'mid', 'high'], TECHS = ['low', 'auto', 'high'];
 // What a rater gets (same questions and answers as the judge; only the choice of which ones). Defaults first.
 const FILTERS = {
-  law: { label: 'Language', key: 'lang', opts: [['en', 'English'], ['bn', 'Bangla'], ['other', 'Other: typos, informal, follow-up, general, out of scope']] },
+  law: { label: 'Language', key: 'lang', opts: [['en', 'English'], ['bn', 'Bangla'], ['other', 'Other: typos, informal, Banglish, follow-up, general, out of scope']] },
   file: { label: 'File type', key: 'ftype', opts: [['all', 'All file types'], ['pdf', 'PDF'], ['scan', 'Scanned PDF'], ['photo', 'Photo'], ['word', 'Word document']] },
 };
 const GROUP_NAME = { en: 'English', bn: 'Bangla', other: 'Other', pdf: 'PDF', scan: 'Scanned PDF', photo: 'Photo', word: 'Word document' };
