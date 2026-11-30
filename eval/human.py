@@ -334,6 +334,57 @@ def push_qreview(args):
     print(f"questions rating: {len(rows)} questions, {added} new; queue +{store_call('admin_qbuild')['added']}")
 
 
+FILE_ONLY = HERE / "data" / "test_files_only.jsonl"
+FMT_LABEL = {"text": "typed file (PDF or Word)", "scan": "scanned PDF", "photo": "phone photo"}
+
+
+def push_qreview_fileonly(args):
+    """Questions rating, file-only add-on (30 Nov): the 36 items of data/test_files_only.jsonl (question written inside
+    the file, nothing typed) as C-001…C-036 in the File section. Sends their Questions rows (same columns as
+    export's questions.csv; test "file", rank 10001+, no overlap) and their QReview rows, then builds the queue.
+    Nothing else changes: no answers exist for them, so the answer queue gets nothing; A/B numbers stay as they are."""
+    import re
+    from expert_review.make_data import DOMAINS
+    test = S.load_test(FILE_ONLY)
+    order = {"text": 0, "scan": 1, "photo": 2}
+    items = sorted(test.values(), key=lambda q: (q["doc"], order[q["format"]]))
+    ch = S.chunks()
+
+    def source(cid):
+        c = ch[cid]
+        sec = f", Section {c['section_no']}" if c.get("section_no") else ""
+        title = f" ({c['section_title']})" if c.get("section_title") else ""
+        lines, act = c["text"].strip().split("\n"), (c.get("act_title") or "").strip()
+        while len(lines) > 1 and ((act and lines[0].strip().startswith(act[:25])) or
+                                  (len(lines[0]) < 140 and re.match(r"^(Section|ধারা)\s*[0-9০-৯]+\S*\s*([:.\-–].*)?$", lines[0].strip()))):
+            lines.pop(0)
+        return {"label": f"{c.get('act_title', '')}{sec}{title}", "text": "\n".join(lines).strip()}
+
+    expected = ("The user typed nothing and only attached the file, so the app sent: \"" + items[0]["question"] + "\" "
+                "The question is written inside the file: the answer should answer it from Bangladesh law, citing the source.")
+    qhead = ["qid", "rank", "overlap", "test", "lang", "domain", "type", "expected_route", "file", "history",
+             "question", "reference", "file_truth"]
+    qrows, rrows = [], []
+    for n, q in enumerate(items, 1):
+        qrows.append([q["id"], 10000 + n, 0, "file", q["lang"], q["domain"], q["type"], q["expected_route"], q["file"], "",
+                      cell(q["question"]), cell(q["reference_answer"]), cell(S.file_truth(q["file"]) or "")])
+        srcs = [source(c) for c in q["gold_chunk_ids"]]
+        rrows.append([q["id"], f"C-{n:03d}", DOMAINS.get(q["domain"], q["domain"]),
+                      "Question written inside the file (nothing typed) · " + FMT_LABEL[q["format"]], expected,
+                      json.dumps(srcs, ensure_ascii=False)])
+    if any(not r[12] for r in qrows):
+        sys.exit("a file-only item has no file text in data/files/manifest.jsonl (run make_files_only.py)")
+    if args.dry:
+        print(f"dry run: {len(qrows)} questions C-001…C-{len(qrows):03d}, e.g. {rrows[0][:4]}")
+        return
+    a = store_call("admin_import_rows", {"name": "questions", "rows": [qhead] + qrows})
+    b = store_call("admin_import_rows", {"name": "qreview", "rows": [["qid", "no", "area", "type_label", "expected", "sources"]] + rrows})
+    if a.get("left") or b.get("left"):
+        sys.exit(f"the store stopped early ({a}, {b}); run push-qreview-fileonly again (rows already in are skipped)")
+    print(f"file-only questions: {len(qrows)} items, questions +{a['added']}, qreview +{b['added']}; "
+          f"queue +{store_call('admin_qbuild')['added']}")
+
+
 def pull_qreviews():
     """Every keep/remove choice of the questions rating (rater ids anonymous) -> data/human/question_reviews.jsonl."""
     rows = store_call("admin_qratings")
@@ -631,6 +682,8 @@ def main():
     p = sub.add_parser("push", help="send the exported CSVs straight to the store (no Drive upload)")
     p.add_argument("--model", action="append", choices=list(MODELS), help="only this model's answers (default: all exported)")
     sub.add_parser("push-qreview", help="questions rating: send the review data of the 441 questions to the store")
+    p = sub.add_parser("push-qreview-fileonly", help="questions rating: add the 36 file-only items (C-001…C-036)")
+    p.add_argument("--dry", action="store_true", help="build the rows and print a sample, send nothing")
     sub.add_parser("status")
     p = sub.add_parser("claude-batch")
     p.add_argument("--size", type=int, default=20)
@@ -638,7 +691,7 @@ def main():
     p.add_argument("file")
     sub.add_parser("analyze")
     a = ap.parse_args()
-    {"export": export, "push": push, "push-qreview": push_qreview, "pull": pull, "status": status, "claude-batch": claude_batch, "claude-add": claude_add,
+    {"export": export, "push": push, "push-qreview": push_qreview, "push-qreview-fileonly": push_qreview_fileonly, "pull": pull, "status": status, "claude-batch": claude_batch, "claude-add": claude_add,
      "analyze": analyze}[a.cmd](a)
 
 

@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 12:55 (PC A).
+- **Last updated:** 30 Nov 2026, 12:58 (PC A).
 
 ---
 
@@ -23,6 +23,14 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 12:58 (PC A): the 36 file-only items added to the Questions rating (C-001…C-036; 441 → 477)
+- The user asked (30 Nov) for the experts to check the new file-only items too. New `human.py push-qreview-fileonly` (`--dry` to preview): it sends the 36 Questions rows (same columns as `questions.csv`, test "file", rank 10001+, no double rating) and 36 QReview rows (number C-001…, area, type "Question written inside the file (nothing typed) · <format>", expected behaviour, gold source texts), then builds the questions queue. Store result: questions +36, qreview +36, queue +36. Live progress total **477** (law 365, file 112: photo 37, scan 37, word 17, pdf 21); 0 rated.
+- **Unchanged:** Answer rating (the answer queue is built from answers, and there are none for these items; human ratings still Gemma 12 / 30B 2 / 80B 0), A/B numbers, `export`/`questions.csv` (still 441), the expert-review Word document.
+- **Page:** guide (en + bn) now names C-001…C-036 and "Questions x / 477". `build.py` gives 76 documents with page images (36 new; Word files via LibreOffice). Deployed to Firebase Hosting before the store push, so no item appeared without its images. Live check: `files/index.json` has 36 fo files, `fo08-child-arrest-photo.jpg` returns HTTP 200, and the page shows C-001.
+
+### 30 Nov 2026, 12:54 (PC A): temperature guard started on PC A
+- The user started `sudo -b bash benchmark/temp_guard.sh` at 12:53:06. The start line says `can_cap=1`, so the GB10 accepts `nvidia-smi -lgc`. At 75 °C it set the ceiling to 2,400 MHz. One minute later: GPU 69 °C, 2,359 MHz (was 2,431), 96% load. The teacher run was unaffected (1,000/3,464, 940 ok, 0 errors at 12:54).
 
 ### 30 Nov 2026, 12:55 (PC A): temperature guard for both PCs (`benchmark/temp_guard.sh`)
 - **Why:** the user wants both PCs kept at about 70–75 °C without disturbing the runs. **Measured on PC A** under the teacher run (Parallel 4): GPU 67–76 °C at 88–95% load, ~2,420–2,470 MHz (max 3,003). `nvidia-smi` "GPU T.Limit Temp" is 14–16 °C, meaning the GPU is that far below its own slowdown point. The thermal slowdown counters (HW/SW) are 0 us, so it has never slowed for heat. The board sensors (acpitz) read 63–82 °C.
