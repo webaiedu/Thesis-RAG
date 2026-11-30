@@ -1,0 +1,19 @@
+test set: test_files_only.jsonl
+sha256: 278306f1bb3e4050bbea98522b2230d7079d84b0c4e1a3272c1254662567b83d
+questions: 36
+question sent (the app's FILE_ONLY_PROMPT): Summarize this file and point out anything legally important.
+team recheck: not done
+by domain/lang:
+  children_women  bn  3
+  criminal        bn  3
+  criminal        en  3
+  family          bn  3
+  family          en  3
+  labour          bn  3
+  labour          en  3
+  land            bn  3
+  land            en  3
+  tax             bn  3
+  tax             en  3
+  uncategorized   en  3
+by format: {"text": 12, "scan": 12, "photo": 12}

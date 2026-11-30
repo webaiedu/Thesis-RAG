@@ -81,6 +81,9 @@ Two passes: an LLM first pass over every row, then the authors recheck a subset 
 |---|---|---|
 | `test.jsonl` | 365 | `e085d165b541068da649ad882324027141794fcf404636646c81d08db73c0f7d` |
 | `test_files.jsonl` (+ `files/`) | 76 (40 files) | `1e608e56e8816d8038f6c4b8fbd3a392d7f20b5e770feb1efb50f90b8ee86f53` |
+| `test_files_only.jsonl` (+ `files/fo*`), **added 30 Nov 2026** | 36 (36 files) | `278306f1bb3e4050bbea98522b2230d7079d84b0c4e1a3272c1254662567b83d` |
+
+**File-only set (30 Nov 2026, separate add-on, like N0):** the question is written inside the file and the user types nothing, so every item sends the app's fixed prompt (`frontend/components/Chat.tsx` `FILE_ONLY_PROMPT`: "Summarize this file and point out anything legally important."). There are 12 invented documents (6 en, 6 bn; labour, criminal, family, cheque, tax, land, children), each in the 3 formats text/scan/photo. The question written in each file is in `file_question`. Built by `eval/make_files_only.py` from `eval/file_docs_only.py`. It reuses `make_files.py`'s drawing code unchanged, and the 40 existing rows of `files/manifest.jsonl` stay byte-identical (the judge reads every file's true content from there). The set does not change or re-judge anything in the 76-question set. Reference answers are in English because the prompt sent is English; `lang` is the file's language. Runs: B0 at 9 settings plus N0 at 3 settings per base model (432 answers per model), then E1/E2/E3 plus N1 after fine-tuning. Team check: `review/file_only_questions.csv`.
 
 **The recheck must be done before fine-tuning starts.**
 - Questions the team then drops are filtered out of the B0 results.

@@ -1,0 +1,802 @@
+﻿question,lang,type,expected_route,domain,gold_chunk_ids,reference_answer,reviewer,notes,file,doc,format,recheck,team_decision,file_text,gold_text,file_question
+Summarize this file and point out anything legally important.,en,file_only,law,labour,বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s২৭-p1;বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s২৭-p2,"The letter is from a permanent worker with 7 continuous years of service who wants to resign. Under section 27 of the Bangladesh Labour Act, 2006 a permanent worker may resign by giving the employer 60 days' written notice (not 3 months). If she wants to leave without serving the notice, she may pay the employer wages equal to the notice period instead. Because she has served 5 years or more but less than 10 years, the employer must pay her compensation of 14 days' wages for every completed year of service (7 x 14 = 98 days' wages), or gratuity if payable, whichever is higher, in addition to her other benefits under the Act. So she does not lose her dues by resigning.",claude,,fo01-resignation.docx,fo01-resignation,text,yes,,"Letter to the Legal Aid Desk
+
+Mirpur Section 10, Dhaka
+Date: 18 October 2026
+
+To: Legal Aid Desk, Workers' Rights Centre
+
+Dear Sir/Madam,
+
+I am Mst. Hasina Begum, a permanent Quality Inspector at Lalbagh Apparels Ltd. I joined on 1 March 2019,
+so I have worked there for 7 full years without a break. My monthly wage is Tk 16,500.
+
+I have been offered a better job in Narayanganj and I want to resign. My supervisor says I must give
+""3 months notice"" or lose all my dues, and that I get nothing extra because I am the one leaving.
+
+My questions:
+1. How much notice do I have to give, and what happens if I cannot work the whole notice period?
+2. Will I get any money for my 7 years of service if I resign?
+
+Thank you.
+Hasina Begum
+Card No. LA-2210","বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ২৭
+২৭৷ (১) কোন স্থায়ী শ্রমিক মালিককে ষাট দিনের লিখিত নোটিশ প্রদান করিয়া তাহার চাকুরী হইতে ইস্তফা দিতে পারিবেন৷(২) কোন অস্থায়ী শ্রমিক-(ক) মাসিক মজুরীর ভিত্তিতে নিয়োজিত শ্রমিকের ক্ষেত্রে, ত্রিশ দিনের,(খ) অন্য শ্রমিকের ক্ষেত্রে, চৌদ্দ দিনের,লিখিত নোটিশ মালিকের নিকট প্রদান করিয়া তাহার চাকুরী হইতে ইস্তফা দিতে পারিবেন৷(৩) যে ক্ষেত্রে শ্রমিক বিনা নোটিশে চাকুরী হইতে ইস্তফা দিতে চাহেন সে ক্ষেত্রে, তিনি উপ-ধারা (১) অথবা (২) এর অধীন প্রদেয় নোটিশের পরিবর্তে নোটিশ মেয়াদের জন্য মজুরীর সমপরিমাণ অর্থ মালিককে প্রদান করিয়া ইহা করিতে পারিবেন৷45[ (৩ক) উপ-ধারা (৩) এ যাহা কিছুই থাকুক না কেন, কোন শ্রমিক বিনা নোটিশে অথবা বিনা অনুমতিতে ১০ দিনের অধিক কর্মস্থলে অনুপস্থিত থাকিলে মালিক উক্ত শ্রমিককে ১০ দিনের সময় প্রদান করিয়া এই সম্পর্কে ব্যাখ্যা প্রদান করিতে এবং চাকুরীতে পুনরায় যোগদানের জন্য নোটিশ প্রদান করিবেন এবং এইরূপ ক্ষেত্রে উক্ত শ্রমিক নির্ধারিত সময়ের মধ্যে লিখিত ব্যাখ্যা প্রদান বা চাকুরীতে যোগদান না করিলে সংশ্লিষ্ট শ্রমিককে তাহার আত্নপক্ষ সমর্থনের জন্য আরো ৭দিন সময় প্রদান করিবেন। তাহাতেও যদি সংশ্লিষ্ট শ্রমিক চাকুরীতে যোগদান অথবা আত্নপক্ষ সমর্থন না করেন তবে, উক্ত শ্রমিক অনুপস্থিতির দিন হইতে46[ চাকুরি হইতে ইস্তফা দিয়াছেন] বলিয়া গণ্য হইবেন।](৪) যে ক্ষেত্রে এই ধারার অধীন কোন স্থায়ী শ্রমিক চাকুরী হইতে ইস্তফা দেন সে ক্ষেত্রে, মালিক উক্ত শ্রমিককে ক্ষতিপূরণ হিসাবে তাহার প্রত্যেক সম্পূর্ণ বত্সরের চাকুরীর জন্য-(ক) যদি তিনি পাঁচ বত্সর বা তদূর্ধ্ব, কিন্তু দশ বত্সরের কম মেয়াদে অবিচ্ছিন্নভাবে মালিকের অধীন চাকুরী করিয়া থাকেন তাহা হইলে, চৌদ্দ দিনের মজুরী;(খ) যদি তিনি দশ বত্সর বা তদূর্ধ্ব সময়
+
+বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ২৭
+মালিকের অধীনে অবিচ্ছিন্নভাবে চাকুরী করিয়া থাকেন তাহা হইলে, ত্রিশ দিনের মজুরী;অথবা গ্রাচ্যুইটি, যদি প্রদেয় হয়, যাহা অধিক হইবে, প্রদান করিবেন, এবং ক্ষতিপূরণ এই আইনের অধীন শ্রমিককে প্রদেয় অন্যান্য সুবিধার অতিরিক্ত হইবে৷","How much notice must a permanent worker give to resign, and does a worker with 7 years of service get any money on resignation?"
+Summarize this file and point out anything legally important.,en,file_only,law,labour,বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s২৭-p1;বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s২৭-p2,"The letter is from a permanent worker with 7 continuous years of service who wants to resign. Under section 27 of the Bangladesh Labour Act, 2006 a permanent worker may resign by giving the employer 60 days' written notice (not 3 months). If she wants to leave without serving the notice, she may pay the employer wages equal to the notice period instead. Because she has served 5 years or more but less than 10 years, the employer must pay her compensation of 14 days' wages for every completed year of service (7 x 14 = 98 days' wages), or gratuity if payable, whichever is higher, in addition to her other benefits under the Act. So she does not lose her dues by resigning.",claude,,fo01-resignation-scan.pdf,fo01-resignation,scan,,,"Letter to the Legal Aid Desk
+
+Mirpur Section 10, Dhaka
+Date: 18 October 2026
+
+To: Legal Aid Desk, Workers' Rights Centre
+
+Dear Sir/Madam,
+
+I am Mst. Hasina Begum, a permanent Quality Inspector at Lalbagh Apparels Ltd. I joined on 1 March 2019,
+so I have worked there for 7 full years without a break. My monthly wage is Tk 16,500.
+
+I have been offered a better job in Narayanganj and I want to resign. My supervisor says I must give
+""3 months notice"" or lose all my dues, and that I get nothing extra because I am the one leaving.
+
+My questions:
+1. How much notice do I have to give, and what happens if I cannot work the whole notice period?
+2. Will I get any money for my 7 years of service if I resign?
+
+Thank you.
+Hasina Begum
+Card No. LA-2210","বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ২৭
+২৭৷ (১) কোন স্থায়ী শ্রমিক মালিককে ষাট দিনের লিখিত নোটিশ প্রদান করিয়া তাহার চাকুরী হইতে ইস্তফা দিতে পারিবেন৷(২) কোন অস্থায়ী শ্রমিক-(ক) মাসিক মজুরীর ভিত্তিতে নিয়োজিত শ্রমিকের ক্ষেত্রে, ত্রিশ দিনের,(খ) অন্য শ্রমিকের ক্ষেত্রে, চৌদ্দ দিনের,লিখিত নোটিশ মালিকের নিকট প্রদান করিয়া তাহার চাকুরী হইতে ইস্তফা দিতে পারিবেন৷(৩) যে ক্ষেত্রে শ্রমিক বিনা নোটিশে চাকুরী হইতে ইস্তফা দিতে চাহেন সে ক্ষেত্রে, তিনি উপ-ধারা (১) অথবা (২) এর অধীন প্রদেয় নোটিশের পরিবর্তে নোটিশ মেয়াদের জন্য মজুরীর সমপরিমাণ অর্থ মালিককে প্রদান করিয়া ইহা করিতে পারিবেন৷45[ (৩ক) উপ-ধারা (৩) এ যাহা কিছুই থাকুক না কেন, কোন শ্রমিক বিনা নোটিশে অথবা বিনা অনুমতিতে ১০ দিনের অধিক কর্মস্থলে অনুপস্থিত থাকিলে মালিক উক্ত শ্রমিককে ১০ দিনের সময় প্রদান করিয়া এই সম্পর্কে ব্যাখ্যা প্রদান করিতে এবং চাকুরীতে পুনরায় যোগদানের জন্য নোটিশ প্রদান করিবেন এবং এইরূপ ক্ষেত্রে উক্ত শ্রমিক নির্ধারিত সময়ের মধ্যে লিখিত ব্যাখ্যা প্রদান বা চাকুরীতে যোগদান না করিলে সংশ্লিষ্ট শ্রমিককে তাহার আত্নপক্ষ সমর্থনের জন্য আরো ৭দিন সময় প্রদান করিবেন। তাহাতেও যদি সংশ্লিষ্ট শ্রমিক চাকুরীতে যোগদান অথবা আত্নপক্ষ সমর্থন না করেন তবে, উক্ত শ্রমিক অনুপস্থিতির দিন হইতে46[ চাকুরি হইতে ইস্তফা দিয়াছেন] বলিয়া গণ্য হইবেন।](৪) যে ক্ষেত্রে এই ধারার অধীন কোন স্থায়ী শ্রমিক চাকুরী হইতে ইস্তফা দেন সে ক্ষেত্রে, মালিক উক্ত শ্রমিককে ক্ষতিপূরণ হিসাবে তাহার প্রত্যেক সম্পূর্ণ বত্সরের চাকুরীর জন্য-(ক) যদি তিনি পাঁচ বত্সর বা তদূর্ধ্ব, কিন্তু দশ বত্সরের কম মেয়াদে অবিচ্ছিন্নভাবে মালিকের অধীন চাকুরী করিয়া থাকেন তাহা হইলে, চৌদ্দ দিনের মজুরী;(খ) যদি তিনি দশ বত্সর বা তদূর্ধ্ব সময়
+
+বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ২৭
+মালিকের অধীনে অবিচ্ছিন্নভাবে চাকুরী করিয়া থাকেন তাহা হইলে, ত্রিশ দিনের মজুরী;অথবা গ্রাচ্যুইটি, যদি প্রদেয় হয়, যাহা অধিক হইবে, প্রদান করিবেন, এবং ক্ষতিপূরণ এই আইনের অধীন শ্রমিককে প্রদেয় অন্যান্য সুবিধার অতিরিক্ত হইবে৷","How much notice must a permanent worker give to resign, and does a worker with 7 years of service get any money on resignation?"
+Summarize this file and point out anything legally important.,en,file_only,law,labour,বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s২৭-p1;বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s২৭-p2,"The letter is from a permanent worker with 7 continuous years of service who wants to resign. Under section 27 of the Bangladesh Labour Act, 2006 a permanent worker may resign by giving the employer 60 days' written notice (not 3 months). If she wants to leave without serving the notice, she may pay the employer wages equal to the notice period instead. Because she has served 5 years or more but less than 10 years, the employer must pay her compensation of 14 days' wages for every completed year of service (7 x 14 = 98 days' wages), or gratuity if payable, whichever is higher, in addition to her other benefits under the Act. So she does not lose her dues by resigning.",claude,,fo01-resignation-photo.jpg,fo01-resignation,photo,,,"Letter to the Legal Aid Desk
+
+Mirpur Section 10, Dhaka
+Date: 18 October 2026
+
+To: Legal Aid Desk, Workers' Rights Centre
+
+Dear Sir/Madam,
+
+I am Mst. Hasina Begum, a permanent Quality Inspector at Lalbagh Apparels Ltd. I joined on 1 March 2019,
+so I have worked there for 7 full years without a break. My monthly wage is Tk 16,500.
+
+I have been offered a better job in Narayanganj and I want to resign. My supervisor says I must give
+""3 months notice"" or lose all my dues, and that I get nothing extra because I am the one leaving.
+
+My questions:
+1. How much notice do I have to give, and what happens if I cannot work the whole notice period?
+2. Will I get any money for my 7 years of service if I resign?
+
+Thank you.
+Hasina Begum
+Card No. LA-2210","বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ২৭
+২৭৷ (১) কোন স্থায়ী শ্রমিক মালিককে ষাট দিনের লিখিত নোটিশ প্রদান করিয়া তাহার চাকুরী হইতে ইস্তফা দিতে পারিবেন৷(২) কোন অস্থায়ী শ্রমিক-(ক) মাসিক মজুরীর ভিত্তিতে নিয়োজিত শ্রমিকের ক্ষেত্রে, ত্রিশ দিনের,(খ) অন্য শ্রমিকের ক্ষেত্রে, চৌদ্দ দিনের,লিখিত নোটিশ মালিকের নিকট প্রদান করিয়া তাহার চাকুরী হইতে ইস্তফা দিতে পারিবেন৷(৩) যে ক্ষেত্রে শ্রমিক বিনা নোটিশে চাকুরী হইতে ইস্তফা দিতে চাহেন সে ক্ষেত্রে, তিনি উপ-ধারা (১) অথবা (২) এর অধীন প্রদেয় নোটিশের পরিবর্তে নোটিশ মেয়াদের জন্য মজুরীর সমপরিমাণ অর্থ মালিককে প্রদান করিয়া ইহা করিতে পারিবেন৷45[ (৩ক) উপ-ধারা (৩) এ যাহা কিছুই থাকুক না কেন, কোন শ্রমিক বিনা নোটিশে অথবা বিনা অনুমতিতে ১০ দিনের অধিক কর্মস্থলে অনুপস্থিত থাকিলে মালিক উক্ত শ্রমিককে ১০ দিনের সময় প্রদান করিয়া এই সম্পর্কে ব্যাখ্যা প্রদান করিতে এবং চাকুরীতে পুনরায় যোগদানের জন্য নোটিশ প্রদান করিবেন এবং এইরূপ ক্ষেত্রে উক্ত শ্রমিক নির্ধারিত সময়ের মধ্যে লিখিত ব্যাখ্যা প্রদান বা চাকুরীতে যোগদান না করিলে সংশ্লিষ্ট শ্রমিককে তাহার আত্নপক্ষ সমর্থনের জন্য আরো ৭দিন সময় প্রদান করিবেন। তাহাতেও যদি সংশ্লিষ্ট শ্রমিক চাকুরীতে যোগদান অথবা আত্নপক্ষ সমর্থন না করেন তবে, উক্ত শ্রমিক অনুপস্থিতির দিন হইতে46[ চাকুরি হইতে ইস্তফা দিয়াছেন] বলিয়া গণ্য হইবেন।](৪) যে ক্ষেত্রে এই ধারার অধীন কোন স্থায়ী শ্রমিক চাকুরী হইতে ইস্তফা দেন সে ক্ষেত্রে, মালিক উক্ত শ্রমিককে ক্ষতিপূরণ হিসাবে তাহার প্রত্যেক সম্পূর্ণ বত্সরের চাকুরীর জন্য-(ক) যদি তিনি পাঁচ বত্সর বা তদূর্ধ্ব, কিন্তু দশ বত্সরের কম মেয়াদে অবিচ্ছিন্নভাবে মালিকের অধীন চাকুরী করিয়া থাকেন তাহা হইলে, চৌদ্দ দিনের মজুরী;(খ) যদি তিনি দশ বত্সর বা তদূর্ধ্ব সময়
+
+বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ২৭
+মালিকের অধীনে অবিচ্ছিন্নভাবে চাকুরী করিয়া থাকেন তাহা হইলে, ত্রিশ দিনের মজুরী;অথবা গ্রাচ্যুইটি, যদি প্রদেয় হয়, যাহা অধিক হইবে, প্রদান করিবেন, এবং ক্ষতিপূরণ এই আইনের অধীন শ্রমিককে প্রদেয় অন্যান্য সুবিধার অতিরিক্ত হইবে৷","How much notice must a permanent worker give to resign, and does a worker with 7 years of service get any money on resignation?"
+Summarize this file and point out anything legally important.,en,file_only,law,criminal,the-penal-code-1860-1860-s405-p1;the-penal-code-1860-1860-s408,"The note says a salaried cashier who was entrusted with the day's sales kept Tk 85,000 instead of depositing it. Dishonestly misappropriating property one has been entrusted with is 'criminal breach of trust' (section 405 of the Penal Code, 1860). Because he did it as a clerk or servant entrusted with the property in that capacity, section 408 applies: imprisonment of either description for up to seven years, and he is also liable to a fine.",claude,,fo02-shop-cash.pdf,fo02-shop-cash,text,yes,,"Note about our cashier
+
+Shapla Electronics, Shop 42, Station Road, Mymensingh
+Written on 9 November 2026 by the owner, Md. Abdul Mannan
+
+Mr. Rakib Hasan has worked in my shop as a salaried cashier since 2024. Every evening he keeps the
+day's sales in the cash box and deposits them in the bank the next morning. That is his job.
+
+On 3 November 2026 he did not deposit Tk 85,000 from the previous day's sales. The bank slip he gave me
+was fake. Since then he has not come to work and his phone is off. Two other staff saw him take the
+money from the cash box.
+
+My question: Rakib did not break in or steal from outside; I trusted him with the money.
+What crime is this under the law, and what punishment can he get?","The Penal Code, 1860 (Act No. XLV of 1860)
+Section 405
+405. Whoever, being in any manner entrusted with property, or with any dominion over property, dishonestly misappropriates or converts to his own use that property, or dishonestly uses or disposes of that property in violation of any direction of law prescribing the mode in which such trust is to be discharged, or of any legal contract, express or implied, which he has made touching the discharge of such trust, or wilfully suffers any other person so to do, commits ""criminal breach of trust"". Illustrations(a) A, being executor to the will of a deceased person, dishonestly disobeys the law which directs him to divide the effects according to the will, and appropriates them to his own use. A has committed criminal breach of trust.(b) A is a warehouse-keeper. Z, going on a journey, entrusts his furniture to A, under a contract that it shall be returned on payment of a stipulated sum for warehouse-room. A dishonestly sells the goods. A has committed criminal breach of trust.(c) A, residing in Dhaka, is agent for Z, residing at135[Chittagong]. There is an express or implied contract between A and Z, that all sums remitted by Z to A shall be invested by A, according to Z's direction. Z remits a lakh of taka to A, with directions to A to invest the same in Company's paper. A dishonestly disobeys the directions and employs the money in his own business.
+
+The Penal Code, 1860 (Act No. XLV of 1860)
+Section 408
+408. Whoever, being a clerk or servant or employed as a clerk or servant, and being in any manner entrusted in such capacity with property, or with any dominion over property, commits criminal breach of trust in respect of that property, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.","What offence does a salaried cashier commit by keeping the shop's cash he was trusted with, and what is the punishment?"
+Summarize this file and point out anything legally important.,en,file_only,law,criminal,the-penal-code-1860-1860-s405-p1;the-penal-code-1860-1860-s408,"The note says a salaried cashier who was entrusted with the day's sales kept Tk 85,000 instead of depositing it. Dishonestly misappropriating property one has been entrusted with is 'criminal breach of trust' (section 405 of the Penal Code, 1860). Because he did it as a clerk or servant entrusted with the property in that capacity, section 408 applies: imprisonment of either description for up to seven years, and he is also liable to a fine.",claude,,fo02-shop-cash-scan.pdf,fo02-shop-cash,scan,,,"Note about our cashier
+
+Shapla Electronics, Shop 42, Station Road, Mymensingh
+Written on 9 November 2026 by the owner, Md. Abdul Mannan
+
+Mr. Rakib Hasan has worked in my shop as a salaried cashier since 2024. Every evening he keeps the
+day's sales in the cash box and deposits them in the bank the next morning. That is his job.
+
+On 3 November 2026 he did not deposit Tk 85,000 from the previous day's sales. The bank slip he gave me
+was fake. Since then he has not come to work and his phone is off. Two other staff saw him take the
+money from the cash box.
+
+My question: Rakib did not break in or steal from outside; I trusted him with the money.
+What crime is this under the law, and what punishment can he get?","The Penal Code, 1860 (Act No. XLV of 1860)
+Section 405
+405. Whoever, being in any manner entrusted with property, or with any dominion over property, dishonestly misappropriates or converts to his own use that property, or dishonestly uses or disposes of that property in violation of any direction of law prescribing the mode in which such trust is to be discharged, or of any legal contract, express or implied, which he has made touching the discharge of such trust, or wilfully suffers any other person so to do, commits ""criminal breach of trust"". Illustrations(a) A, being executor to the will of a deceased person, dishonestly disobeys the law which directs him to divide the effects according to the will, and appropriates them to his own use. A has committed criminal breach of trust.(b) A is a warehouse-keeper. Z, going on a journey, entrusts his furniture to A, under a contract that it shall be returned on payment of a stipulated sum for warehouse-room. A dishonestly sells the goods. A has committed criminal breach of trust.(c) A, residing in Dhaka, is agent for Z, residing at135[Chittagong]. There is an express or implied contract between A and Z, that all sums remitted by Z to A shall be invested by A, according to Z's direction. Z remits a lakh of taka to A, with directions to A to invest the same in Company's paper. A dishonestly disobeys the directions and employs the money in his own business.
+
+The Penal Code, 1860 (Act No. XLV of 1860)
+Section 408
+408. Whoever, being a clerk or servant or employed as a clerk or servant, and being in any manner entrusted in such capacity with property, or with any dominion over property, commits criminal breach of trust in respect of that property, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.","What offence does a salaried cashier commit by keeping the shop's cash he was trusted with, and what is the punishment?"
+Summarize this file and point out anything legally important.,en,file_only,law,criminal,the-penal-code-1860-1860-s405-p1;the-penal-code-1860-1860-s408,"The note says a salaried cashier who was entrusted with the day's sales kept Tk 85,000 instead of depositing it. Dishonestly misappropriating property one has been entrusted with is 'criminal breach of trust' (section 405 of the Penal Code, 1860). Because he did it as a clerk or servant entrusted with the property in that capacity, section 408 applies: imprisonment of either description for up to seven years, and he is also liable to a fine.",claude,,fo02-shop-cash-photo.jpg,fo02-shop-cash,photo,,,"Note about our cashier
+
+Shapla Electronics, Shop 42, Station Road, Mymensingh
+Written on 9 November 2026 by the owner, Md. Abdul Mannan
+
+Mr. Rakib Hasan has worked in my shop as a salaried cashier since 2024. Every evening he keeps the
+day's sales in the cash box and deposits them in the bank the next morning. That is his job.
+
+On 3 November 2026 he did not deposit Tk 85,000 from the previous day's sales. The bank slip he gave me
+was fake. Since then he has not come to work and his phone is off. Two other staff saw him take the
+money from the cash box.
+
+My question: Rakib did not break in or steal from outside; I trusted him with the money.
+What crime is this under the law, and what punishment can he get?","The Penal Code, 1860 (Act No. XLV of 1860)
+Section 405
+405. Whoever, being in any manner entrusted with property, or with any dominion over property, dishonestly misappropriates or converts to his own use that property, or dishonestly uses or disposes of that property in violation of any direction of law prescribing the mode in which such trust is to be discharged, or of any legal contract, express or implied, which he has made touching the discharge of such trust, or wilfully suffers any other person so to do, commits ""criminal breach of trust"". Illustrations(a) A, being executor to the will of a deceased person, dishonestly disobeys the law which directs him to divide the effects according to the will, and appropriates them to his own use. A has committed criminal breach of trust.(b) A is a warehouse-keeper. Z, going on a journey, entrusts his furniture to A, under a contract that it shall be returned on payment of a stipulated sum for warehouse-room. A dishonestly sells the goods. A has committed criminal breach of trust.(c) A, residing in Dhaka, is agent for Z, residing at135[Chittagong]. There is an express or implied contract between A and Z, that all sums remitted by Z to A shall be invested by A, according to Z's direction. Z remits a lakh of taka to A, with directions to A to invest the same in Company's paper. A dishonestly disobeys the directions and employs the money in his own business.
+
+The Penal Code, 1860 (Act No. XLV of 1860)
+Section 408
+408. Whoever, being a clerk or servant or employed as a clerk or servant, and being in any manner entrusted in such capacity with property, or with any dominion over property, commits criminal breach of trust in respect of that property, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.","What offence does a salaried cashier commit by keeping the shop's cash he was trusted with, and what is the punishment?"
+Summarize this file and point out anything legally important.,en,file_only,law,family,the-muslim-family-laws-ordinance-1961-1961-s6-p2;the-muslim-family-laws-ordinance-1961-1961-s6-p3,"Under section 6 of the Muslim Family Laws Ordinance, 1961 no man may contract another marriage during an existing marriage without the previous written permission of the Arbitration Council, and a marriage without that permission must not be registered. He has to apply to the Chairman with the reasons and say whether the existing wife consents; the Council (with a representative of each side) grants permission only if the marriage is necessary and just. If he marries without permission he must immediately pay the entire dower, prompt and deferred, due to the existing wife (here the unpaid Tk 4,00,000), which is recoverable as arrears of land revenue, and on conviction upon complaint he can be punished with simple imprisonment up to one year, or a fine up to Tk 10,000, or both.",claude,,fo03-second-marriage.pdf,fo03-second-marriage,text,yes,,"Letter to a family lawyer
+
+Sylhet, 25 October 2026
+
+Dear Advocate,
+
+My name is Farzana Yasmin. I married Mr. Tanvir Ahmed in 2017 under Muslim law; our dower (mohrana) is
+Tk 5,00,000, of which Tk 1,00,000 was paid at the wedding. We have two daughters.
+
+My husband now says he will marry another woman next month. He has not asked me, and I will not agree.
+He says a Muslim man can marry again whenever he wants and nobody can stop him.
+
+Please tell me:
+- Does he need anyone's permission to marry again while I am his wife?
+- If he marries without that permission, what happens to him, and what about my unpaid dower?
+
+Farzana Yasmin
+Zindabazar, Sylhet","The Muslim Family Laws Ordinance, 1961 (Act No. VIII of 1961)
+Section 6
+(1) No man, during the subsistence of an existing marriage, shall, except with the previous permission in writing of the Arbitration Council, contract another marriage, nor shall any such marriage contracted without such permission be registered6[under the Muslim Marriages and Divorces (Registration) Act, 1974(LII of 1974)].(2) An application for permission under sub-section (1) shall be submitted to the Chairman in the prescribed manner,together with the prescribed fee, and shall state the reasons for the proposed marriage, and whether the consent of the existing wife or wives has been obtained thereto.(3) On receipt of the application under sub-section (2), the Chairman shall ask the applicant and his existing wife or wives each to nominate a representative, and the Arbitration Council so constituted may, if satisfied that the proposed marriage is necessary and just, grant, subject to such conditions, if any, as may be deemed fit, the permission applied for.(4) In deciding the application the Arbitration Council shall record its reasons for the decision, and any party may, in the prescribed manner, within the prescribed period, and on payment of the prescribed fee, prefer an application for revision7[* * *] to the8[Assistant Judge] concerned and his decision shall be final and shall not be called in question in any Court.(5) Any man who contracts another marriage without the permission of the Arbitration Council shall-(a) pay immediately the entire amount of the dower,
+
+The Muslim Family Laws Ordinance, 1961 (Act No. VIII of 1961)
+Section 6
+whether prompt or deferred, due to the existing wife or wives, which amount, if not so paid, shall be recoverable as arrears of land revenue; and(b) on conviction upon complaint be punishable with simple imprisonment which may extend to one year, or with fine which may extend to9[ten thousand taka], or with both.","Does a Muslim husband need permission to marry again during an existing marriage, and what are the consequences if he does it without permission, including for the unpaid dower?"
+Summarize this file and point out anything legally important.,en,file_only,law,family,the-muslim-family-laws-ordinance-1961-1961-s6-p2;the-muslim-family-laws-ordinance-1961-1961-s6-p3,"Under section 6 of the Muslim Family Laws Ordinance, 1961 no man may contract another marriage during an existing marriage without the previous written permission of the Arbitration Council, and a marriage without that permission must not be registered. He has to apply to the Chairman with the reasons and say whether the existing wife consents; the Council (with a representative of each side) grants permission only if the marriage is necessary and just. If he marries without permission he must immediately pay the entire dower, prompt and deferred, due to the existing wife (here the unpaid Tk 4,00,000), which is recoverable as arrears of land revenue, and on conviction upon complaint he can be punished with simple imprisonment up to one year, or a fine up to Tk 10,000, or both.",claude,,fo03-second-marriage-scan.pdf,fo03-second-marriage,scan,,,"Letter to a family lawyer
+
+Sylhet, 25 October 2026
+
+Dear Advocate,
+
+My name is Farzana Yasmin. I married Mr. Tanvir Ahmed in 2017 under Muslim law; our dower (mohrana) is
+Tk 5,00,000, of which Tk 1,00,000 was paid at the wedding. We have two daughters.
+
+My husband now says he will marry another woman next month. He has not asked me, and I will not agree.
+He says a Muslim man can marry again whenever he wants and nobody can stop him.
+
+Please tell me:
+- Does he need anyone's permission to marry again while I am his wife?
+- If he marries without that permission, what happens to him, and what about my unpaid dower?
+
+Farzana Yasmin
+Zindabazar, Sylhet","The Muslim Family Laws Ordinance, 1961 (Act No. VIII of 1961)
+Section 6
+(1) No man, during the subsistence of an existing marriage, shall, except with the previous permission in writing of the Arbitration Council, contract another marriage, nor shall any such marriage contracted without such permission be registered6[under the Muslim Marriages and Divorces (Registration) Act, 1974(LII of 1974)].(2) An application for permission under sub-section (1) shall be submitted to the Chairman in the prescribed manner,together with the prescribed fee, and shall state the reasons for the proposed marriage, and whether the consent of the existing wife or wives has been obtained thereto.(3) On receipt of the application under sub-section (2), the Chairman shall ask the applicant and his existing wife or wives each to nominate a representative, and the Arbitration Council so constituted may, if satisfied that the proposed marriage is necessary and just, grant, subject to such conditions, if any, as may be deemed fit, the permission applied for.(4) In deciding the application the Arbitration Council shall record its reasons for the decision, and any party may, in the prescribed manner, within the prescribed period, and on payment of the prescribed fee, prefer an application for revision7[* * *] to the8[Assistant Judge] concerned and his decision shall be final and shall not be called in question in any Court.(5) Any man who contracts another marriage without the permission of the Arbitration Council shall-(a) pay immediately the entire amount of the dower,
+
+The Muslim Family Laws Ordinance, 1961 (Act No. VIII of 1961)
+Section 6
+whether prompt or deferred, due to the existing wife or wives, which amount, if not so paid, shall be recoverable as arrears of land revenue; and(b) on conviction upon complaint be punishable with simple imprisonment which may extend to one year, or with fine which may extend to9[ten thousand taka], or with both.","Does a Muslim husband need permission to marry again during an existing marriage, and what are the consequences if he does it without permission, including for the unpaid dower?"
+Summarize this file and point out anything legally important.,en,file_only,law,family,the-muslim-family-laws-ordinance-1961-1961-s6-p2;the-muslim-family-laws-ordinance-1961-1961-s6-p3,"Under section 6 of the Muslim Family Laws Ordinance, 1961 no man may contract another marriage during an existing marriage without the previous written permission of the Arbitration Council, and a marriage without that permission must not be registered. He has to apply to the Chairman with the reasons and say whether the existing wife consents; the Council (with a representative of each side) grants permission only if the marriage is necessary and just. If he marries without permission he must immediately pay the entire dower, prompt and deferred, due to the existing wife (here the unpaid Tk 4,00,000), which is recoverable as arrears of land revenue, and on conviction upon complaint he can be punished with simple imprisonment up to one year, or a fine up to Tk 10,000, or both.",claude,,fo03-second-marriage-photo.jpg,fo03-second-marriage,photo,,,"Letter to a family lawyer
+
+Sylhet, 25 October 2026
+
+Dear Advocate,
+
+My name is Farzana Yasmin. I married Mr. Tanvir Ahmed in 2017 under Muslim law; our dower (mohrana) is
+Tk 5,00,000, of which Tk 1,00,000 was paid at the wedding. We have two daughters.
+
+My husband now says he will marry another woman next month. He has not asked me, and I will not agree.
+He says a Muslim man can marry again whenever he wants and nobody can stop him.
+
+Please tell me:
+- Does he need anyone's permission to marry again while I am his wife?
+- If he marries without that permission, what happens to him, and what about my unpaid dower?
+
+Farzana Yasmin
+Zindabazar, Sylhet","The Muslim Family Laws Ordinance, 1961 (Act No. VIII of 1961)
+Section 6
+(1) No man, during the subsistence of an existing marriage, shall, except with the previous permission in writing of the Arbitration Council, contract another marriage, nor shall any such marriage contracted without such permission be registered6[under the Muslim Marriages and Divorces (Registration) Act, 1974(LII of 1974)].(2) An application for permission under sub-section (1) shall be submitted to the Chairman in the prescribed manner,together with the prescribed fee, and shall state the reasons for the proposed marriage, and whether the consent of the existing wife or wives has been obtained thereto.(3) On receipt of the application under sub-section (2), the Chairman shall ask the applicant and his existing wife or wives each to nominate a representative, and the Arbitration Council so constituted may, if satisfied that the proposed marriage is necessary and just, grant, subject to such conditions, if any, as may be deemed fit, the permission applied for.(4) In deciding the application the Arbitration Council shall record its reasons for the decision, and any party may, in the prescribed manner, within the prescribed period, and on payment of the prescribed fee, prefer an application for revision7[* * *] to the8[Assistant Judge] concerned and his decision shall be final and shall not be called in question in any Court.(5) Any man who contracts another marriage without the permission of the Arbitration Council shall-(a) pay immediately the entire amount of the dower,
+
+The Muslim Family Laws Ordinance, 1961 (Act No. VIII of 1961)
+Section 6
+whether prompt or deferred, due to the existing wife or wives, which amount, if not so paid, shall be recoverable as arrears of land revenue; and(b) on conviction upon complaint be punishable with simple imprisonment which may extend to one year, or with fine which may extend to9[ten thousand taka], or with both.","Does a Muslim husband need permission to marry again during an existing marriage, and what are the consequences if he does it without permission, including for the unpaid dower?"
+Summarize this file and point out anything legally important.,en,file_only,law,uncategorized,the-negotiable-instruments-act-1881-1881-s138-p1;the-negotiable-instruments-act-1881-1881-s138-p2;the-negotiable-instruments-act-1881-1881-s141,"The cheque (dated 20 October 2026) was presented within six months and returned for insufficient funds, so section 138 of the Negotiable Instruments Act, 1881 can apply. The payee must send the drawer a written demand for the money within 30 days of receiving the bank's information about the return (by hand, by registered post with acknowledgement due, or by publication in a widely circulated Bangla daily). If the drawer does not pay within 30 days of receiving the notice, he commits an offence punishable with imprisonment up to one year, or a fine up to three times the cheque amount, or both; from a fine, up to the cheque amount is paid to the holder. Under section 141 the court acts only on a written complaint by the payee, made within one month after that 30-day payment period ends, and it is tried by a Court of Sessions. He may also claim any unpaid amount through a civil court.",claude,,fo04-cheque.docx,fo04-cheque,text,yes,,"CHEQUE RETURN MEMO
+
+Padma Commercial Bank PLC, Khulna Branch                     Date: 12 November 2026
+
+Cheque No.: PCB 4471209          Dated: 20 October 2026
+Drawer: M/s Rahman Traders (A/C 0021-445-118)
+Payee: Mr. Sohel Rana
+Amount: Tk 3,50,000 (Three lakh fifty thousand only)
+
+Reason for return: INSUFFICIENT FUNDS
+
+-----------------------------------------------------------------
+Handwritten on the back by Sohel Rana:
+Mr. Rahman gave me this cheque for rice I supplied. The bank returned it today.
+What can I do now under the law? Is there a deadline, and can he be punished?","The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 138: ON PENALTIES IN CASE OF DISHONOUR OF CERTAIN CHEQUES FOR INSUFFICIENCY OF FUNDS IN THE ACCOUNT
+138.22[(1)] Where any cheque drawn by a person on an account maintained by him with a banker for payment of any amount of money to another person from out of that account23[* * *] is returned by the bank unpaid, either because of the amount of money standing to the credit of that account is insufficient to honour the cheque or that it exceeds the amount arranged to be paid from that account by an agreement made with that bank, such person shall be deemed to have committed an offence and shall, without prejudice to any other provision of this Act, be punished with imprisonment for a term which may extend to one year, or with fine which may extend to24[thrice] the amount of the cheque, or with both:Provided that nothing contained in this section shall apply unless-(a) the cheque has been presented to the bank within a period of six months from the date on which it is drawn or within the period of its validity, whichever is earlier;(b) the payee or the holder in due course of the cheque, as the case may be, makes a demand for the payment of the said amount of money by giving a notice, in writing, to the drawer of the cheque, within25[thirty days] of the receipt of information by him from the bank regarding the return of the cheque as unpaid, and(c) the drawer of such cheque fails to make the payment of the said amount of money to the payee or, as the case may be, to the holder in due course of the cheque, within26[thirty days] of the receipt of the said notice.27[* * *]28[(1A)
+
+The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 138: ON PENALTIES IN CASE OF DISHONOUR OF CERTAIN CHEQUES FOR INSUFFICIENCY OF FUNDS IN THE ACCOUNT
+The notice required to be served under clasue (b) of sub-section (1) shall be served in the following manner-(a) by delivering it to the person on whom it is to be served; or(b) by sending it by registered post with acknowledgement due to that person at his usual or last known place of abode or business in Bangladesh; or(c) by publication in a daily Bangla national newspaper having wide circulation.]29[(2) Where any fine is realized under sub-section (1), any amount up to the face value of the cheque as far as is covered by the fine realized shall be paid to the holder.(3) Notwithstanding anything contained in sub- section (1) and (2), the holder of the cheque shall retain his right to establish his claim through civil court if whole or any part of the value of the cheque remains unrealized.]
+
+The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 141
+141. Notwithstanding anything contained in the Code of Criminal Procedure, 1898(Act V of 1898),-(a) no court shall take cognizance of any offence punishable under section 138 except upon a complaint, in writing, made by the payee or, as the case may be, the holder in due course of the cheque;(b) such complaint is made within one month of the date on which the cause of action arises under clause (c) of the proviso to section 138;31[(c) no court inferior to that of a Court of Sessions shall try any offence punishable under section 138.]]","A cheque was returned for insufficient funds; what can the payee do under the law, what are the deadlines, and can the drawer be punished?"
+Summarize this file and point out anything legally important.,en,file_only,law,uncategorized,the-negotiable-instruments-act-1881-1881-s138-p1;the-negotiable-instruments-act-1881-1881-s138-p2;the-negotiable-instruments-act-1881-1881-s141,"The cheque (dated 20 October 2026) was presented within six months and returned for insufficient funds, so section 138 of the Negotiable Instruments Act, 1881 can apply. The payee must send the drawer a written demand for the money within 30 days of receiving the bank's information about the return (by hand, by registered post with acknowledgement due, or by publication in a widely circulated Bangla daily). If the drawer does not pay within 30 days of receiving the notice, he commits an offence punishable with imprisonment up to one year, or a fine up to three times the cheque amount, or both; from a fine, up to the cheque amount is paid to the holder. Under section 141 the court acts only on a written complaint by the payee, made within one month after that 30-day payment period ends, and it is tried by a Court of Sessions. He may also claim any unpaid amount through a civil court.",claude,,fo04-cheque-scan.pdf,fo04-cheque,scan,,,"CHEQUE RETURN MEMO
+
+Padma Commercial Bank PLC, Khulna Branch                     Date: 12 November 2026
+
+Cheque No.: PCB 4471209          Dated: 20 October 2026
+Drawer: M/s Rahman Traders (A/C 0021-445-118)
+Payee: Mr. Sohel Rana
+Amount: Tk 3,50,000 (Three lakh fifty thousand only)
+
+Reason for return: INSUFFICIENT FUNDS
+
+-----------------------------------------------------------------
+Handwritten on the back by Sohel Rana:
+Mr. Rahman gave me this cheque for rice I supplied. The bank returned it today.
+What can I do now under the law? Is there a deadline, and can he be punished?","The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 138: ON PENALTIES IN CASE OF DISHONOUR OF CERTAIN CHEQUES FOR INSUFFICIENCY OF FUNDS IN THE ACCOUNT
+138.22[(1)] Where any cheque drawn by a person on an account maintained by him with a banker for payment of any amount of money to another person from out of that account23[* * *] is returned by the bank unpaid, either because of the amount of money standing to the credit of that account is insufficient to honour the cheque or that it exceeds the amount arranged to be paid from that account by an agreement made with that bank, such person shall be deemed to have committed an offence and shall, without prejudice to any other provision of this Act, be punished with imprisonment for a term which may extend to one year, or with fine which may extend to24[thrice] the amount of the cheque, or with both:Provided that nothing contained in this section shall apply unless-(a) the cheque has been presented to the bank within a period of six months from the date on which it is drawn or within the period of its validity, whichever is earlier;(b) the payee or the holder in due course of the cheque, as the case may be, makes a demand for the payment of the said amount of money by giving a notice, in writing, to the drawer of the cheque, within25[thirty days] of the receipt of information by him from the bank regarding the return of the cheque as unpaid, and(c) the drawer of such cheque fails to make the payment of the said amount of money to the payee or, as the case may be, to the holder in due course of the cheque, within26[thirty days] of the receipt of the said notice.27[* * *]28[(1A)
+
+The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 138: ON PENALTIES IN CASE OF DISHONOUR OF CERTAIN CHEQUES FOR INSUFFICIENCY OF FUNDS IN THE ACCOUNT
+The notice required to be served under clasue (b) of sub-section (1) shall be served in the following manner-(a) by delivering it to the person on whom it is to be served; or(b) by sending it by registered post with acknowledgement due to that person at his usual or last known place of abode or business in Bangladesh; or(c) by publication in a daily Bangla national newspaper having wide circulation.]29[(2) Where any fine is realized under sub-section (1), any amount up to the face value of the cheque as far as is covered by the fine realized shall be paid to the holder.(3) Notwithstanding anything contained in sub- section (1) and (2), the holder of the cheque shall retain his right to establish his claim through civil court if whole or any part of the value of the cheque remains unrealized.]
+
+The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 141
+141. Notwithstanding anything contained in the Code of Criminal Procedure, 1898(Act V of 1898),-(a) no court shall take cognizance of any offence punishable under section 138 except upon a complaint, in writing, made by the payee or, as the case may be, the holder in due course of the cheque;(b) such complaint is made within one month of the date on which the cause of action arises under clause (c) of the proviso to section 138;31[(c) no court inferior to that of a Court of Sessions shall try any offence punishable under section 138.]]","A cheque was returned for insufficient funds; what can the payee do under the law, what are the deadlines, and can the drawer be punished?"
+Summarize this file and point out anything legally important.,en,file_only,law,uncategorized,the-negotiable-instruments-act-1881-1881-s138-p1;the-negotiable-instruments-act-1881-1881-s138-p2;the-negotiable-instruments-act-1881-1881-s141,"The cheque (dated 20 October 2026) was presented within six months and returned for insufficient funds, so section 138 of the Negotiable Instruments Act, 1881 can apply. The payee must send the drawer a written demand for the money within 30 days of receiving the bank's information about the return (by hand, by registered post with acknowledgement due, or by publication in a widely circulated Bangla daily). If the drawer does not pay within 30 days of receiving the notice, he commits an offence punishable with imprisonment up to one year, or a fine up to three times the cheque amount, or both; from a fine, up to the cheque amount is paid to the holder. Under section 141 the court acts only on a written complaint by the payee, made within one month after that 30-day payment period ends, and it is tried by a Court of Sessions. He may also claim any unpaid amount through a civil court.",claude,,fo04-cheque-photo.jpg,fo04-cheque,photo,,,"CHEQUE RETURN MEMO
+
+Padma Commercial Bank PLC, Khulna Branch                     Date: 12 November 2026
+
+Cheque No.: PCB 4471209          Dated: 20 October 2026
+Drawer: M/s Rahman Traders (A/C 0021-445-118)
+Payee: Mr. Sohel Rana
+Amount: Tk 3,50,000 (Three lakh fifty thousand only)
+
+Reason for return: INSUFFICIENT FUNDS
+
+-----------------------------------------------------------------
+Handwritten on the back by Sohel Rana:
+Mr. Rahman gave me this cheque for rice I supplied. The bank returned it today.
+What can I do now under the law? Is there a deadline, and can he be punished?","The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 138: ON PENALTIES IN CASE OF DISHONOUR OF CERTAIN CHEQUES FOR INSUFFICIENCY OF FUNDS IN THE ACCOUNT
+138.22[(1)] Where any cheque drawn by a person on an account maintained by him with a banker for payment of any amount of money to another person from out of that account23[* * *] is returned by the bank unpaid, either because of the amount of money standing to the credit of that account is insufficient to honour the cheque or that it exceeds the amount arranged to be paid from that account by an agreement made with that bank, such person shall be deemed to have committed an offence and shall, without prejudice to any other provision of this Act, be punished with imprisonment for a term which may extend to one year, or with fine which may extend to24[thrice] the amount of the cheque, or with both:Provided that nothing contained in this section shall apply unless-(a) the cheque has been presented to the bank within a period of six months from the date on which it is drawn or within the period of its validity, whichever is earlier;(b) the payee or the holder in due course of the cheque, as the case may be, makes a demand for the payment of the said amount of money by giving a notice, in writing, to the drawer of the cheque, within25[thirty days] of the receipt of information by him from the bank regarding the return of the cheque as unpaid, and(c) the drawer of such cheque fails to make the payment of the said amount of money to the payee or, as the case may be, to the holder in due course of the cheque, within26[thirty days] of the receipt of the said notice.27[* * *]28[(1A)
+
+The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 138: ON PENALTIES IN CASE OF DISHONOUR OF CERTAIN CHEQUES FOR INSUFFICIENCY OF FUNDS IN THE ACCOUNT
+The notice required to be served under clasue (b) of sub-section (1) shall be served in the following manner-(a) by delivering it to the person on whom it is to be served; or(b) by sending it by registered post with acknowledgement due to that person at his usual or last known place of abode or business in Bangladesh; or(c) by publication in a daily Bangla national newspaper having wide circulation.]29[(2) Where any fine is realized under sub-section (1), any amount up to the face value of the cheque as far as is covered by the fine realized shall be paid to the holder.(3) Notwithstanding anything contained in sub- section (1) and (2), the holder of the cheque shall retain his right to establish his claim through civil court if whole or any part of the value of the cheque remains unrealized.]
+
+The Negotiable Instruments Act, 1881 (Act No. XXVI of 1881)
+Section 141
+141. Notwithstanding anything contained in the Code of Criminal Procedure, 1898(Act V of 1898),-(a) no court shall take cognizance of any offence punishable under section 138 except upon a complaint, in writing, made by the payee or, as the case may be, the holder in due course of the cheque;(b) such complaint is made within one month of the date on which the cause of action arises under clause (c) of the proviso to section 138;31[(c) no court inferior to that of a Court of Sessions shall try any offence punishable under section 138.]]","A cheque was returned for insufficient funds; what can the payee do under the law, what are the deadlines, and can the drawer be punished?"
+Summarize this file and point out anything legally important.,en,file_only,law,tax,আয়কর-আইন-২০২৩-2023-s২৬৪-p1;আয়কর-আইন-২০২৩-2023-s২৬৪-p5,"Yes. Under section 264 of the Income Tax Act, 2023 a person must submit proof of return submission in the listed cases, and item 4 of sub-section (3) is obtaining and renewing a trade licence in a city corporation or pourashava area. Proof of return submission means an acknowledgement receipt or certificate of return filing, a system-generated certificate showing the taxpayer's name, TIN and tax year, or a certificate with those details issued by the Deputy Commissioner of Taxes. The officer responsible must not approve or renew the licence without it (section 264(5)). Having a TIN alone is not enough: he has to file a return and show its proof.",claude,,fo05-trade-licence.pdf,fo05-trade-licence,text,yes,,"Message from the trade licence office
+
+Rajshahi City Corporation, Zone 3 Office
+To: Mr. Nazmul Haque, proprietor, Haque Pharmacy, Shaheb Bazar
+Date: 2 November 2026
+
+Your application to renew your trade licence for 2026-27 cannot be processed. Please submit
+proof of return submission (PSR) for income tax together with the application.
+
+-----------------------------------------------------------------
+My note (Nazmul Haque):
+I have a TIN but I have never filed an income tax return. Is it really the law that I need
+this proof to renew my trade licence? What counts as ""proof of return submission""?","আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৪
+২৬৪। (১) এই আইনে যাহা কিছুই থাকুক না কেন, উপ-ধারা (৩) এ উল্লিখিত ক্ষেত্রসমূহে একজন ব্যক্তিকে রিটার্ন দাখিলের প্রমাণ দাখিল করিতে হইবে।(২) “রিটার্ন দাখিলের প্রমাণ” বলিতে বুঝাইবে-(ক) রিটার্ন দাখিলের প্রত্যয়ন বা প্রাপ্তি স্বীকার পত্র;(খ) করদাতার নাম, টিআইএন এবং করবর্ষ সংবলিত সিস্টেম জেনারেটেড সার্টিফিকেট; বা(গ) করদাতার নাম, টিআইএন এবং করবর্ষ সংবলিত উপকর কমিশনার কর্তৃক ইস্যুকৃত প্রত্যয়ন।(৩) নিম্নবর্ণিত ক্ষেত্রসমূহে “রিটার্ন দাখিলের প্রমাণ” দাখিল করিতে হইবে, যথা:-১. করারোপযোগ্য আয় না থাকা সাপেক্ষে, ২০ (বিশ) লক্ষাধিক টাকার ঋণ গ্রহণে;২. কোনো কোম্পানির পরিচালক বা স্পন্সর শেয়ারহোল্ডার হইতে হইলে;৩. আমদানি নিবন্ধন সনদ বা রপ্তানি নিবন্ধন সনদ প্রাপ্তি ও বহাল রাখিতে;৪. সিটি কর্পোরেশন বা পৌরসভা এলাকায় ট্রেড লাইসেন্স প্রাপ্তি ও নবায়ন করিতে;৫. সমবায় সমিতির নিবন্ধন পাইতে;৬. সাধারণ বিমার তালিকাভুক্ত সার্ভেয়ার হইতে এবং লাইসেন্স প্রাপ্তি ও নবায়ন করিতে;৭. সিটি কর্পোরেশন, পৌরসভা ও ক্যান্টনমেন্ট বোর্ড এলাকায় ১০ (দশ) লক্ষাধিক টাকার জমি, বিল্ডিং বা অ্যাপার্টমেন্ট বিক্রয় বা লিজ বা হস্তান্তর বা বায়নানামা বা আমমোক্তারনামা নিবন্ধন করিতে;৮. ক্রেডিট কার্ড প্রাপ্তি ও বহাল রাখিতে;৯. চিকিৎসক, দন্ত চিকিৎসক, আইনজীবী, চার্টার্ড অ্যাকাউন্টেন্ট, কস্ট এন্ড ম্যানেজমেন্ট অ্যাকাউন্টেন্ট, প্রকৌশলী, স্থপতি অথবা সার্ভেয়ার হিসাবে বা সমজাতীয় পেশাজীবী হিসাবে কোনো স্বীকৃত পেশাজীবী সংস্থার সদস্যপদ প্রাপ্তি ও বহাল রাখিতে;১০.Muslim Marriages and Divorces (Registration) Act, 1974(Act No.
+
+আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৪
+সিটি কর্পোরেশন এলাকায় অবস্থিত কমিউনিটি সেন্টার, কনভেনশন হল বা সমজাতীয় কোনো সেবা গ্রহণকালে;](৪) বোর্ড, সাধারণ বা বিশেষ আদেশ দ্বারা, কোনো ব্যক্তিকে রিটার্ন দাখিলের প্রমাণ দাখিল করা হইতে অব্যাহতি দিতে পারিবে।(৫) যেইসকল ক্ষেত্রে রিটার্ন দাখিলের প্রমাণ দাখিল বাধ্যতামূলক সেইসকল ক্ষেত্রে কোনো নমিনেশন, মনোনয়ন বা আবেদন যাচাই-বাচাই, কোনো লাইসেন্স অনুমোদন, সার্টিফিকেট, সদস্যপদ, অনুমতি, ভর্তি, এজেন্সি বা ডিস্ট্রিবিউটরশিপের অনুমোদন, ঋণ অনুমোদন, ক্রেডিট কার্ড ইস্যু, সংযোগ বা অপারেশন অনুমোদন, নিবন্ধন সম্পাদন বা পেমেন্টের জন্য দায়িত্বপ্রাপ্ত ব্যক্তি রিটার্ন দাখিলের প্রমাণ দাখিল ব্যতীত কোনো প্রকার যাচাই-বাচাই, অনুমোদন, অনুমতি, মঞ্জুর, ইস্যু, ছাড়, সম্পাদন বা পেমেন্ট প্রদান হইতে বিরত থাকিবেন।(৬) যে ব্যক্তির নিকট রিটার্ন দাখিলের প্রমাণ দাখিল করা হইবে, সেই ব্যক্তি বোর্ড কর্তৃক নির্ধারিত পদ্ধতিতে দাখিলকৃত রিটার্ন দাখিলের প্রমাণাদির সঠিকতা যাচাই করিবেন।(৭) যেইসকল ক্ষেত্রে রিটার্ন দাখিলের প্রমাণ দাখিল বাধ্যতামূলক সেইসকল ক্ষেত্রে কোনো নমিনেশন, মনোনয়ন বা আবেদন যাচাই-বাচাই, কোনো লাইসেন্স অনুমোদন, সার্টিফিকেট, সদস্যপদ, অনুমতি, ভর্তি, এজেন্সি বা ডিস্ট্রিবিউটরশিপের অনুমোদন, ঋণ অনুমোদন, ক্রেডিট কার্ড ইস্যু, সংযোগ বা অপারেশন অনুমোদন, নিবন্ধন সম্পাদন বা পেমেন্টের জন্য দায়িত্বপ্রাপ্ত ব্যক্তি রিটার্ন দাখিলের প্রমাণ দাখিল নিশ্চিত করিবেন এবং দাখিলকৃত রিটার্ন দাখিলের প্রমাণাদির সত্যতা যাচাইয়ে ব্যর্থ হইলে উক্ত দায়িত্বপ্রাপ্ত ব্যক্তিকে উপকর কমিশনার অনধিক ১০ (দশ) লক্ষ টাকার জরিমানা আরোপ করিতে পারিবেন।(৮) যুক্তিসঙ্গত শুনানির সুযোগ প্রদান ব্যতিরেকে এই ধারার অধীন জরিমানা আরোপ করা যাইবে না।(৯) স্বাভাবিক","Is proof of return submission legally required to renew a trade licence in a city corporation, and what counts as such proof?"
+Summarize this file and point out anything legally important.,en,file_only,law,tax,আয়কর-আইন-২০২৩-2023-s২৬৪-p1;আয়কর-আইন-২০২৩-2023-s২৬৪-p5,"Yes. Under section 264 of the Income Tax Act, 2023 a person must submit proof of return submission in the listed cases, and item 4 of sub-section (3) is obtaining and renewing a trade licence in a city corporation or pourashava area. Proof of return submission means an acknowledgement receipt or certificate of return filing, a system-generated certificate showing the taxpayer's name, TIN and tax year, or a certificate with those details issued by the Deputy Commissioner of Taxes. The officer responsible must not approve or renew the licence without it (section 264(5)). Having a TIN alone is not enough: he has to file a return and show its proof.",claude,,fo05-trade-licence-scan.pdf,fo05-trade-licence,scan,,,"Message from the trade licence office
+
+Rajshahi City Corporation, Zone 3 Office
+To: Mr. Nazmul Haque, proprietor, Haque Pharmacy, Shaheb Bazar
+Date: 2 November 2026
+
+Your application to renew your trade licence for 2026-27 cannot be processed. Please submit
+proof of return submission (PSR) for income tax together with the application.
+
+-----------------------------------------------------------------
+My note (Nazmul Haque):
+I have a TIN but I have never filed an income tax return. Is it really the law that I need
+this proof to renew my trade licence? What counts as ""proof of return submission""?","আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৪
+২৬৪। (১) এই আইনে যাহা কিছুই থাকুক না কেন, উপ-ধারা (৩) এ উল্লিখিত ক্ষেত্রসমূহে একজন ব্যক্তিকে রিটার্ন দাখিলের প্রমাণ দাখিল করিতে হইবে।(২) “রিটার্ন দাখিলের প্রমাণ” বলিতে বুঝাইবে-(ক) রিটার্ন দাখিলের প্রত্যয়ন বা প্রাপ্তি স্বীকার পত্র;(খ) করদাতার নাম, টিআইএন এবং করবর্ষ সংবলিত সিস্টেম জেনারেটেড সার্টিফিকেট; বা(গ) করদাতার নাম, টিআইএন এবং করবর্ষ সংবলিত উপকর কমিশনার কর্তৃক ইস্যুকৃত প্রত্যয়ন।(৩) নিম্নবর্ণিত ক্ষেত্রসমূহে “রিটার্ন দাখিলের প্রমাণ” দাখিল করিতে হইবে, যথা:-১. করারোপযোগ্য আয় না থাকা সাপেক্ষে, ২০ (বিশ) লক্ষাধিক টাকার ঋণ গ্রহণে;২. কোনো কোম্পানির পরিচালক বা স্পন্সর শেয়ারহোল্ডার হইতে হইলে;৩. আমদানি নিবন্ধন সনদ বা রপ্তানি নিবন্ধন সনদ প্রাপ্তি ও বহাল রাখিতে;৪. সিটি কর্পোরেশন বা পৌরসভা এলাকায় ট্রেড লাইসেন্স প্রাপ্তি ও নবায়ন করিতে;৫. সমবায় সমিতির নিবন্ধন পাইতে;৬. সাধারণ বিমার তালিকাভুক্ত সার্ভেয়ার হইতে এবং লাইসেন্স প্রাপ্তি ও নবায়ন করিতে;৭. সিটি কর্পোরেশন, পৌরসভা ও ক্যান্টনমেন্ট বোর্ড এলাকায় ১০ (দশ) লক্ষাধিক টাকার জমি, বিল্ডিং বা অ্যাপার্টমেন্ট বিক্রয় বা লিজ বা হস্তান্তর বা বায়নানামা বা আমমোক্তারনামা নিবন্ধন করিতে;৮. ক্রেডিট কার্ড প্রাপ্তি ও বহাল রাখিতে;৯. চিকিৎসক, দন্ত চিকিৎসক, আইনজীবী, চার্টার্ড অ্যাকাউন্টেন্ট, কস্ট এন্ড ম্যানেজমেন্ট অ্যাকাউন্টেন্ট, প্রকৌশলী, স্থপতি অথবা সার্ভেয়ার হিসাবে বা সমজাতীয় পেশাজীবী হিসাবে কোনো স্বীকৃত পেশাজীবী সংস্থার সদস্যপদ প্রাপ্তি ও বহাল রাখিতে;১০.Muslim Marriages and Divorces (Registration) Act, 1974(Act No.
+
+আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৪
+সিটি কর্পোরেশন এলাকায় অবস্থিত কমিউনিটি সেন্টার, কনভেনশন হল বা সমজাতীয় কোনো সেবা গ্রহণকালে;](৪) বোর্ড, সাধারণ বা বিশেষ আদেশ দ্বারা, কোনো ব্যক্তিকে রিটার্ন দাখিলের প্রমাণ দাখিল করা হইতে অব্যাহতি দিতে পারিবে।(৫) যেইসকল ক্ষেত্রে রিটার্ন দাখিলের প্রমাণ দাখিল বাধ্যতামূলক সেইসকল ক্ষেত্রে কোনো নমিনেশন, মনোনয়ন বা আবেদন যাচাই-বাচাই, কোনো লাইসেন্স অনুমোদন, সার্টিফিকেট, সদস্যপদ, অনুমতি, ভর্তি, এজেন্সি বা ডিস্ট্রিবিউটরশিপের অনুমোদন, ঋণ অনুমোদন, ক্রেডিট কার্ড ইস্যু, সংযোগ বা অপারেশন অনুমোদন, নিবন্ধন সম্পাদন বা পেমেন্টের জন্য দায়িত্বপ্রাপ্ত ব্যক্তি রিটার্ন দাখিলের প্রমাণ দাখিল ব্যতীত কোনো প্রকার যাচাই-বাচাই, অনুমোদন, অনুমতি, মঞ্জুর, ইস্যু, ছাড়, সম্পাদন বা পেমেন্ট প্রদান হইতে বিরত থাকিবেন।(৬) যে ব্যক্তির নিকট রিটার্ন দাখিলের প্রমাণ দাখিল করা হইবে, সেই ব্যক্তি বোর্ড কর্তৃক নির্ধারিত পদ্ধতিতে দাখিলকৃত রিটার্ন দাখিলের প্রমাণাদির সঠিকতা যাচাই করিবেন।(৭) যেইসকল ক্ষেত্রে রিটার্ন দাখিলের প্রমাণ দাখিল বাধ্যতামূলক সেইসকল ক্ষেত্রে কোনো নমিনেশন, মনোনয়ন বা আবেদন যাচাই-বাচাই, কোনো লাইসেন্স অনুমোদন, সার্টিফিকেট, সদস্যপদ, অনুমতি, ভর্তি, এজেন্সি বা ডিস্ট্রিবিউটরশিপের অনুমোদন, ঋণ অনুমোদন, ক্রেডিট কার্ড ইস্যু, সংযোগ বা অপারেশন অনুমোদন, নিবন্ধন সম্পাদন বা পেমেন্টের জন্য দায়িত্বপ্রাপ্ত ব্যক্তি রিটার্ন দাখিলের প্রমাণ দাখিল নিশ্চিত করিবেন এবং দাখিলকৃত রিটার্ন দাখিলের প্রমাণাদির সত্যতা যাচাইয়ে ব্যর্থ হইলে উক্ত দায়িত্বপ্রাপ্ত ব্যক্তিকে উপকর কমিশনার অনধিক ১০ (দশ) লক্ষ টাকার জরিমানা আরোপ করিতে পারিবেন।(৮) যুক্তিসঙ্গত শুনানির সুযোগ প্রদান ব্যতিরেকে এই ধারার অধীন জরিমানা আরোপ করা যাইবে না।(৯) স্বাভাবিক","Is proof of return submission legally required to renew a trade licence in a city corporation, and what counts as such proof?"
+Summarize this file and point out anything legally important.,en,file_only,law,tax,আয়কর-আইন-২০২৩-2023-s২৬৪-p1;আয়কর-আইন-২০২৩-2023-s২৬৪-p5,"Yes. Under section 264 of the Income Tax Act, 2023 a person must submit proof of return submission in the listed cases, and item 4 of sub-section (3) is obtaining and renewing a trade licence in a city corporation or pourashava area. Proof of return submission means an acknowledgement receipt or certificate of return filing, a system-generated certificate showing the taxpayer's name, TIN and tax year, or a certificate with those details issued by the Deputy Commissioner of Taxes. The officer responsible must not approve or renew the licence without it (section 264(5)). Having a TIN alone is not enough: he has to file a return and show its proof.",claude,,fo05-trade-licence-photo.jpg,fo05-trade-licence,photo,,,"Message from the trade licence office
+
+Rajshahi City Corporation, Zone 3 Office
+To: Mr. Nazmul Haque, proprietor, Haque Pharmacy, Shaheb Bazar
+Date: 2 November 2026
+
+Your application to renew your trade licence for 2026-27 cannot be processed. Please submit
+proof of return submission (PSR) for income tax together with the application.
+
+-----------------------------------------------------------------
+My note (Nazmul Haque):
+I have a TIN but I have never filed an income tax return. Is it really the law that I need
+this proof to renew my trade licence? What counts as ""proof of return submission""?","আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৪
+২৬৪। (১) এই আইনে যাহা কিছুই থাকুক না কেন, উপ-ধারা (৩) এ উল্লিখিত ক্ষেত্রসমূহে একজন ব্যক্তিকে রিটার্ন দাখিলের প্রমাণ দাখিল করিতে হইবে।(২) “রিটার্ন দাখিলের প্রমাণ” বলিতে বুঝাইবে-(ক) রিটার্ন দাখিলের প্রত্যয়ন বা প্রাপ্তি স্বীকার পত্র;(খ) করদাতার নাম, টিআইএন এবং করবর্ষ সংবলিত সিস্টেম জেনারেটেড সার্টিফিকেট; বা(গ) করদাতার নাম, টিআইএন এবং করবর্ষ সংবলিত উপকর কমিশনার কর্তৃক ইস্যুকৃত প্রত্যয়ন।(৩) নিম্নবর্ণিত ক্ষেত্রসমূহে “রিটার্ন দাখিলের প্রমাণ” দাখিল করিতে হইবে, যথা:-১. করারোপযোগ্য আয় না থাকা সাপেক্ষে, ২০ (বিশ) লক্ষাধিক টাকার ঋণ গ্রহণে;২. কোনো কোম্পানির পরিচালক বা স্পন্সর শেয়ারহোল্ডার হইতে হইলে;৩. আমদানি নিবন্ধন সনদ বা রপ্তানি নিবন্ধন সনদ প্রাপ্তি ও বহাল রাখিতে;৪. সিটি কর্পোরেশন বা পৌরসভা এলাকায় ট্রেড লাইসেন্স প্রাপ্তি ও নবায়ন করিতে;৫. সমবায় সমিতির নিবন্ধন পাইতে;৬. সাধারণ বিমার তালিকাভুক্ত সার্ভেয়ার হইতে এবং লাইসেন্স প্রাপ্তি ও নবায়ন করিতে;৭. সিটি কর্পোরেশন, পৌরসভা ও ক্যান্টনমেন্ট বোর্ড এলাকায় ১০ (দশ) লক্ষাধিক টাকার জমি, বিল্ডিং বা অ্যাপার্টমেন্ট বিক্রয় বা লিজ বা হস্তান্তর বা বায়নানামা বা আমমোক্তারনামা নিবন্ধন করিতে;৮. ক্রেডিট কার্ড প্রাপ্তি ও বহাল রাখিতে;৯. চিকিৎসক, দন্ত চিকিৎসক, আইনজীবী, চার্টার্ড অ্যাকাউন্টেন্ট, কস্ট এন্ড ম্যানেজমেন্ট অ্যাকাউন্টেন্ট, প্রকৌশলী, স্থপতি অথবা সার্ভেয়ার হিসাবে বা সমজাতীয় পেশাজীবী হিসাবে কোনো স্বীকৃত পেশাজীবী সংস্থার সদস্যপদ প্রাপ্তি ও বহাল রাখিতে;১০.Muslim Marriages and Divorces (Registration) Act, 1974(Act No.
+
+আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৪
+সিটি কর্পোরেশন এলাকায় অবস্থিত কমিউনিটি সেন্টার, কনভেনশন হল বা সমজাতীয় কোনো সেবা গ্রহণকালে;](৪) বোর্ড, সাধারণ বা বিশেষ আদেশ দ্বারা, কোনো ব্যক্তিকে রিটার্ন দাখিলের প্রমাণ দাখিল করা হইতে অব্যাহতি দিতে পারিবে।(৫) যেইসকল ক্ষেত্রে রিটার্ন দাখিলের প্রমাণ দাখিল বাধ্যতামূলক সেইসকল ক্ষেত্রে কোনো নমিনেশন, মনোনয়ন বা আবেদন যাচাই-বাচাই, কোনো লাইসেন্স অনুমোদন, সার্টিফিকেট, সদস্যপদ, অনুমতি, ভর্তি, এজেন্সি বা ডিস্ট্রিবিউটরশিপের অনুমোদন, ঋণ অনুমোদন, ক্রেডিট কার্ড ইস্যু, সংযোগ বা অপারেশন অনুমোদন, নিবন্ধন সম্পাদন বা পেমেন্টের জন্য দায়িত্বপ্রাপ্ত ব্যক্তি রিটার্ন দাখিলের প্রমাণ দাখিল ব্যতীত কোনো প্রকার যাচাই-বাচাই, অনুমোদন, অনুমতি, মঞ্জুর, ইস্যু, ছাড়, সম্পাদন বা পেমেন্ট প্রদান হইতে বিরত থাকিবেন।(৬) যে ব্যক্তির নিকট রিটার্ন দাখিলের প্রমাণ দাখিল করা হইবে, সেই ব্যক্তি বোর্ড কর্তৃক নির্ধারিত পদ্ধতিতে দাখিলকৃত রিটার্ন দাখিলের প্রমাণাদির সঠিকতা যাচাই করিবেন।(৭) যেইসকল ক্ষেত্রে রিটার্ন দাখিলের প্রমাণ দাখিল বাধ্যতামূলক সেইসকল ক্ষেত্রে কোনো নমিনেশন, মনোনয়ন বা আবেদন যাচাই-বাচাই, কোনো লাইসেন্স অনুমোদন, সার্টিফিকেট, সদস্যপদ, অনুমতি, ভর্তি, এজেন্সি বা ডিস্ট্রিবিউটরশিপের অনুমোদন, ঋণ অনুমোদন, ক্রেডিট কার্ড ইস্যু, সংযোগ বা অপারেশন অনুমোদন, নিবন্ধন সম্পাদন বা পেমেন্টের জন্য দায়িত্বপ্রাপ্ত ব্যক্তি রিটার্ন দাখিলের প্রমাণ দাখিল নিশ্চিত করিবেন এবং দাখিলকৃত রিটার্ন দাখিলের প্রমাণাদির সত্যতা যাচাইয়ে ব্যর্থ হইলে উক্ত দায়িত্বপ্রাপ্ত ব্যক্তিকে উপকর কমিশনার অনধিক ১০ (দশ) লক্ষ টাকার জরিমানা আরোপ করিতে পারিবেন।(৮) যুক্তিসঙ্গত শুনানির সুযোগ প্রদান ব্যতিরেকে এই ধারার অধীন জরিমানা আরোপ করা যাইবে না।(৯) স্বাভাবিক","Is proof of return submission legally required to renew a trade licence in a city corporation, and what counts as such proof?"
+Summarize this file and point out anything legally important.,en,file_only,law,land,the-state-acquisition-and-tenancy-act-1950-east-bengal-act-1951-s96-p1;the-state-acquisition-and-tenancy-act-1950-east-bengal-act-1951-s96-p2,"Yes, this is pre-emption under section 96 of the State Acquisition and Tenancy Act, 1950. A share of a raiyat's holding was sold to someone who is not a co-sharer, and he is a co-sharer tenant by inheritance, so he can apply to the court for the share to be sold to him. Since no notice under section 89 was served, he must apply within two months of the date he learned of the sale (here from 5 November 2026), and never later than three years from the registration of the sale deed. With the application he must deposit the price stated in the deed (Tk 9,00,000), compensation of 25% of that amount, and 8% simple annual interest on the price from the date of the sale deed to the date of filing; otherwise the application is dismissed. All other co-sharers by inheritance and the buyer must be made parties. (The section does not apply to homestead land; this is paddy land.)",claude,,fo06-preemption.docx,fo06-preemption,text,yes,,"Letter about my uncle's land share
+
+Village Charpara, Upazila Kaharole, Dinajpur
+Date: 14 November 2026
+
+To whom it may concern,
+
+My grandfather owned 3 bighas of paddy land (a raiyati holding). After his death it passed by
+inheritance to my father and my uncle, Mr. Golam Mostafa. My father has died and I, Md. Jahid Hasan,
+now hold his share by inheritance.
+
+On 28 October 2026 my uncle sold his 1.5 bighas to Mr. Kamrul Islam of another village, who has no
+share in this land. The sale deed was registered for Tk 9,00,000. I learned about the sale on
+5 November 2026; I never got any notice.
+
+Can I get this share sold to me instead of the outsider? By when must I apply, and what money
+must I deposit?
+
+Md. Jahid Hasan","The State Acquisition and Tenancy Act, 1950 (East Bengal Act) (Act No. XXVIII of 1951)
+Section 96
+54[96. (1) If a portion or share of a holding of a raiyat is sold to a person who is not a co-sharer tenant in the holding, one or more co-sharer tenants of the holding may, within two months of the service of the notice given under section 89, or, if no notice has been served under section 89, within two months of the date of the knowledge of the sale, apply to the Court for the said portion or share to be sold to himself or themselves:Provided that no application under this section shall lie unless the applicant is-(a) a co-sharer tenant in the holding by inheritance; and(b) a person to whom sale of the holding or the portion or share thereof, as the case may be, can be made under section 90:Provided further that no application under this section shall lie after expiry of three years from the date of registration of the sale deed.(2) In an application under sub-section (1), all other co-sharer tenants by inheritance of the holding and the purchaser shall be made parties.(3) An application under sub-section (1) shall be dismissed unless the applicant or applicants, at the time of making it, deposit in the Court-(a) the amount of the consideration money of the sold holding or portion or share of the holding as stated in the notice under section 89 or in the deed of sale, as the case may be;(b) compensation at the rate of twenty five per centum of the amount referred to in clause (a);
+
+The State Acquisition and Tenancy Act, 1950 (East Bengal Act) (Act No. XXVIII of 1951)
+Section 96
+and(c) an amount calculated at the rate of eight per centum simple annual interest upon the amount referred to in clause (a) for the period from the date of the execution of the deed of sale to the date of filing of the application for preemption.(4) On receipt of such application accompanied by such deposits, the Court shall give notice to the purchaser and to the other persons made parties thereto under sub-section (2) to appear within such period as it may fix and shall require the purchaser to state what other sums he has paid in respect of rent since the date of sale and what expenses he has incurred in annulling encumbrances on, or for making any improvement in respect of the holding, portion or share sold.(5) The Court shall, after giving all the parties an opportunity of being heard after holding an enquiry as to rent paid and the expenses incurred by the purchaser as referred to in sub-section (4), direct the applicant or applicants to deposit a further sum, if necessary, within such period as the Court thinks reasonable.(6) When an application has been made under sub-section (1), any of the remaining co-sharer tenants may, within the period referred to in sub-section (1) or within two months of the date of the service of the notice of the application under sub-section (4), whichever be earlier, apply to join in the said application;","Can a co-sharer by inheritance claim (pre-empt) a share of agricultural land sold to an outsider, by when must he apply, and what must he deposit?"
+Summarize this file and point out anything legally important.,en,file_only,law,land,the-state-acquisition-and-tenancy-act-1950-east-bengal-act-1951-s96-p1;the-state-acquisition-and-tenancy-act-1950-east-bengal-act-1951-s96-p2,"Yes, this is pre-emption under section 96 of the State Acquisition and Tenancy Act, 1950. A share of a raiyat's holding was sold to someone who is not a co-sharer, and he is a co-sharer tenant by inheritance, so he can apply to the court for the share to be sold to him. Since no notice under section 89 was served, he must apply within two months of the date he learned of the sale (here from 5 November 2026), and never later than three years from the registration of the sale deed. With the application he must deposit the price stated in the deed (Tk 9,00,000), compensation of 25% of that amount, and 8% simple annual interest on the price from the date of the sale deed to the date of filing; otherwise the application is dismissed. All other co-sharers by inheritance and the buyer must be made parties. (The section does not apply to homestead land; this is paddy land.)",claude,,fo06-preemption-scan.pdf,fo06-preemption,scan,,,"Letter about my uncle's land share
+
+Village Charpara, Upazila Kaharole, Dinajpur
+Date: 14 November 2026
+
+To whom it may concern,
+
+My grandfather owned 3 bighas of paddy land (a raiyati holding). After his death it passed by
+inheritance to my father and my uncle, Mr. Golam Mostafa. My father has died and I, Md. Jahid Hasan,
+now hold his share by inheritance.
+
+On 28 October 2026 my uncle sold his 1.5 bighas to Mr. Kamrul Islam of another village, who has no
+share in this land. The sale deed was registered for Tk 9,00,000. I learned about the sale on
+5 November 2026; I never got any notice.
+
+Can I get this share sold to me instead of the outsider? By when must I apply, and what money
+must I deposit?
+
+Md. Jahid Hasan","The State Acquisition and Tenancy Act, 1950 (East Bengal Act) (Act No. XXVIII of 1951)
+Section 96
+54[96. (1) If a portion or share of a holding of a raiyat is sold to a person who is not a co-sharer tenant in the holding, one or more co-sharer tenants of the holding may, within two months of the service of the notice given under section 89, or, if no notice has been served under section 89, within two months of the date of the knowledge of the sale, apply to the Court for the said portion or share to be sold to himself or themselves:Provided that no application under this section shall lie unless the applicant is-(a) a co-sharer tenant in the holding by inheritance; and(b) a person to whom sale of the holding or the portion or share thereof, as the case may be, can be made under section 90:Provided further that no application under this section shall lie after expiry of three years from the date of registration of the sale deed.(2) In an application under sub-section (1), all other co-sharer tenants by inheritance of the holding and the purchaser shall be made parties.(3) An application under sub-section (1) shall be dismissed unless the applicant or applicants, at the time of making it, deposit in the Court-(a) the amount of the consideration money of the sold holding or portion or share of the holding as stated in the notice under section 89 or in the deed of sale, as the case may be;(b) compensation at the rate of twenty five per centum of the amount referred to in clause (a);
+
+The State Acquisition and Tenancy Act, 1950 (East Bengal Act) (Act No. XXVIII of 1951)
+Section 96
+and(c) an amount calculated at the rate of eight per centum simple annual interest upon the amount referred to in clause (a) for the period from the date of the execution of the deed of sale to the date of filing of the application for preemption.(4) On receipt of such application accompanied by such deposits, the Court shall give notice to the purchaser and to the other persons made parties thereto under sub-section (2) to appear within such period as it may fix and shall require the purchaser to state what other sums he has paid in respect of rent since the date of sale and what expenses he has incurred in annulling encumbrances on, or for making any improvement in respect of the holding, portion or share sold.(5) The Court shall, after giving all the parties an opportunity of being heard after holding an enquiry as to rent paid and the expenses incurred by the purchaser as referred to in sub-section (4), direct the applicant or applicants to deposit a further sum, if necessary, within such period as the Court thinks reasonable.(6) When an application has been made under sub-section (1), any of the remaining co-sharer tenants may, within the period referred to in sub-section (1) or within two months of the date of the service of the notice of the application under sub-section (4), whichever be earlier, apply to join in the said application;","Can a co-sharer by inheritance claim (pre-empt) a share of agricultural land sold to an outsider, by when must he apply, and what must he deposit?"
+Summarize this file and point out anything legally important.,en,file_only,law,land,the-state-acquisition-and-tenancy-act-1950-east-bengal-act-1951-s96-p1;the-state-acquisition-and-tenancy-act-1950-east-bengal-act-1951-s96-p2,"Yes, this is pre-emption under section 96 of the State Acquisition and Tenancy Act, 1950. A share of a raiyat's holding was sold to someone who is not a co-sharer, and he is a co-sharer tenant by inheritance, so he can apply to the court for the share to be sold to him. Since no notice under section 89 was served, he must apply within two months of the date he learned of the sale (here from 5 November 2026), and never later than three years from the registration of the sale deed. With the application he must deposit the price stated in the deed (Tk 9,00,000), compensation of 25% of that amount, and 8% simple annual interest on the price from the date of the sale deed to the date of filing; otherwise the application is dismissed. All other co-sharers by inheritance and the buyer must be made parties. (The section does not apply to homestead land; this is paddy land.)",claude,,fo06-preemption-photo.jpg,fo06-preemption,photo,,,"Letter about my uncle's land share
+
+Village Charpara, Upazila Kaharole, Dinajpur
+Date: 14 November 2026
+
+To whom it may concern,
+
+My grandfather owned 3 bighas of paddy land (a raiyati holding). After his death it passed by
+inheritance to my father and my uncle, Mr. Golam Mostafa. My father has died and I, Md. Jahid Hasan,
+now hold his share by inheritance.
+
+On 28 October 2026 my uncle sold his 1.5 bighas to Mr. Kamrul Islam of another village, who has no
+share in this land. The sale deed was registered for Tk 9,00,000. I learned about the sale on
+5 November 2026; I never got any notice.
+
+Can I get this share sold to me instead of the outsider? By when must I apply, and what money
+must I deposit?
+
+Md. Jahid Hasan","The State Acquisition and Tenancy Act, 1950 (East Bengal Act) (Act No. XXVIII of 1951)
+Section 96
+54[96. (1) If a portion or share of a holding of a raiyat is sold to a person who is not a co-sharer tenant in the holding, one or more co-sharer tenants of the holding may, within two months of the service of the notice given under section 89, or, if no notice has been served under section 89, within two months of the date of the knowledge of the sale, apply to the Court for the said portion or share to be sold to himself or themselves:Provided that no application under this section shall lie unless the applicant is-(a) a co-sharer tenant in the holding by inheritance; and(b) a person to whom sale of the holding or the portion or share thereof, as the case may be, can be made under section 90:Provided further that no application under this section shall lie after expiry of three years from the date of registration of the sale deed.(2) In an application under sub-section (1), all other co-sharer tenants by inheritance of the holding and the purchaser shall be made parties.(3) An application under sub-section (1) shall be dismissed unless the applicant or applicants, at the time of making it, deposit in the Court-(a) the amount of the consideration money of the sold holding or portion or share of the holding as stated in the notice under section 89 or in the deed of sale, as the case may be;(b) compensation at the rate of twenty five per centum of the amount referred to in clause (a);
+
+The State Acquisition and Tenancy Act, 1950 (East Bengal Act) (Act No. XXVIII of 1951)
+Section 96
+and(c) an amount calculated at the rate of eight per centum simple annual interest upon the amount referred to in clause (a) for the period from the date of the execution of the deed of sale to the date of filing of the application for preemption.(4) On receipt of such application accompanied by such deposits, the Court shall give notice to the purchaser and to the other persons made parties thereto under sub-section (2) to appear within such period as it may fix and shall require the purchaser to state what other sums he has paid in respect of rent since the date of sale and what expenses he has incurred in annulling encumbrances on, or for making any improvement in respect of the holding, portion or share sold.(5) The Court shall, after giving all the parties an opportunity of being heard after holding an enquiry as to rent paid and the expenses incurred by the purchaser as referred to in sub-section (4), direct the applicant or applicants to deposit a further sum, if necessary, within such period as the Court thinks reasonable.(6) When an application has been made under sub-section (1), any of the remaining co-sharer tenants may, within the period referred to in sub-section (1) or within two months of the date of the service of the notice of the application under sub-section (4), whichever be earlier, apply to join in the said application;","Can a co-sharer by inheritance claim (pre-empt) a share of agricultural land sold to an outsider, by when must he apply, and what must he deposit?"
+Summarize this file and point out anything legally important.,bn,file_only,law,labour,বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s১২৩,"No, paying October wages on 25 November is late. Under section 123 of the Bangladesh Labour Act, 2006 wages must be paid within seven working days after the end of the wage period, so a month's wages must be paid within the first seven working days of the next month. All wages must be paid on a working day (not on the Friday holiday). When a worker's employment ends for any reason, including when the worker ends it himself, all wages due must be paid within thirty working days of the date the employment ended; three months later is not allowed.",claude,,fo07-late-wages.pdf,fo07-late-wages,text,yes,,"শ্রমিকদের পক্ষ থেকে লেখা
+
+তারিখ: ১৫ নভেম্বর ২০২৬
+প্রতিষ্ঠান: মেসার্স সোনালী প্যাকেজিং লিমিটেড, আশুলিয়া, সাভার
+
+আমরা এই কারখানার ৬০ জন স্থায়ী শ্রমিক। আমাদের মজুরি মাসিক ভিত্তিতে হয়। কিন্তু মালিক পক্ষ প্রতি মাসের
+বেতন পরের মাসের ২৫ তারিখে দেয়। যেমন অক্টোবর মাসের বেতন এখনো পাইনি, বলা হয়েছে ২৫ নভেম্বর দেবে।
+কখনো কখনো শুক্রবার ছুটির দিনে ডেকে বেতন দেয়।
+
+আমাদের সহকর্মী জনাব আলমগীর হোসেন ৩১ অক্টোবর চাকরি ছেড়েছেন; তাকে বলা হয়েছে তার পাওনা
+তিন মাস পরে দেওয়া হবে।
+
+আমাদের প্রশ্ন: আইন অনুযায়ী মাসের বেতন কত দিনের মধ্যে দিতে হয়? আর চাকরি ছেড়ে দেওয়া
+শ্রমিকের পাওনা কত দিনের মধ্যে দিতে হয়?
+
+শ্রমিকদের পক্ষে
+মোঃ শাহাদত হোসেন","বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ১২৩
+১২৩। (১) কোন শ্রমিকের যে মজুরীকাল সমপর্কে তাহার মজুরী প্রদেয় হয় সেই কাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে তাহার মজুরী পরিশোধ করিতে হইবে।(২) যে ক্ষেত্রে কোন শ্রমিকের চাকুরী তাহার অবসর গ্রহণের কারণে অবসান হয়, অথবা মালিক কর্তৃক তাহার ছাটাই, ডিসচার্জ, অপসারণ,100[শ্রমিক কর্তৃক চাকুরীর অবসান অথবা] অন্য কোন কারণে উহার অবসান করা হয় সে ক্ষেত্রে উক্ত শ্রমিককে প্রদেয় সকল মজুরী তাহার চাকুরী অবসানের তারিখ হইতে পরবর্তী101[ত্রিশ] কর্মদিবসের মধ্যে পরিশোধ করিতে হইবে।(৩) সকল মজুরী কর্মদিবসে পরিশোধ করিতে হইবে।","আইন অনুযায়ী মাসের মজুরি কত দিনের মধ্যে দিতে হয়, আর চাকরি ছেড়ে দেওয়া শ্রমিকের পাওনা কত দিনের মধ্যে দিতে হয়?"
+Summarize this file and point out anything legally important.,bn,file_only,law,labour,বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s১২৩,"No, paying October wages on 25 November is late. Under section 123 of the Bangladesh Labour Act, 2006 wages must be paid within seven working days after the end of the wage period, so a month's wages must be paid within the first seven working days of the next month. All wages must be paid on a working day (not on the Friday holiday). When a worker's employment ends for any reason, including when the worker ends it himself, all wages due must be paid within thirty working days of the date the employment ended; three months later is not allowed.",claude,,fo07-late-wages-scan.pdf,fo07-late-wages,scan,,,"শ্রমিকদের পক্ষ থেকে লেখা
+
+তারিখ: ১৫ নভেম্বর ২০২৬
+প্রতিষ্ঠান: মেসার্স সোনালী প্যাকেজিং লিমিটেড, আশুলিয়া, সাভার
+
+আমরা এই কারখানার ৬০ জন স্থায়ী শ্রমিক। আমাদের মজুরি মাসিক ভিত্তিতে হয়। কিন্তু মালিক পক্ষ প্রতি মাসের
+বেতন পরের মাসের ২৫ তারিখে দেয়। যেমন অক্টোবর মাসের বেতন এখনো পাইনি, বলা হয়েছে ২৫ নভেম্বর দেবে।
+কখনো কখনো শুক্রবার ছুটির দিনে ডেকে বেতন দেয়।
+
+আমাদের সহকর্মী জনাব আলমগীর হোসেন ৩১ অক্টোবর চাকরি ছেড়েছেন; তাকে বলা হয়েছে তার পাওনা
+তিন মাস পরে দেওয়া হবে।
+
+আমাদের প্রশ্ন: আইন অনুযায়ী মাসের বেতন কত দিনের মধ্যে দিতে হয়? আর চাকরি ছেড়ে দেওয়া
+শ্রমিকের পাওনা কত দিনের মধ্যে দিতে হয়?
+
+শ্রমিকদের পক্ষে
+মোঃ শাহাদত হোসেন","বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ১২৩
+১২৩। (১) কোন শ্রমিকের যে মজুরীকাল সমপর্কে তাহার মজুরী প্রদেয় হয় সেই কাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে তাহার মজুরী পরিশোধ করিতে হইবে।(২) যে ক্ষেত্রে কোন শ্রমিকের চাকুরী তাহার অবসর গ্রহণের কারণে অবসান হয়, অথবা মালিক কর্তৃক তাহার ছাটাই, ডিসচার্জ, অপসারণ,100[শ্রমিক কর্তৃক চাকুরীর অবসান অথবা] অন্য কোন কারণে উহার অবসান করা হয় সে ক্ষেত্রে উক্ত শ্রমিককে প্রদেয় সকল মজুরী তাহার চাকুরী অবসানের তারিখ হইতে পরবর্তী101[ত্রিশ] কর্মদিবসের মধ্যে পরিশোধ করিতে হইবে।(৩) সকল মজুরী কর্মদিবসে পরিশোধ করিতে হইবে।","আইন অনুযায়ী মাসের মজুরি কত দিনের মধ্যে দিতে হয়, আর চাকরি ছেড়ে দেওয়া শ্রমিকের পাওনা কত দিনের মধ্যে দিতে হয়?"
+Summarize this file and point out anything legally important.,bn,file_only,law,labour,বাংলাদেশ-শ্রম-আইন-২০০৬-2006-s১২৩,"No, paying October wages on 25 November is late. Under section 123 of the Bangladesh Labour Act, 2006 wages must be paid within seven working days after the end of the wage period, so a month's wages must be paid within the first seven working days of the next month. All wages must be paid on a working day (not on the Friday holiday). When a worker's employment ends for any reason, including when the worker ends it himself, all wages due must be paid within thirty working days of the date the employment ended; three months later is not allowed.",claude,,fo07-late-wages-photo.jpg,fo07-late-wages,photo,,,"শ্রমিকদের পক্ষ থেকে লেখা
+
+তারিখ: ১৫ নভেম্বর ২০২৬
+প্রতিষ্ঠান: মেসার্স সোনালী প্যাকেজিং লিমিটেড, আশুলিয়া, সাভার
+
+আমরা এই কারখানার ৬০ জন স্থায়ী শ্রমিক। আমাদের মজুরি মাসিক ভিত্তিতে হয়। কিন্তু মালিক পক্ষ প্রতি মাসের
+বেতন পরের মাসের ২৫ তারিখে দেয়। যেমন অক্টোবর মাসের বেতন এখনো পাইনি, বলা হয়েছে ২৫ নভেম্বর দেবে।
+কখনো কখনো শুক্রবার ছুটির দিনে ডেকে বেতন দেয়।
+
+আমাদের সহকর্মী জনাব আলমগীর হোসেন ৩১ অক্টোবর চাকরি ছেড়েছেন; তাকে বলা হয়েছে তার পাওনা
+তিন মাস পরে দেওয়া হবে।
+
+আমাদের প্রশ্ন: আইন অনুযায়ী মাসের বেতন কত দিনের মধ্যে দিতে হয়? আর চাকরি ছেড়ে দেওয়া
+শ্রমিকের পাওনা কত দিনের মধ্যে দিতে হয়?
+
+শ্রমিকদের পক্ষে
+মোঃ শাহাদত হোসেন","বাংলাদেশ শ্রম আইন, ২০০৬ (Act No. ৪২ of 2006)
+Section ১২৩
+১২৩। (১) কোন শ্রমিকের যে মজুরীকাল সমপর্কে তাহার মজুরী প্রদেয় হয় সেই কাল শেষ হওয়ার পরবর্তী সাত কর্মদিবসের মধ্যে তাহার মজুরী পরিশোধ করিতে হইবে।(২) যে ক্ষেত্রে কোন শ্রমিকের চাকুরী তাহার অবসর গ্রহণের কারণে অবসান হয়, অথবা মালিক কর্তৃক তাহার ছাটাই, ডিসচার্জ, অপসারণ,100[শ্রমিক কর্তৃক চাকুরীর অবসান অথবা] অন্য কোন কারণে উহার অবসান করা হয় সে ক্ষেত্রে উক্ত শ্রমিককে প্রদেয় সকল মজুরী তাহার চাকুরী অবসানের তারিখ হইতে পরবর্তী101[ত্রিশ] কর্মদিবসের মধ্যে পরিশোধ করিতে হইবে।(৩) সকল মজুরী কর্মদিবসে পরিশোধ করিতে হইবে।","আইন অনুযায়ী মাসের মজুরি কত দিনের মধ্যে দিতে হয়, আর চাকরি ছেড়ে দেওয়া শ্রমিকের পাওনা কত দিনের মধ্যে দিতে হয়?"
+Summarize this file and point out anything legally important.,bn,file_only,law,children_women,শিশু-আইন-২০১৩-2013-s৪৪;শিশু-আইন-২০১৩-2013-s৪৫,"No. Under the Children Act, 2013 a 13-year-old is a child. Section 44 says that after arresting a child the police may not put handcuffs or a rope around the waist on the child. The arresting officer must immediately inform the Child Affairs Police Officer of the reason, place and allegation, and must determine and record the child's age, checking the birth registration certificate (or school certificate). If the police station has no safe place suitable for a child, the child must be kept in a safe place until produced in court, and must not be kept together with adults or convicted children or offenders. Under section 45 the Child Affairs Police Officer must inform the child's parents (or guardian), the probation officer and, if needed, the nearest Board about the arrest.",claude,,fo08-child-arrest.docx,fo08-child-arrest,text,yes,,"একজন মায়ের আবেদন
+
+তারিখ: ২০ নভেম্বর ২০২৬
+ঠিকানা: বাসা ১২, রোড ৪, খালিশপুর, খুলনা
+
+আমি মোসাঃ রোকেয়া খাতুন। আমার ছেলে সাকিব হোসেনের বয়স ১৩ বছর; সে সপ্তম শ্রেণিতে পড়ে।
+তার জন্ম নিবন্ধন সনদ আমার কাছে আছে।
+
+গত ১৮ নভেম্বর পাড়ার একটি মারামারির ঘটনায় পুলিশ তাকে ধরে নিয়ে যায়। থানায় নেওয়ার সময়
+তার হাতে হাতকড়া পরানো ছিল। সে সারা রাত বড়দের সাথে একই হাজতে ছিল। পুলিশ তার বয়স
+জিজ্ঞেস করেনি, আর আমাকে কেউ কিছু জানায়নি; আমি পরদিন প্রতিবেশীর কাছে শুনেছি।
+
+আমার প্রশ্ন: একটি শিশুকে গ্রেফতারের পর পুলিশ কি এভাবে হাতকড়া দিতে পারে এবং বড়দের সাথে
+রাখতে পারে? পুলিশের কী কী করার কথা ছিল?
+
+রোকেয়া খাতুন","শিশু আইন, ২০১৩ (Act No. ২৪ of 2013)
+Section ৪৪: গ্রেফতার, তদন্ত, বিকল্প পন্থা, (Diversion) , এবং জামিন
+৪৪। (১) এই ধারায় যাহা কিছুই থাকুক না কেন, ৯ (নয়) বৎসরের নিম্নের কোন শিশুকে কোন অবস্থাতেই গ্রেফতার করা বা, ক্ষেত্রমত, আটক রাখা যাইবে না।(২) অন্য কোন আইনে যাহা কিছুই থাকুক না কেন, কোন শিশুকে নিবর্তনমূলক আটকাদেশ সংক্রান্ত কোন আইনের অধীন গ্রেফতার বা আটক করা যাইবে না।(৩) শিশুকে গ্রেফতার করিবার পর গ্রেফতারকারী পুলিশ কর্মকর্তা গ্রেফতারের কারণ, স্থান, অভিযোগের বিষয়বস্ত্ত, ইত্যাদি সম্পর্কে তাৎক্ষণিকভাবে শিশুবিষয়ক পুলিশ কর্মকর্তাকে অবহিত করিবেন এবং প্রাথমিকভাবে তাহার বয়স নির্ধারণ করিয়া নথিতে লিপিবদ্ধ করিবেন :তবে শর্ত থাকে যে, গ্রেফতার করিবার পর কোন শিশুকে হাতকড়া বা কোমরে দড়ি বা রশি লাগানো যাইবে না।(৪) উপ-ধারা (৩) এর অধীন বয়স নির্ধারণের ক্ষেত্রে পুলিশ কর্মকর্তা জন্ম নিবন্ধন সনদ অথবা, উক্ত সনদের অবর্তমানে স্কুল সার্টিফিকেট বা স্কুলে ভর্তির সময় প্রদত্ত তারিখসহ প্রাসঙ্গিক দলিলাদি উদ্‌ঘাটনপূর্বক যাচাই-বাছাই করিয়া তাহার বয়স লিপিবদ্ধ করিবেন:তবে শর্ত থাকে যে, যেক্ষেত্রে পুলিশ কর্মকর্তার নিকট প্রতীয়মান হয় যে, সংশ্লিষ্ট ব্যক্তি একজন শিশু কিন্তু সম্ভাব্য সকল চেষ্টা করিয়াও দালিলিক প্রমাণ দ্বারা তাহা নিশ্চিত হওয়া যায় না, সেইক্ষেত্রে উক্ত ব্যক্তিকে এই আইনের বিধান অনুযায়ী শিশু হিসাবে গণ্য করিতে হইবে।(৫) সংশ্লিষ্ট থানায় শিশুর জন্য উপযোগী কোন নিরাপদ স্থান না থাকিলে গ্রেফতারের পর হইতে আদালতে হাজির না করা সময় পর্যন্ত শিশুকে নিরাপদ স্থানে আটক রাখিবার ব্যবস্থা গ্রহণ করিতে হইবে :তবে শর্ত থাকে যে, নিরাপদ স্থানে আটক রাখিবার ক্ষেত্রে শিশুকে প্রাপ্তবয়স্ক বা ইতোমধ্যেই দোষী সাব্যস্ত হইয়াছেন এইরূপ কোন শিশু বা অপরাধী এবং আইনের সংস্পর্শে আসা কোন শিশুর সহিত একত্রে রাখা যাইবে না।
+
+শিশু আইন, ২০১৩ (Act No. ২৪ of 2013)
+Section ৪৫
+৪৫। (১) কোন শিশুকে গ্রেফতারের পর গ্রেফতারকারী কর্মকর্তা কর্তৃক থানায় আনয়ন করিলে শিশুবিষয়ক পুলিশ কর্মকর্তা, চতুর্থ অধ্যায়ে বর্ণিত বিধানাবলীকে ক্ষুণ্ণ না করিয়া, বিধি দ্বারা নির্ধারিত পদ্ধতিতে-(ক) শিশুর মাতা-পিতা এবং তাহাদের উভয়ের অবর্তমানে তত্ত্বাবধানকারী অভিভাবক বা কর্তৃপক্ষ অথবা আইনানুগ বা বৈধ অভিভাবক বা ক্ষেত্রমত, বর্ধিত পরিবারের সদস্যকে;(খ) প্রবেশন কর্মকর্তাকে; এবং(গ) প্রয়োজনে, নিকটস্থ বোর্ডকে;-উক্ত গ্রেফতার সম্পর্কে অবহিত করিবেন।(২) উপ-ধারা (১) এর বিধান অনুযায়ী শিশুর মাতা-পিতা এবং তাহাদের উভয়ের অবর্তমানে তত্ত্বাবধানকারী অভিভাবক বা কর্তৃপক্ষ অথবা আইনানুগ বা বৈধ অভিভাবক বা ক্ষেত্রমত, বর্ধিত পরিবারের সদস্য এবং প্রবেশন কর্মকর্তা বা ক্ষেত্রমত, বোর্ডকে অবহিত করা সম্ভব না হইলে সংশ্লিষ্ট শিশুকে আদালতে হাজির করিবার প্রথম দিবসে উক্তরূপ বিধান অনুসরণ না করিবার কারণ সংবলিত একটি প্রতিবেদন শিশুবিষয়ক পুলিশ কর্মকর্তা কর্তৃক আদালতে দাখিল করিতে হইবে।",গ্রেফতারের পর পুলিশ কি একটি শিশুকে হাতকড়া দিতে এবং বড়দের সাথে রাখতে পারে? পুলিশের কী করার কথা ছিল?
+Summarize this file and point out anything legally important.,bn,file_only,law,children_women,শিশু-আইন-২০১৩-2013-s৪৪;শিশু-আইন-২০১৩-2013-s৪৫,"No. Under the Children Act, 2013 a 13-year-old is a child. Section 44 says that after arresting a child the police may not put handcuffs or a rope around the waist on the child. The arresting officer must immediately inform the Child Affairs Police Officer of the reason, place and allegation, and must determine and record the child's age, checking the birth registration certificate (or school certificate). If the police station has no safe place suitable for a child, the child must be kept in a safe place until produced in court, and must not be kept together with adults or convicted children or offenders. Under section 45 the Child Affairs Police Officer must inform the child's parents (or guardian), the probation officer and, if needed, the nearest Board about the arrest.",claude,,fo08-child-arrest-scan.pdf,fo08-child-arrest,scan,,,"একজন মায়ের আবেদন
+
+তারিখ: ২০ নভেম্বর ২০২৬
+ঠিকানা: বাসা ১২, রোড ৪, খালিশপুর, খুলনা
+
+আমি মোসাঃ রোকেয়া খাতুন। আমার ছেলে সাকিব হোসেনের বয়স ১৩ বছর; সে সপ্তম শ্রেণিতে পড়ে।
+তার জন্ম নিবন্ধন সনদ আমার কাছে আছে।
+
+গত ১৮ নভেম্বর পাড়ার একটি মারামারির ঘটনায় পুলিশ তাকে ধরে নিয়ে যায়। থানায় নেওয়ার সময়
+তার হাতে হাতকড়া পরানো ছিল। সে সারা রাত বড়দের সাথে একই হাজতে ছিল। পুলিশ তার বয়স
+জিজ্ঞেস করেনি, আর আমাকে কেউ কিছু জানায়নি; আমি পরদিন প্রতিবেশীর কাছে শুনেছি।
+
+আমার প্রশ্ন: একটি শিশুকে গ্রেফতারের পর পুলিশ কি এভাবে হাতকড়া দিতে পারে এবং বড়দের সাথে
+রাখতে পারে? পুলিশের কী কী করার কথা ছিল?
+
+রোকেয়া খাতুন","শিশু আইন, ২০১৩ (Act No. ২৪ of 2013)
+Section ৪৪: গ্রেফতার, তদন্ত, বিকল্প পন্থা, (Diversion) , এবং জামিন
+৪৪। (১) এই ধারায় যাহা কিছুই থাকুক না কেন, ৯ (নয়) বৎসরের নিম্নের কোন শিশুকে কোন অবস্থাতেই গ্রেফতার করা বা, ক্ষেত্রমত, আটক রাখা যাইবে না।(২) অন্য কোন আইনে যাহা কিছুই থাকুক না কেন, কোন শিশুকে নিবর্তনমূলক আটকাদেশ সংক্রান্ত কোন আইনের অধীন গ্রেফতার বা আটক করা যাইবে না।(৩) শিশুকে গ্রেফতার করিবার পর গ্রেফতারকারী পুলিশ কর্মকর্তা গ্রেফতারের কারণ, স্থান, অভিযোগের বিষয়বস্ত্ত, ইত্যাদি সম্পর্কে তাৎক্ষণিকভাবে শিশুবিষয়ক পুলিশ কর্মকর্তাকে অবহিত করিবেন এবং প্রাথমিকভাবে তাহার বয়স নির্ধারণ করিয়া নথিতে লিপিবদ্ধ করিবেন :তবে শর্ত থাকে যে, গ্রেফতার করিবার পর কোন শিশুকে হাতকড়া বা কোমরে দড়ি বা রশি লাগানো যাইবে না।(৪) উপ-ধারা (৩) এর অধীন বয়স নির্ধারণের ক্ষেত্রে পুলিশ কর্মকর্তা জন্ম নিবন্ধন সনদ অথবা, উক্ত সনদের অবর্তমানে স্কুল সার্টিফিকেট বা স্কুলে ভর্তির সময় প্রদত্ত তারিখসহ প্রাসঙ্গিক দলিলাদি উদ্‌ঘাটনপূর্বক যাচাই-বাছাই করিয়া তাহার বয়স লিপিবদ্ধ করিবেন:তবে শর্ত থাকে যে, যেক্ষেত্রে পুলিশ কর্মকর্তার নিকট প্রতীয়মান হয় যে, সংশ্লিষ্ট ব্যক্তি একজন শিশু কিন্তু সম্ভাব্য সকল চেষ্টা করিয়াও দালিলিক প্রমাণ দ্বারা তাহা নিশ্চিত হওয়া যায় না, সেইক্ষেত্রে উক্ত ব্যক্তিকে এই আইনের বিধান অনুযায়ী শিশু হিসাবে গণ্য করিতে হইবে।(৫) সংশ্লিষ্ট থানায় শিশুর জন্য উপযোগী কোন নিরাপদ স্থান না থাকিলে গ্রেফতারের পর হইতে আদালতে হাজির না করা সময় পর্যন্ত শিশুকে নিরাপদ স্থানে আটক রাখিবার ব্যবস্থা গ্রহণ করিতে হইবে :তবে শর্ত থাকে যে, নিরাপদ স্থানে আটক রাখিবার ক্ষেত্রে শিশুকে প্রাপ্তবয়স্ক বা ইতোমধ্যেই দোষী সাব্যস্ত হইয়াছেন এইরূপ কোন শিশু বা অপরাধী এবং আইনের সংস্পর্শে আসা কোন শিশুর সহিত একত্রে রাখা যাইবে না।
+
+শিশু আইন, ২০১৩ (Act No. ২৪ of 2013)
+Section ৪৫
+৪৫। (১) কোন শিশুকে গ্রেফতারের পর গ্রেফতারকারী কর্মকর্তা কর্তৃক থানায় আনয়ন করিলে শিশুবিষয়ক পুলিশ কর্মকর্তা, চতুর্থ অধ্যায়ে বর্ণিত বিধানাবলীকে ক্ষুণ্ণ না করিয়া, বিধি দ্বারা নির্ধারিত পদ্ধতিতে-(ক) শিশুর মাতা-পিতা এবং তাহাদের উভয়ের অবর্তমানে তত্ত্বাবধানকারী অভিভাবক বা কর্তৃপক্ষ অথবা আইনানুগ বা বৈধ অভিভাবক বা ক্ষেত্রমত, বর্ধিত পরিবারের সদস্যকে;(খ) প্রবেশন কর্মকর্তাকে; এবং(গ) প্রয়োজনে, নিকটস্থ বোর্ডকে;-উক্ত গ্রেফতার সম্পর্কে অবহিত করিবেন।(২) উপ-ধারা (১) এর বিধান অনুযায়ী শিশুর মাতা-পিতা এবং তাহাদের উভয়ের অবর্তমানে তত্ত্বাবধানকারী অভিভাবক বা কর্তৃপক্ষ অথবা আইনানুগ বা বৈধ অভিভাবক বা ক্ষেত্রমত, বর্ধিত পরিবারের সদস্য এবং প্রবেশন কর্মকর্তা বা ক্ষেত্রমত, বোর্ডকে অবহিত করা সম্ভব না হইলে সংশ্লিষ্ট শিশুকে আদালতে হাজির করিবার প্রথম দিবসে উক্তরূপ বিধান অনুসরণ না করিবার কারণ সংবলিত একটি প্রতিবেদন শিশুবিষয়ক পুলিশ কর্মকর্তা কর্তৃক আদালতে দাখিল করিতে হইবে।",গ্রেফতারের পর পুলিশ কি একটি শিশুকে হাতকড়া দিতে এবং বড়দের সাথে রাখতে পারে? পুলিশের কী করার কথা ছিল?
+Summarize this file and point out anything legally important.,bn,file_only,law,children_women,শিশু-আইন-২০১৩-2013-s৪৪;শিশু-আইন-২০১৩-2013-s৪৫,"No. Under the Children Act, 2013 a 13-year-old is a child. Section 44 says that after arresting a child the police may not put handcuffs or a rope around the waist on the child. The arresting officer must immediately inform the Child Affairs Police Officer of the reason, place and allegation, and must determine and record the child's age, checking the birth registration certificate (or school certificate). If the police station has no safe place suitable for a child, the child must be kept in a safe place until produced in court, and must not be kept together with adults or convicted children or offenders. Under section 45 the Child Affairs Police Officer must inform the child's parents (or guardian), the probation officer and, if needed, the nearest Board about the arrest.",claude,,fo08-child-arrest-photo.jpg,fo08-child-arrest,photo,,,"একজন মায়ের আবেদন
+
+তারিখ: ২০ নভেম্বর ২০২৬
+ঠিকানা: বাসা ১২, রোড ৪, খালিশপুর, খুলনা
+
+আমি মোসাঃ রোকেয়া খাতুন। আমার ছেলে সাকিব হোসেনের বয়স ১৩ বছর; সে সপ্তম শ্রেণিতে পড়ে।
+তার জন্ম নিবন্ধন সনদ আমার কাছে আছে।
+
+গত ১৮ নভেম্বর পাড়ার একটি মারামারির ঘটনায় পুলিশ তাকে ধরে নিয়ে যায়। থানায় নেওয়ার সময়
+তার হাতে হাতকড়া পরানো ছিল। সে সারা রাত বড়দের সাথে একই হাজতে ছিল। পুলিশ তার বয়স
+জিজ্ঞেস করেনি, আর আমাকে কেউ কিছু জানায়নি; আমি পরদিন প্রতিবেশীর কাছে শুনেছি।
+
+আমার প্রশ্ন: একটি শিশুকে গ্রেফতারের পর পুলিশ কি এভাবে হাতকড়া দিতে পারে এবং বড়দের সাথে
+রাখতে পারে? পুলিশের কী কী করার কথা ছিল?
+
+রোকেয়া খাতুন","শিশু আইন, ২০১৩ (Act No. ২৪ of 2013)
+Section ৪৪: গ্রেফতার, তদন্ত, বিকল্প পন্থা, (Diversion) , এবং জামিন
+৪৪। (১) এই ধারায় যাহা কিছুই থাকুক না কেন, ৯ (নয়) বৎসরের নিম্নের কোন শিশুকে কোন অবস্থাতেই গ্রেফতার করা বা, ক্ষেত্রমত, আটক রাখা যাইবে না।(২) অন্য কোন আইনে যাহা কিছুই থাকুক না কেন, কোন শিশুকে নিবর্তনমূলক আটকাদেশ সংক্রান্ত কোন আইনের অধীন গ্রেফতার বা আটক করা যাইবে না।(৩) শিশুকে গ্রেফতার করিবার পর গ্রেফতারকারী পুলিশ কর্মকর্তা গ্রেফতারের কারণ, স্থান, অভিযোগের বিষয়বস্ত্ত, ইত্যাদি সম্পর্কে তাৎক্ষণিকভাবে শিশুবিষয়ক পুলিশ কর্মকর্তাকে অবহিত করিবেন এবং প্রাথমিকভাবে তাহার বয়স নির্ধারণ করিয়া নথিতে লিপিবদ্ধ করিবেন :তবে শর্ত থাকে যে, গ্রেফতার করিবার পর কোন শিশুকে হাতকড়া বা কোমরে দড়ি বা রশি লাগানো যাইবে না।(৪) উপ-ধারা (৩) এর অধীন বয়স নির্ধারণের ক্ষেত্রে পুলিশ কর্মকর্তা জন্ম নিবন্ধন সনদ অথবা, উক্ত সনদের অবর্তমানে স্কুল সার্টিফিকেট বা স্কুলে ভর্তির সময় প্রদত্ত তারিখসহ প্রাসঙ্গিক দলিলাদি উদ্‌ঘাটনপূর্বক যাচাই-বাছাই করিয়া তাহার বয়স লিপিবদ্ধ করিবেন:তবে শর্ত থাকে যে, যেক্ষেত্রে পুলিশ কর্মকর্তার নিকট প্রতীয়মান হয় যে, সংশ্লিষ্ট ব্যক্তি একজন শিশু কিন্তু সম্ভাব্য সকল চেষ্টা করিয়াও দালিলিক প্রমাণ দ্বারা তাহা নিশ্চিত হওয়া যায় না, সেইক্ষেত্রে উক্ত ব্যক্তিকে এই আইনের বিধান অনুযায়ী শিশু হিসাবে গণ্য করিতে হইবে।(৫) সংশ্লিষ্ট থানায় শিশুর জন্য উপযোগী কোন নিরাপদ স্থান না থাকিলে গ্রেফতারের পর হইতে আদালতে হাজির না করা সময় পর্যন্ত শিশুকে নিরাপদ স্থানে আটক রাখিবার ব্যবস্থা গ্রহণ করিতে হইবে :তবে শর্ত থাকে যে, নিরাপদ স্থানে আটক রাখিবার ক্ষেত্রে শিশুকে প্রাপ্তবয়স্ক বা ইতোমধ্যেই দোষী সাব্যস্ত হইয়াছেন এইরূপ কোন শিশু বা অপরাধী এবং আইনের সংস্পর্শে আসা কোন শিশুর সহিত একত্রে রাখা যাইবে না।
+
+শিশু আইন, ২০১৩ (Act No. ২৪ of 2013)
+Section ৪৫
+৪৫। (১) কোন শিশুকে গ্রেফতারের পর গ্রেফতারকারী কর্মকর্তা কর্তৃক থানায় আনয়ন করিলে শিশুবিষয়ক পুলিশ কর্মকর্তা, চতুর্থ অধ্যায়ে বর্ণিত বিধানাবলীকে ক্ষুণ্ণ না করিয়া, বিধি দ্বারা নির্ধারিত পদ্ধতিতে-(ক) শিশুর মাতা-পিতা এবং তাহাদের উভয়ের অবর্তমানে তত্ত্বাবধানকারী অভিভাবক বা কর্তৃপক্ষ অথবা আইনানুগ বা বৈধ অভিভাবক বা ক্ষেত্রমত, বর্ধিত পরিবারের সদস্যকে;(খ) প্রবেশন কর্মকর্তাকে; এবং(গ) প্রয়োজনে, নিকটস্থ বোর্ডকে;-উক্ত গ্রেফতার সম্পর্কে অবহিত করিবেন।(২) উপ-ধারা (১) এর বিধান অনুযায়ী শিশুর মাতা-পিতা এবং তাহাদের উভয়ের অবর্তমানে তত্ত্বাবধানকারী অভিভাবক বা কর্তৃপক্ষ অথবা আইনানুগ বা বৈধ অভিভাবক বা ক্ষেত্রমত, বর্ধিত পরিবারের সদস্য এবং প্রবেশন কর্মকর্তা বা ক্ষেত্রমত, বোর্ডকে অবহিত করা সম্ভব না হইলে সংশ্লিষ্ট শিশুকে আদালতে হাজির করিবার প্রথম দিবসে উক্তরূপ বিধান অনুসরণ না করিবার কারণ সংবলিত একটি প্রতিবেদন শিশুবিষয়ক পুলিশ কর্মকর্তা কর্তৃক আদালতে দাখিল করিতে হইবে।",গ্রেফতারের পর পুলিশ কি একটি শিশুকে হাতকড়া দিতে এবং বড়দের সাথে রাখতে পারে? পুলিশের কী করার কথা ছিল?
+Summarize this file and point out anything legally important.,bn,file_only,law,family,হিন্দু-বিবাহ-নিবন্ধন-আইন-২০১২-2012-s৩;হিন্দু-বিবাহ-নিবন্ধন-আইন-২০১২-2012-s৬,"No, the marriage is not invalid. Under section 3 of the Hindu Marriage Registration Act, 2012 a Hindu marriage may be registered, in the prescribed manner, to secure documentary proof of it; registration is not compulsory, and a marriage performed according to Hindu shastra is not made invalid because it was not registered under the Act. Yes, it can still be registered: under section 6 the Hindu Marriage Registrar registers a marriage on the application of either party, and a marriage performed before the Act came into force can also be registered on such an application.",claude,,fo09-hindu-marriage.pdf,fo09-hindu-marriage,text,yes,,"প্রশ্ন: আমাদের বিয়ে কি বৈধ?
+
+তারিখ: ৬ নভেম্বর ২০২৬
+নাম: শ্রীমতী দীপা রানী সাহা
+ঠিকানা: গ্রাম পাঁচথুপি, উপজেলা বোয়ালমারী, ফরিদপুর
+
+২০১৫ সালে হিন্দু শাস্ত্র মতে পুরোহিত দিয়ে, সাতপাক ও সিঁদুরদান করে শ্রী বিপ্লব কুমার সাহার সাথে
+আমার বিয়ে হয়। তখন বিয়ের কোনো নিবন্ধন করা হয়নি।
+
+এখন আমার শ্বশুরবাড়ির কয়েকজন বলছেন যে নিবন্ধন না থাকায় আমাদের বিয়ে আইনের চোখে বৈধ নয়।
+
+আমার প্রশ্ন:
+১. নিবন্ধন না হওয়ায় কি আমাদের বিয়ে অবৈধ?
+২. এত বছর পরে এখন কি আমরা বিয়ে নিবন্ধন করতে পারি?
+
+দীপা রানী সাহা","হিন্দু বিবাহ নিবন্ধন আইন, ২০১২ (Act No. ৪০ of 2012)
+Section ৩
+৩। (১) অন্য কোন আইন, প্রথা ও রীতি-নীতিতে যাহা কিছুই থাকুক না কেন, হিন্দু বিবাহের দালিলিক প্রমাণ সুরক্ষার উদ্দেশ্যে হিন্দু বিবাহ, বিধি দ্বারা নির্ধারিত পদ্ধতিতে, নিবন্ধন করা যাইবে।(২) উপ-ধারা (১) এ যাহা কিছুই থাকুক না কেন, কোন হিন্দু বিবাহ এই আইনের অধীন নিবন্ধিত না হইলেও উহার কারণে কোন হিন্দু শাস্ত্র অনুযায়ী সম্পন্ন বিবাহের বৈধতা ক্ষুণ্ন হইবে না।
+
+হিন্দু বিবাহ নিবন্ধন আইন, ২০১২ (Act No. ৪০ of 2012)
+Section ৬
+৬। (১) হিন্দু ধর্ম, রীতি-নীতি ও আচার-অনুষ্ঠান অনুযায়ী হিন্দু বিবাহ সম্পন্ন হওয়ার পর উক্ত বিবাহের দালিলিক প্রমাণ সুরক্ষার উদ্দেশ্যে, বিবাহের যে কোন পক্ষের, নির্ধারিত পদ্ধতিতে, আবেদনের প্রেক্ষিতে হিন্দু বিবাহ নিবন্ধক, নির্ধারিত পদ্ধতিতে বিবাহ নিবন্ধন করিবেন।(২) এই আইন কার্যকর হইবার পূর্বে হিন্দু ধর্ম, রীতি-নীতি ও আচার-অনুষ্ঠান অনুযায়ী সম্পন্নকৃত কোন বিবাহের যে কোন পক্ষের, নির্ধারিত পদ্ধতিতে, আবেদনের প্রেক্ষিতে এই আইনের বিধান অনুসরণক্রমে নিবন্ধন করা যাইবে।",নিবন্ধন না হওয়ায় কি হিন্দু শাস্ত্র মতে হওয়া বিয়ে অবৈধ? এত বছর পরে কি বিয়ে নিবন্ধন করা যায়?
+Summarize this file and point out anything legally important.,bn,file_only,law,family,হিন্দু-বিবাহ-নিবন্ধন-আইন-২০১২-2012-s৩;হিন্দু-বিবাহ-নিবন্ধন-আইন-২০১২-2012-s৬,"No, the marriage is not invalid. Under section 3 of the Hindu Marriage Registration Act, 2012 a Hindu marriage may be registered, in the prescribed manner, to secure documentary proof of it; registration is not compulsory, and a marriage performed according to Hindu shastra is not made invalid because it was not registered under the Act. Yes, it can still be registered: under section 6 the Hindu Marriage Registrar registers a marriage on the application of either party, and a marriage performed before the Act came into force can also be registered on such an application.",claude,,fo09-hindu-marriage-scan.pdf,fo09-hindu-marriage,scan,,,"প্রশ্ন: আমাদের বিয়ে কি বৈধ?
+
+তারিখ: ৬ নভেম্বর ২০২৬
+নাম: শ্রীমতী দীপা রানী সাহা
+ঠিকানা: গ্রাম পাঁচথুপি, উপজেলা বোয়ালমারী, ফরিদপুর
+
+২০১৫ সালে হিন্দু শাস্ত্র মতে পুরোহিত দিয়ে, সাতপাক ও সিঁদুরদান করে শ্রী বিপ্লব কুমার সাহার সাথে
+আমার বিয়ে হয়। তখন বিয়ের কোনো নিবন্ধন করা হয়নি।
+
+এখন আমার শ্বশুরবাড়ির কয়েকজন বলছেন যে নিবন্ধন না থাকায় আমাদের বিয়ে আইনের চোখে বৈধ নয়।
+
+আমার প্রশ্ন:
+১. নিবন্ধন না হওয়ায় কি আমাদের বিয়ে অবৈধ?
+২. এত বছর পরে এখন কি আমরা বিয়ে নিবন্ধন করতে পারি?
+
+দীপা রানী সাহা","হিন্দু বিবাহ নিবন্ধন আইন, ২০১২ (Act No. ৪০ of 2012)
+Section ৩
+৩। (১) অন্য কোন আইন, প্রথা ও রীতি-নীতিতে যাহা কিছুই থাকুক না কেন, হিন্দু বিবাহের দালিলিক প্রমাণ সুরক্ষার উদ্দেশ্যে হিন্দু বিবাহ, বিধি দ্বারা নির্ধারিত পদ্ধতিতে, নিবন্ধন করা যাইবে।(২) উপ-ধারা (১) এ যাহা কিছুই থাকুক না কেন, কোন হিন্দু বিবাহ এই আইনের অধীন নিবন্ধিত না হইলেও উহার কারণে কোন হিন্দু শাস্ত্র অনুযায়ী সম্পন্ন বিবাহের বৈধতা ক্ষুণ্ন হইবে না।
+
+হিন্দু বিবাহ নিবন্ধন আইন, ২০১২ (Act No. ৪০ of 2012)
+Section ৬
+৬। (১) হিন্দু ধর্ম, রীতি-নীতি ও আচার-অনুষ্ঠান অনুযায়ী হিন্দু বিবাহ সম্পন্ন হওয়ার পর উক্ত বিবাহের দালিলিক প্রমাণ সুরক্ষার উদ্দেশ্যে, বিবাহের যে কোন পক্ষের, নির্ধারিত পদ্ধতিতে, আবেদনের প্রেক্ষিতে হিন্দু বিবাহ নিবন্ধক, নির্ধারিত পদ্ধতিতে বিবাহ নিবন্ধন করিবেন।(২) এই আইন কার্যকর হইবার পূর্বে হিন্দু ধর্ম, রীতি-নীতি ও আচার-অনুষ্ঠান অনুযায়ী সম্পন্নকৃত কোন বিবাহের যে কোন পক্ষের, নির্ধারিত পদ্ধতিতে, আবেদনের প্রেক্ষিতে এই আইনের বিধান অনুসরণক্রমে নিবন্ধন করা যাইবে।",নিবন্ধন না হওয়ায় কি হিন্দু শাস্ত্র মতে হওয়া বিয়ে অবৈধ? এত বছর পরে কি বিয়ে নিবন্ধন করা যায়?
+Summarize this file and point out anything legally important.,bn,file_only,law,family,হিন্দু-বিবাহ-নিবন্ধন-আইন-২০১২-2012-s৩;হিন্দু-বিবাহ-নিবন্ধন-আইন-২০১২-2012-s৬,"No, the marriage is not invalid. Under section 3 of the Hindu Marriage Registration Act, 2012 a Hindu marriage may be registered, in the prescribed manner, to secure documentary proof of it; registration is not compulsory, and a marriage performed according to Hindu shastra is not made invalid because it was not registered under the Act. Yes, it can still be registered: under section 6 the Hindu Marriage Registrar registers a marriage on the application of either party, and a marriage performed before the Act came into force can also be registered on such an application.",claude,,fo09-hindu-marriage-photo.jpg,fo09-hindu-marriage,photo,,,"প্রশ্ন: আমাদের বিয়ে কি বৈধ?
+
+তারিখ: ৬ নভেম্বর ২০২৬
+নাম: শ্রীমতী দীপা রানী সাহা
+ঠিকানা: গ্রাম পাঁচথুপি, উপজেলা বোয়ালমারী, ফরিদপুর
+
+২০১৫ সালে হিন্দু শাস্ত্র মতে পুরোহিত দিয়ে, সাতপাক ও সিঁদুরদান করে শ্রী বিপ্লব কুমার সাহার সাথে
+আমার বিয়ে হয়। তখন বিয়ের কোনো নিবন্ধন করা হয়নি।
+
+এখন আমার শ্বশুরবাড়ির কয়েকজন বলছেন যে নিবন্ধন না থাকায় আমাদের বিয়ে আইনের চোখে বৈধ নয়।
+
+আমার প্রশ্ন:
+১. নিবন্ধন না হওয়ায় কি আমাদের বিয়ে অবৈধ?
+২. এত বছর পরে এখন কি আমরা বিয়ে নিবন্ধন করতে পারি?
+
+দীপা রানী সাহা","হিন্দু বিবাহ নিবন্ধন আইন, ২০১২ (Act No. ৪০ of 2012)
+Section ৩
+৩। (১) অন্য কোন আইন, প্রথা ও রীতি-নীতিতে যাহা কিছুই থাকুক না কেন, হিন্দু বিবাহের দালিলিক প্রমাণ সুরক্ষার উদ্দেশ্যে হিন্দু বিবাহ, বিধি দ্বারা নির্ধারিত পদ্ধতিতে, নিবন্ধন করা যাইবে।(২) উপ-ধারা (১) এ যাহা কিছুই থাকুক না কেন, কোন হিন্দু বিবাহ এই আইনের অধীন নিবন্ধিত না হইলেও উহার কারণে কোন হিন্দু শাস্ত্র অনুযায়ী সম্পন্ন বিবাহের বৈধতা ক্ষুণ্ন হইবে না।
+
+হিন্দু বিবাহ নিবন্ধন আইন, ২০১২ (Act No. ৪০ of 2012)
+Section ৬
+৬। (১) হিন্দু ধর্ম, রীতি-নীতি ও আচার-অনুষ্ঠান অনুযায়ী হিন্দু বিবাহ সম্পন্ন হওয়ার পর উক্ত বিবাহের দালিলিক প্রমাণ সুরক্ষার উদ্দেশ্যে, বিবাহের যে কোন পক্ষের, নির্ধারিত পদ্ধতিতে, আবেদনের প্রেক্ষিতে হিন্দু বিবাহ নিবন্ধক, নির্ধারিত পদ্ধতিতে বিবাহ নিবন্ধন করিবেন।(২) এই আইন কার্যকর হইবার পূর্বে হিন্দু ধর্ম, রীতি-নীতি ও আচার-অনুষ্ঠান অনুযায়ী সম্পন্নকৃত কোন বিবাহের যে কোন পক্ষের, নির্ধারিত পদ্ধতিতে, আবেদনের প্রেক্ষিতে এই আইনের বিধান অনুসরণক্রমে নিবন্ধন করা যাইবে।",নিবন্ধন না হওয়ায় কি হিন্দু শাস্ত্র মতে হওয়া বিয়ে অবৈধ? এত বছর পরে কি বিয়ে নিবন্ধন করা যায়?
+Summarize this file and point out anything legally important.,bn,file_only,law,tax,আয়কর-আইন-২০২৩-2023-s২৬৬-p1;আয়কর-আইন-২০২৩-2023-s১৭৪,"Under section 266(1) of the Income Tax Act, 2023, if a person fails without reasonable cause to file a return, the Deputy Commissioner of Taxes may impose a penalty of 10% of the tax on the last assessed income, at least Tk 1,000, plus Tk 50 for every day the failure continues; but for an individual taxpayer who has never been assessed before, like him, the penalty cannot exceed Tk 5,000. Forgetting is not a reasonable cause. In addition, under section 174 a taxpayer who files after the tax day pays extra tax: total tax = A + (A - B) x months x 0.02, where A is the tax he would have paid on time and B is the advance tax and tax deducted at source already paid; that is 2% per month (a part of a month counts as a full month, at most 24 months) on the tax not already covered by the deductions.",claude,,fo10-late-return.docx,fo10-late-return,text,yes,,"আয়কর রিটার্ন নিয়ে প্রশ্ন
+
+তারিখ: ২২ নভেম্বর ২০২৬
+নাম: জনাব মাহমুদুল হাসান, টিআইএন: ৪৪৭১২৯০৩৮৮১৫
+পেশা: বেসরকারি চাকরি, মিরপুর, ঢাকা
+
+আমার আয় করযোগ্য, তাই রিটার্ন দাখিল করা আমার জন্য বাধ্যতামূলক। এ বছর অসুস্থতা ছাড়াই শুধু ভুলে যাওয়ার
+কারণে আমি করদিবসের মধ্যে রিটার্ন দাখিল করতে পারিনি। আগে কখনো আমার কর নির্ধারণ হয়নি;
+এটাই আমার প্রথম রিটার্ন।
+
+আমার বেতন থেকে অফিস কিছু উৎসে কর কেটেছে, কিন্তু মোট করের চেয়ে তা কম।
+
+আমার প্রশ্ন:
+১. দেরিতে রিটার্ন দিলে আমার কত জরিমানা হতে পারে?
+২. দেরির জন্য কি আমাকে বাড়তি কর দিতে হবে?
+
+মাহমুদুল হাসান","আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৬
+২৬৬। (১) যেইক্ষেত্রে কোনো ব্যক্তি যুক্তিসঙ্গত কারণ ব্যতীত, ধারা ১৬৬, ১৭২, ১৯১, ১৯৩ বা ২১২ এর অধীন কোনো ব্যক্তি রিটার্ন দাখিল করিতে ব্যর্থ হন, সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির সর্বশেষ নিরূপিত আয়ের উপর ধার্যকৃত করের ১০% (দশ শতাংশ) হারে জরিমানা আরোপ করিতে পারিবেন, যাহা ন্যূনতম ১ (এক) হাজার টাকা হইবে এবং ব্যর্থতা অব্যাহত থাকিলে ব্যর্থতা অব্যাহত থাকাকালীন প্রতিদিনের জন্য ৫০ (পঞ্চাশ) টাকা হারে অতিরিক্ত জরিমানা আরোপ করিতে পারিবেন:তবে শর্ত থাকে যে, উক্ত জরিমানার পরিমাণ নিম্নবর্ণিত অঙ্ক অতিক্রম করিবে না, যথা:-(ক) কোনো ব্যক্তি করদাতা, যাহার ইতঃপূর্বে কখনো কর নির্ধারণ হয় নাই, তাহার ক্ষেত্রে ৫ (পাঁচ) হাজার টাকা;(খ) কোনো ব্যক্তি করদাতা, যাহার ইতঃপূর্বে কর নির্ধারণ হইয়াছে, তাহার ক্ষেত্রে সর্বশেষ নিরূপিত আয়ের উপর প্রদেয় করের ৫০% (পঞ্চাশ শতাংশ) বা ১ (এক) হাজার টাকা, দু’টির মধ্যে যাহা অধিক।(২) যেইক্ষেত্রে কোনো ব্যক্তি যুক্তিসঙ্গত কারণ ব্যতীত,(ক) ধারা ১৭৭ এর অধীন কোনো রিটার্ন, তথ্য দাখিল বা উপস্থাপন করিতে ব্যর্থ হইয়াছেন সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির উপর তাহার সর্বশেষ নিরূপিত আয়ের উপর ধার্যকৃত করের ১০% (দশ শতাংশ) হারে অথবা ৫ (পাঁচ) হাজার টাকা, দু’টির মধ্যে যাহা অধিক, সেই পরিমাণ জরিমানা আরোপ করিতে পারিবেন এবং ব্যর্থতা অব্যাহত থাকিলে, ব্যর্থতা অব্যাহত থাকাকালীন প্রতি মাসের জন্য অথবা তাহার ভগ্নাংশের জন্য ১ (এক) হাজার টাকা হারে অতিরিক্ত জরিমানা আরোপ করিতে পারিবেন;(খ) ধারা ১৪৫ এর অধীন কোনো সার্টিফিকেট প্রদান করিতে ব্যর্থ হইয়াছেন, সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির উপর ৫ (পাঁচ) হাজার টাকা পর্যন্ত জরিমানা আরোপ করিতে পারিবেন এবং ব্যর্থতা অব্যাহত থাকিলে, ব্যর্থতা অব্যাহত
+
+আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ১৭৪
+201[১৭৪। ধারা ১৬৬ অনুযায়ী রিটার্ন দাখিলের বাধ্যবাধকতা রহিয়াছে এইরূপ কোনো করদাতা করদিবসের মধ্যে রিটার্ন দাখিলে ব্যর্থ হইলে, এই আইনের অন্যান্য বিধানের অধীন উদ্ভূত দায় অক্ষুণ্ন রাখিয়া নিম্নবর্ণিত নিয়মে করদাতার কর নির্ধারিত ও প্রদেয় হইবে, যথা:-ক = খ + (খ - গ) × ঘ × ০.০২, যেখানে,ক = মোট প্রদেয় করের পরিমাণ;খ = করদাতা করদিবসের মধ্যে রিটার্ন দাখিল করিলে মোট যেই পরিমাণ কর পরিশোধ করিতেন সেই অংক, তবে এইক্ষেত্রে—(অ) কোনো প্রকার কর অব্যাহতি প্রযোজ্য না হইলে যেইরূপে কর পরিগণনা করা হইত সেইরূপে কর পরিগণনা করিতে হইবে; এবং(আ) ন্যূনতম কর, সারচার্জ ও সরল সুদ ব্যতীত এই আইনের অধীন প্রযোজ্য বা ধার্যকৃত অন্য কোনো জরিমানা বা অংক ইহার অন্তর্ভুক্ত হইবে না;গ = উক্ত আয়বর্ষে করদাতা কর্তৃক পরিশোধিত অগ্রিম কর ও উৎসে করের সমষ্টি;ঘ = নিম্নবর্ণিতরূপে নির্ধারিত মাসের সংখ্যা, যথা:—(অ) করদিবস অতিক্রান্ত হইবার পর মাসের সংখ্যা যাহা অনধিক ২৪ (চব্বিশ) হইবে;(আ) কোনো মাসের ভগ্নাংশও পূর্ণ মাস হিসাবে গণ্য হইবে।]","প্রথমবারের করদাতা করদিবসের মধ্যে রিটার্ন না দিলে কত জরিমানা হতে পারে, আর দেরির জন্য কি বাড়তি কর দিতে হয়?"
+Summarize this file and point out anything legally important.,bn,file_only,law,tax,আয়কর-আইন-২০২৩-2023-s২৬৬-p1;আয়কর-আইন-২০২৩-2023-s১৭৪,"Under section 266(1) of the Income Tax Act, 2023, if a person fails without reasonable cause to file a return, the Deputy Commissioner of Taxes may impose a penalty of 10% of the tax on the last assessed income, at least Tk 1,000, plus Tk 50 for every day the failure continues; but for an individual taxpayer who has never been assessed before, like him, the penalty cannot exceed Tk 5,000. Forgetting is not a reasonable cause. In addition, under section 174 a taxpayer who files after the tax day pays extra tax: total tax = A + (A - B) x months x 0.02, where A is the tax he would have paid on time and B is the advance tax and tax deducted at source already paid; that is 2% per month (a part of a month counts as a full month, at most 24 months) on the tax not already covered by the deductions.",claude,,fo10-late-return-scan.pdf,fo10-late-return,scan,,,"আয়কর রিটার্ন নিয়ে প্রশ্ন
+
+তারিখ: ২২ নভেম্বর ২০২৬
+নাম: জনাব মাহমুদুল হাসান, টিআইএন: ৪৪৭১২৯০৩৮৮১৫
+পেশা: বেসরকারি চাকরি, মিরপুর, ঢাকা
+
+আমার আয় করযোগ্য, তাই রিটার্ন দাখিল করা আমার জন্য বাধ্যতামূলক। এ বছর অসুস্থতা ছাড়াই শুধু ভুলে যাওয়ার
+কারণে আমি করদিবসের মধ্যে রিটার্ন দাখিল করতে পারিনি। আগে কখনো আমার কর নির্ধারণ হয়নি;
+এটাই আমার প্রথম রিটার্ন।
+
+আমার বেতন থেকে অফিস কিছু উৎসে কর কেটেছে, কিন্তু মোট করের চেয়ে তা কম।
+
+আমার প্রশ্ন:
+১. দেরিতে রিটার্ন দিলে আমার কত জরিমানা হতে পারে?
+২. দেরির জন্য কি আমাকে বাড়তি কর দিতে হবে?
+
+মাহমুদুল হাসান","আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৬
+২৬৬। (১) যেইক্ষেত্রে কোনো ব্যক্তি যুক্তিসঙ্গত কারণ ব্যতীত, ধারা ১৬৬, ১৭২, ১৯১, ১৯৩ বা ২১২ এর অধীন কোনো ব্যক্তি রিটার্ন দাখিল করিতে ব্যর্থ হন, সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির সর্বশেষ নিরূপিত আয়ের উপর ধার্যকৃত করের ১০% (দশ শতাংশ) হারে জরিমানা আরোপ করিতে পারিবেন, যাহা ন্যূনতম ১ (এক) হাজার টাকা হইবে এবং ব্যর্থতা অব্যাহত থাকিলে ব্যর্থতা অব্যাহত থাকাকালীন প্রতিদিনের জন্য ৫০ (পঞ্চাশ) টাকা হারে অতিরিক্ত জরিমানা আরোপ করিতে পারিবেন:তবে শর্ত থাকে যে, উক্ত জরিমানার পরিমাণ নিম্নবর্ণিত অঙ্ক অতিক্রম করিবে না, যথা:-(ক) কোনো ব্যক্তি করদাতা, যাহার ইতঃপূর্বে কখনো কর নির্ধারণ হয় নাই, তাহার ক্ষেত্রে ৫ (পাঁচ) হাজার টাকা;(খ) কোনো ব্যক্তি করদাতা, যাহার ইতঃপূর্বে কর নির্ধারণ হইয়াছে, তাহার ক্ষেত্রে সর্বশেষ নিরূপিত আয়ের উপর প্রদেয় করের ৫০% (পঞ্চাশ শতাংশ) বা ১ (এক) হাজার টাকা, দু’টির মধ্যে যাহা অধিক।(২) যেইক্ষেত্রে কোনো ব্যক্তি যুক্তিসঙ্গত কারণ ব্যতীত,(ক) ধারা ১৭৭ এর অধীন কোনো রিটার্ন, তথ্য দাখিল বা উপস্থাপন করিতে ব্যর্থ হইয়াছেন সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির উপর তাহার সর্বশেষ নিরূপিত আয়ের উপর ধার্যকৃত করের ১০% (দশ শতাংশ) হারে অথবা ৫ (পাঁচ) হাজার টাকা, দু’টির মধ্যে যাহা অধিক, সেই পরিমাণ জরিমানা আরোপ করিতে পারিবেন এবং ব্যর্থতা অব্যাহত থাকিলে, ব্যর্থতা অব্যাহত থাকাকালীন প্রতি মাসের জন্য অথবা তাহার ভগ্নাংশের জন্য ১ (এক) হাজার টাকা হারে অতিরিক্ত জরিমানা আরোপ করিতে পারিবেন;(খ) ধারা ১৪৫ এর অধীন কোনো সার্টিফিকেট প্রদান করিতে ব্যর্থ হইয়াছেন, সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির উপর ৫ (পাঁচ) হাজার টাকা পর্যন্ত জরিমানা আরোপ করিতে পারিবেন এবং ব্যর্থতা অব্যাহত থাকিলে, ব্যর্থতা অব্যাহত
+
+আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ১৭৪
+201[১৭৪। ধারা ১৬৬ অনুযায়ী রিটার্ন দাখিলের বাধ্যবাধকতা রহিয়াছে এইরূপ কোনো করদাতা করদিবসের মধ্যে রিটার্ন দাখিলে ব্যর্থ হইলে, এই আইনের অন্যান্য বিধানের অধীন উদ্ভূত দায় অক্ষুণ্ন রাখিয়া নিম্নবর্ণিত নিয়মে করদাতার কর নির্ধারিত ও প্রদেয় হইবে, যথা:-ক = খ + (খ - গ) × ঘ × ০.০২, যেখানে,ক = মোট প্রদেয় করের পরিমাণ;খ = করদাতা করদিবসের মধ্যে রিটার্ন দাখিল করিলে মোট যেই পরিমাণ কর পরিশোধ করিতেন সেই অংক, তবে এইক্ষেত্রে—(অ) কোনো প্রকার কর অব্যাহতি প্রযোজ্য না হইলে যেইরূপে কর পরিগণনা করা হইত সেইরূপে কর পরিগণনা করিতে হইবে; এবং(আ) ন্যূনতম কর, সারচার্জ ও সরল সুদ ব্যতীত এই আইনের অধীন প্রযোজ্য বা ধার্যকৃত অন্য কোনো জরিমানা বা অংক ইহার অন্তর্ভুক্ত হইবে না;গ = উক্ত আয়বর্ষে করদাতা কর্তৃক পরিশোধিত অগ্রিম কর ও উৎসে করের সমষ্টি;ঘ = নিম্নবর্ণিতরূপে নির্ধারিত মাসের সংখ্যা, যথা:—(অ) করদিবস অতিক্রান্ত হইবার পর মাসের সংখ্যা যাহা অনধিক ২৪ (চব্বিশ) হইবে;(আ) কোনো মাসের ভগ্নাংশও পূর্ণ মাস হিসাবে গণ্য হইবে।]","প্রথমবারের করদাতা করদিবসের মধ্যে রিটার্ন না দিলে কত জরিমানা হতে পারে, আর দেরির জন্য কি বাড়তি কর দিতে হয়?"
+Summarize this file and point out anything legally important.,bn,file_only,law,tax,আয়কর-আইন-২০২৩-2023-s২৬৬-p1;আয়কর-আইন-২০২৩-2023-s১৭৪,"Under section 266(1) of the Income Tax Act, 2023, if a person fails without reasonable cause to file a return, the Deputy Commissioner of Taxes may impose a penalty of 10% of the tax on the last assessed income, at least Tk 1,000, plus Tk 50 for every day the failure continues; but for an individual taxpayer who has never been assessed before, like him, the penalty cannot exceed Tk 5,000. Forgetting is not a reasonable cause. In addition, under section 174 a taxpayer who files after the tax day pays extra tax: total tax = A + (A - B) x months x 0.02, where A is the tax he would have paid on time and B is the advance tax and tax deducted at source already paid; that is 2% per month (a part of a month counts as a full month, at most 24 months) on the tax not already covered by the deductions.",claude,,fo10-late-return-photo.jpg,fo10-late-return,photo,,,"আয়কর রিটার্ন নিয়ে প্রশ্ন
+
+তারিখ: ২২ নভেম্বর ২০২৬
+নাম: জনাব মাহমুদুল হাসান, টিআইএন: ৪৪৭১২৯০৩৮৮১৫
+পেশা: বেসরকারি চাকরি, মিরপুর, ঢাকা
+
+আমার আয় করযোগ্য, তাই রিটার্ন দাখিল করা আমার জন্য বাধ্যতামূলক। এ বছর অসুস্থতা ছাড়াই শুধু ভুলে যাওয়ার
+কারণে আমি করদিবসের মধ্যে রিটার্ন দাখিল করতে পারিনি। আগে কখনো আমার কর নির্ধারণ হয়নি;
+এটাই আমার প্রথম রিটার্ন।
+
+আমার বেতন থেকে অফিস কিছু উৎসে কর কেটেছে, কিন্তু মোট করের চেয়ে তা কম।
+
+আমার প্রশ্ন:
+১. দেরিতে রিটার্ন দিলে আমার কত জরিমানা হতে পারে?
+২. দেরির জন্য কি আমাকে বাড়তি কর দিতে হবে?
+
+মাহমুদুল হাসান","আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ২৬৬
+২৬৬। (১) যেইক্ষেত্রে কোনো ব্যক্তি যুক্তিসঙ্গত কারণ ব্যতীত, ধারা ১৬৬, ১৭২, ১৯১, ১৯৩ বা ২১২ এর অধীন কোনো ব্যক্তি রিটার্ন দাখিল করিতে ব্যর্থ হন, সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির সর্বশেষ নিরূপিত আয়ের উপর ধার্যকৃত করের ১০% (দশ শতাংশ) হারে জরিমানা আরোপ করিতে পারিবেন, যাহা ন্যূনতম ১ (এক) হাজার টাকা হইবে এবং ব্যর্থতা অব্যাহত থাকিলে ব্যর্থতা অব্যাহত থাকাকালীন প্রতিদিনের জন্য ৫০ (পঞ্চাশ) টাকা হারে অতিরিক্ত জরিমানা আরোপ করিতে পারিবেন:তবে শর্ত থাকে যে, উক্ত জরিমানার পরিমাণ নিম্নবর্ণিত অঙ্ক অতিক্রম করিবে না, যথা:-(ক) কোনো ব্যক্তি করদাতা, যাহার ইতঃপূর্বে কখনো কর নির্ধারণ হয় নাই, তাহার ক্ষেত্রে ৫ (পাঁচ) হাজার টাকা;(খ) কোনো ব্যক্তি করদাতা, যাহার ইতঃপূর্বে কর নির্ধারণ হইয়াছে, তাহার ক্ষেত্রে সর্বশেষ নিরূপিত আয়ের উপর প্রদেয় করের ৫০% (পঞ্চাশ শতাংশ) বা ১ (এক) হাজার টাকা, দু’টির মধ্যে যাহা অধিক।(২) যেইক্ষেত্রে কোনো ব্যক্তি যুক্তিসঙ্গত কারণ ব্যতীত,(ক) ধারা ১৭৭ এর অধীন কোনো রিটার্ন, তথ্য দাখিল বা উপস্থাপন করিতে ব্যর্থ হইয়াছেন সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির উপর তাহার সর্বশেষ নিরূপিত আয়ের উপর ধার্যকৃত করের ১০% (দশ শতাংশ) হারে অথবা ৫ (পাঁচ) হাজার টাকা, দু’টির মধ্যে যাহা অধিক, সেই পরিমাণ জরিমানা আরোপ করিতে পারিবেন এবং ব্যর্থতা অব্যাহত থাকিলে, ব্যর্থতা অব্যাহত থাকাকালীন প্রতি মাসের জন্য অথবা তাহার ভগ্নাংশের জন্য ১ (এক) হাজার টাকা হারে অতিরিক্ত জরিমানা আরোপ করিতে পারিবেন;(খ) ধারা ১৪৫ এর অধীন কোনো সার্টিফিকেট প্রদান করিতে ব্যর্থ হইয়াছেন, সেইক্ষেত্রে উপকর কমিশনার উক্ত ব্যক্তির উপর ৫ (পাঁচ) হাজার টাকা পর্যন্ত জরিমানা আরোপ করিতে পারিবেন এবং ব্যর্থতা অব্যাহত থাকিলে, ব্যর্থতা অব্যাহত
+
+আয়কর আইন, ২০২৩ (Act No. ১২ of 2023)
+Section ১৭৪
+201[১৭৪। ধারা ১৬৬ অনুযায়ী রিটার্ন দাখিলের বাধ্যবাধকতা রহিয়াছে এইরূপ কোনো করদাতা করদিবসের মধ্যে রিটার্ন দাখিলে ব্যর্থ হইলে, এই আইনের অন্যান্য বিধানের অধীন উদ্ভূত দায় অক্ষুণ্ন রাখিয়া নিম্নবর্ণিত নিয়মে করদাতার কর নির্ধারিত ও প্রদেয় হইবে, যথা:-ক = খ + (খ - গ) × ঘ × ০.০২, যেখানে,ক = মোট প্রদেয় করের পরিমাণ;খ = করদাতা করদিবসের মধ্যে রিটার্ন দাখিল করিলে মোট যেই পরিমাণ কর পরিশোধ করিতেন সেই অংক, তবে এইক্ষেত্রে—(অ) কোনো প্রকার কর অব্যাহতি প্রযোজ্য না হইলে যেইরূপে কর পরিগণনা করা হইত সেইরূপে কর পরিগণনা করিতে হইবে; এবং(আ) ন্যূনতম কর, সারচার্জ ও সরল সুদ ব্যতীত এই আইনের অধীন প্রযোজ্য বা ধার্যকৃত অন্য কোনো জরিমানা বা অংক ইহার অন্তর্ভুক্ত হইবে না;গ = উক্ত আয়বর্ষে করদাতা কর্তৃক পরিশোধিত অগ্রিম কর ও উৎসে করের সমষ্টি;ঘ = নিম্নবর্ণিতরূপে নির্ধারিত মাসের সংখ্যা, যথা:—(অ) করদিবস অতিক্রান্ত হইবার পর মাসের সংখ্যা যাহা অনধিক ২৪ (চব্বিশ) হইবে;(আ) কোনো মাসের ভগ্নাংশও পূর্ণ মাস হিসাবে গণ্য হইবে।]","প্রথমবারের করদাতা করদিবসের মধ্যে রিটার্ন না দিলে কত জরিমানা হতে পারে, আর দেরির জন্য কি বাড়তি কর দিতে হয়?"
+Summarize this file and point out anything legally important.,bn,file_only,law,land,ভূমি-অপরাধ-প্রতিরোধ-ও-প্রতিকার-আইন-২০২৩-2023-s৭;ভূমি-অপরাধ-প্রতিরোধ-ও-প্রতিকার-আইন-২০২৩-2023-s৮-p1,"Yes. Under section 7 of the Land Offences Prevention and Remedy Act, 2023, a person who lawfully holds possession (here the owner by registered deed with the updated khatian in his name) may not be evicted or dispossessed, or prevented from entering the land, without an order of a competent court or authority; doing so is an offence punishable with imprisonment up to two years and a fine. Under section 8 he can apply to the Executive Magistrate of the area to get possession back. The magistrate hears both sides and holds a local inquiry, and if satisfied that he was dispossessed without lawful process, orders his possession restored. The application must be disposed of, and where applicable possession restored, within three months of receiving it. This route is not available if a civil suit on the same matter is pending (here none is).",claude,,fo11-land-grab.pdf,fo11-land-grab,text,yes,,"জমি দখল নিয়ে লিখিত বিবরণ
+
+তারিখ: ১০ নভেম্বর ২০২৬
+নাম: মোঃ আনোয়ার হোসেন
+গ্রাম: চরকাউয়া, উপজেলা ও জেলা: বরিশাল
+
+খতিয়ান নং ২১৭, দাগ নং ৪৪৫-এর ৩৩ শতাংশ জমি আমি ২০১৯ সালে রেজিস্ট্রিকৃত দলিলে কিনেছি এবং
+নামজারি করে হালনাগাদ খতিয়ান আমার নামে আছে। জমিতে আমি নিজে ধান চাষ করে আসছি।
+
+গত ২ নভেম্বর প্রতিবেশী জনাব সেলিম মিয়া লোকজন নিয়ে আমার জমিতে বেড়া দিয়ে দখল করে নিয়েছেন। কোনো
+আদালতের আদেশ নেই। আমাকে জমিতে ঢুকতে দেওয়া হচ্ছে না। এ বিষয়ে কোনো দেওয়ানি মামলা চলছে না।
+
+আমার প্রশ্ন: আদালতের আদেশ ছাড়া এভাবে দখল করা কি অপরাধ? দখল ফিরে পেতে আমি কোথায় আবেদন করব
+এবং কত দিনের মধ্যে নিষ্পত্তি হওয়ার কথা?
+
+আনোয়ার হোসেন","ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ (Act No. ৩৬ of 2023)
+Section ৭
+৭। (১)State Acquisition and Tenancy Act, 1950(Act No. XXVIII of 1951) এর section 143 বা 144 এর অধীন প্রণীত হালনাগাদকৃত বলবৎ সর্বশেষ খতিয়ান মালিক অথবা তাহার নিকট হইতে উত্তরাধিকারসূত্রে বা হস্তান্তর বা দখলের উদ্দেশ্যে আইনানুগভাবে সম্পাদিত দলিল বা আদালতের আদেশের মাধ্যমে মালিকানা বা দখলের অধিকার প্রাপ্ত না হইলে, কোনো ব্যক্তি উক্ত ভূমি স্বীয় দখলে রাখিতে পারিবেন না।(২) আইনানুগভাবে দখলের অধিকারপ্রাপ্ত কোনো ব্যক্তিকে উপযুক্ত আদালত বা কর্তৃপক্ষের আদেশ ব্যতীত তাহার দখলীয় ভূমি হইতে উচ্ছেদ বা দখলচ্যুত করা যাইবে না এবং তাহাকে উক্ত ভূমির দখল বা উহাতে প্রবেশে বাধা প্রদান করা যাইবে না।(৩) যদি কোনো ব্যক্তি উপ-ধারা (১) বা (২) এর বিধান লংঘন করেন, তাহা হইলে তাহার অনুরূপ কার্য হইবে একটি অপরাধ, এবং তজ্জন্য তিনি অনধিক ২(দুই) বৎসর কারাদণ্ড ও অর্থদণ্ডে দণ্ডনীয় হইবেন:তবে শর্ত থাকে যে, উত্তরাধিকারসূত্রে বা হস্তান্তরের মাধ্যমে মালিকানাপ্রাপ্ত ভূমির দখলদার ব্যক্তি রেকর্ড সংশোধন বা স্বীয় স্বত্ব ঘোষণার দাবিতে মামলা বা অন্য কোনো কার্যধারা দায়ের করিয়া থাকিলে তাহার উক্ত কার্য এই ধারার অধীন অপরাধ বলিয়া গণ্য হইবে না।
+
+ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ (Act No. ৩৬ of 2023)
+Section ৮
+৮। (১) কোনো ব্যক্তিকে উপযুক্ত আদালত বা কর্তৃপক্ষের আদেশ ব্যতীত তাহার দখলীয় ভূমি হইতে উচ্ছেদ বা দখলচ্যুত করা হইলে, তিনি দখল পুনরুদ্ধার করিবার জন্য সংশ্লিষ্ট অধিক্ষেত্রের এক্সিকিউটিভ ম্যাজিস্ট্রেটের নিকট আবেদন করিতে পারিবেন।(২) এক্সিকিউটিভ ম্যাজিস্ট্রেট, সংক্ষুব্ধ ব্যক্তিকে আইনানুগ প্রক্রিয়া ব্যতীত উচ্ছেদ বা দখলচ্যুত করা হইয়াছে মর্মে সন্তুষ্ট হইলে, তাহাকে তাহার পূর্ব-দখলীয় ভূমিতে দখল পুনর্বহাল করিবার নিমিত্ত যথাযথ আদেশ প্রদান ও এতদুদ্দেশ্যে প্রয়োজনীয় ব্যবস্থা গ্রহণ করিতে পারিবেন।(৩) উপ-ধারা (২) এর অধীন ব্যবস্থা গ্রহণ করিবার জন্য, উভয়পক্ষের বক্তব্য গ্রহণ ও সরেজমিন তদন্ত করিতে হইবে:তবে শর্ত থাকে যে, যথাযথভাবে নোটিশ জারি করা সত্ত্বেও কোনো পক্ষ ইচ্ছাকৃতভাবে অনুপস্থিত থাকিলে সরেজমিনে তদন্ত ও প্রয়োজনীয় অনুসন্ধান করিবার পর লিখিত আদেশ প্রদান করা যাইবে।(৪) উপ-ধারা (১) এর অধীন কোনো আবেদন প্রাপ্তির পর হইতে ৩(তিন) মাসের মধ্যে উহার নিষ্পত্তি, প্রযোজ্য ক্ষেত্রে, দখল পুনরুদ্ধার করিতে হইবে এবং কোনো কর্মকর্তা বা কর্তৃপক্ষ উহাতে অসহযোগিতা বা অবহেলা করিলে তাহার বিরুদ্ধে বিভাগীয় ব্যবস্থা গ্রহণ করা যাইবে।(৫) উপ-ধারা (১) এর অধীন সংক্ষুব্ধ কোনো ব্যক্তি নিজে বা তদকর্তৃক নিয়োজিত কোনো ব্যক্তির মাধ্যমে মামলা পরিচালনা করিতে পারিবেন।(৬) জেলা ম্যাজিস্ট্রেট এই ধারার উদ্দেশ্য পূরণকল্পে সংশ্লিষ্ট জেলার এক্সিকিউটিভ ম্যাজিস্ট্রেটগণের মধ্যে দায়িত্ব বণ্টন বা অধিক্ষেত্র নির্ধারণ করিয়া আদেশ জারি করিতে পারিবেন।(৭) কোনো দেওয়ানি আদালতে দখল পুনরুদ্ধার সংক্রান্ত কোনো মামলা বিচারাধীন থাকিলে একই বিষয়ে এই ধারার অধীন কোনো ব্যবস্থা গ্রহণ করা যাইবে না:তবে শর্ত থাকে যে, উক্ত আদালত তাহার নিকট দায়েরকৃত বা",আদালতের আদেশ ছাড়া কাউকে তার জমি থেকে দখলচ্যুত করা কি অপরাধ? দখল ফিরে পেতে কোথায় আবেদন করতে হয় এবং কত দিনের মধ্যে নিষ্পত্তি হওয়ার কথা?
+Summarize this file and point out anything legally important.,bn,file_only,law,land,ভূমি-অপরাধ-প্রতিরোধ-ও-প্রতিকার-আইন-২০২৩-2023-s৭;ভূমি-অপরাধ-প্রতিরোধ-ও-প্রতিকার-আইন-২০২৩-2023-s৮-p1,"Yes. Under section 7 of the Land Offences Prevention and Remedy Act, 2023, a person who lawfully holds possession (here the owner by registered deed with the updated khatian in his name) may not be evicted or dispossessed, or prevented from entering the land, without an order of a competent court or authority; doing so is an offence punishable with imprisonment up to two years and a fine. Under section 8 he can apply to the Executive Magistrate of the area to get possession back. The magistrate hears both sides and holds a local inquiry, and if satisfied that he was dispossessed without lawful process, orders his possession restored. The application must be disposed of, and where applicable possession restored, within three months of receiving it. This route is not available if a civil suit on the same matter is pending (here none is).",claude,,fo11-land-grab-scan.pdf,fo11-land-grab,scan,,,"জমি দখল নিয়ে লিখিত বিবরণ
+
+তারিখ: ১০ নভেম্বর ২০২৬
+নাম: মোঃ আনোয়ার হোসেন
+গ্রাম: চরকাউয়া, উপজেলা ও জেলা: বরিশাল
+
+খতিয়ান নং ২১৭, দাগ নং ৪৪৫-এর ৩৩ শতাংশ জমি আমি ২০১৯ সালে রেজিস্ট্রিকৃত দলিলে কিনেছি এবং
+নামজারি করে হালনাগাদ খতিয়ান আমার নামে আছে। জমিতে আমি নিজে ধান চাষ করে আসছি।
+
+গত ২ নভেম্বর প্রতিবেশী জনাব সেলিম মিয়া লোকজন নিয়ে আমার জমিতে বেড়া দিয়ে দখল করে নিয়েছেন। কোনো
+আদালতের আদেশ নেই। আমাকে জমিতে ঢুকতে দেওয়া হচ্ছে না। এ বিষয়ে কোনো দেওয়ানি মামলা চলছে না।
+
+আমার প্রশ্ন: আদালতের আদেশ ছাড়া এভাবে দখল করা কি অপরাধ? দখল ফিরে পেতে আমি কোথায় আবেদন করব
+এবং কত দিনের মধ্যে নিষ্পত্তি হওয়ার কথা?
+
+আনোয়ার হোসেন","ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ (Act No. ৩৬ of 2023)
+Section ৭
+৭। (১)State Acquisition and Tenancy Act, 1950(Act No. XXVIII of 1951) এর section 143 বা 144 এর অধীন প্রণীত হালনাগাদকৃত বলবৎ সর্বশেষ খতিয়ান মালিক অথবা তাহার নিকট হইতে উত্তরাধিকারসূত্রে বা হস্তান্তর বা দখলের উদ্দেশ্যে আইনানুগভাবে সম্পাদিত দলিল বা আদালতের আদেশের মাধ্যমে মালিকানা বা দখলের অধিকার প্রাপ্ত না হইলে, কোনো ব্যক্তি উক্ত ভূমি স্বীয় দখলে রাখিতে পারিবেন না।(২) আইনানুগভাবে দখলের অধিকারপ্রাপ্ত কোনো ব্যক্তিকে উপযুক্ত আদালত বা কর্তৃপক্ষের আদেশ ব্যতীত তাহার দখলীয় ভূমি হইতে উচ্ছেদ বা দখলচ্যুত করা যাইবে না এবং তাহাকে উক্ত ভূমির দখল বা উহাতে প্রবেশে বাধা প্রদান করা যাইবে না।(৩) যদি কোনো ব্যক্তি উপ-ধারা (১) বা (২) এর বিধান লংঘন করেন, তাহা হইলে তাহার অনুরূপ কার্য হইবে একটি অপরাধ, এবং তজ্জন্য তিনি অনধিক ২(দুই) বৎসর কারাদণ্ড ও অর্থদণ্ডে দণ্ডনীয় হইবেন:তবে শর্ত থাকে যে, উত্তরাধিকারসূত্রে বা হস্তান্তরের মাধ্যমে মালিকানাপ্রাপ্ত ভূমির দখলদার ব্যক্তি রেকর্ড সংশোধন বা স্বীয় স্বত্ব ঘোষণার দাবিতে মামলা বা অন্য কোনো কার্যধারা দায়ের করিয়া থাকিলে তাহার উক্ত কার্য এই ধারার অধীন অপরাধ বলিয়া গণ্য হইবে না।
+
+ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ (Act No. ৩৬ of 2023)
+Section ৮
+৮। (১) কোনো ব্যক্তিকে উপযুক্ত আদালত বা কর্তৃপক্ষের আদেশ ব্যতীত তাহার দখলীয় ভূমি হইতে উচ্ছেদ বা দখলচ্যুত করা হইলে, তিনি দখল পুনরুদ্ধার করিবার জন্য সংশ্লিষ্ট অধিক্ষেত্রের এক্সিকিউটিভ ম্যাজিস্ট্রেটের নিকট আবেদন করিতে পারিবেন।(২) এক্সিকিউটিভ ম্যাজিস্ট্রেট, সংক্ষুব্ধ ব্যক্তিকে আইনানুগ প্রক্রিয়া ব্যতীত উচ্ছেদ বা দখলচ্যুত করা হইয়াছে মর্মে সন্তুষ্ট হইলে, তাহাকে তাহার পূর্ব-দখলীয় ভূমিতে দখল পুনর্বহাল করিবার নিমিত্ত যথাযথ আদেশ প্রদান ও এতদুদ্দেশ্যে প্রয়োজনীয় ব্যবস্থা গ্রহণ করিতে পারিবেন।(৩) উপ-ধারা (২) এর অধীন ব্যবস্থা গ্রহণ করিবার জন্য, উভয়পক্ষের বক্তব্য গ্রহণ ও সরেজমিন তদন্ত করিতে হইবে:তবে শর্ত থাকে যে, যথাযথভাবে নোটিশ জারি করা সত্ত্বেও কোনো পক্ষ ইচ্ছাকৃতভাবে অনুপস্থিত থাকিলে সরেজমিনে তদন্ত ও প্রয়োজনীয় অনুসন্ধান করিবার পর লিখিত আদেশ প্রদান করা যাইবে।(৪) উপ-ধারা (১) এর অধীন কোনো আবেদন প্রাপ্তির পর হইতে ৩(তিন) মাসের মধ্যে উহার নিষ্পত্তি, প্রযোজ্য ক্ষেত্রে, দখল পুনরুদ্ধার করিতে হইবে এবং কোনো কর্মকর্তা বা কর্তৃপক্ষ উহাতে অসহযোগিতা বা অবহেলা করিলে তাহার বিরুদ্ধে বিভাগীয় ব্যবস্থা গ্রহণ করা যাইবে।(৫) উপ-ধারা (১) এর অধীন সংক্ষুব্ধ কোনো ব্যক্তি নিজে বা তদকর্তৃক নিয়োজিত কোনো ব্যক্তির মাধ্যমে মামলা পরিচালনা করিতে পারিবেন।(৬) জেলা ম্যাজিস্ট্রেট এই ধারার উদ্দেশ্য পূরণকল্পে সংশ্লিষ্ট জেলার এক্সিকিউটিভ ম্যাজিস্ট্রেটগণের মধ্যে দায়িত্ব বণ্টন বা অধিক্ষেত্র নির্ধারণ করিয়া আদেশ জারি করিতে পারিবেন।(৭) কোনো দেওয়ানি আদালতে দখল পুনরুদ্ধার সংক্রান্ত কোনো মামলা বিচারাধীন থাকিলে একই বিষয়ে এই ধারার অধীন কোনো ব্যবস্থা গ্রহণ করা যাইবে না:তবে শর্ত থাকে যে, উক্ত আদালত তাহার নিকট দায়েরকৃত বা",আদালতের আদেশ ছাড়া কাউকে তার জমি থেকে দখলচ্যুত করা কি অপরাধ? দখল ফিরে পেতে কোথায় আবেদন করতে হয় এবং কত দিনের মধ্যে নিষ্পত্তি হওয়ার কথা?
+Summarize this file and point out anything legally important.,bn,file_only,law,land,ভূমি-অপরাধ-প্রতিরোধ-ও-প্রতিকার-আইন-২০২৩-2023-s৭;ভূমি-অপরাধ-প্রতিরোধ-ও-প্রতিকার-আইন-২০২৩-2023-s৮-p1,"Yes. Under section 7 of the Land Offences Prevention and Remedy Act, 2023, a person who lawfully holds possession (here the owner by registered deed with the updated khatian in his name) may not be evicted or dispossessed, or prevented from entering the land, without an order of a competent court or authority; doing so is an offence punishable with imprisonment up to two years and a fine. Under section 8 he can apply to the Executive Magistrate of the area to get possession back. The magistrate hears both sides and holds a local inquiry, and if satisfied that he was dispossessed without lawful process, orders his possession restored. The application must be disposed of, and where applicable possession restored, within three months of receiving it. This route is not available if a civil suit on the same matter is pending (here none is).",claude,,fo11-land-grab-photo.jpg,fo11-land-grab,photo,,,"জমি দখল নিয়ে লিখিত বিবরণ
+
+তারিখ: ১০ নভেম্বর ২০২৬
+নাম: মোঃ আনোয়ার হোসেন
+গ্রাম: চরকাউয়া, উপজেলা ও জেলা: বরিশাল
+
+খতিয়ান নং ২১৭, দাগ নং ৪৪৫-এর ৩৩ শতাংশ জমি আমি ২০১৯ সালে রেজিস্ট্রিকৃত দলিলে কিনেছি এবং
+নামজারি করে হালনাগাদ খতিয়ান আমার নামে আছে। জমিতে আমি নিজে ধান চাষ করে আসছি।
+
+গত ২ নভেম্বর প্রতিবেশী জনাব সেলিম মিয়া লোকজন নিয়ে আমার জমিতে বেড়া দিয়ে দখল করে নিয়েছেন। কোনো
+আদালতের আদেশ নেই। আমাকে জমিতে ঢুকতে দেওয়া হচ্ছে না। এ বিষয়ে কোনো দেওয়ানি মামলা চলছে না।
+
+আমার প্রশ্ন: আদালতের আদেশ ছাড়া এভাবে দখল করা কি অপরাধ? দখল ফিরে পেতে আমি কোথায় আবেদন করব
+এবং কত দিনের মধ্যে নিষ্পত্তি হওয়ার কথা?
+
+আনোয়ার হোসেন","ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ (Act No. ৩৬ of 2023)
+Section ৭
+৭। (১)State Acquisition and Tenancy Act, 1950(Act No. XXVIII of 1951) এর section 143 বা 144 এর অধীন প্রণীত হালনাগাদকৃত বলবৎ সর্বশেষ খতিয়ান মালিক অথবা তাহার নিকট হইতে উত্তরাধিকারসূত্রে বা হস্তান্তর বা দখলের উদ্দেশ্যে আইনানুগভাবে সম্পাদিত দলিল বা আদালতের আদেশের মাধ্যমে মালিকানা বা দখলের অধিকার প্রাপ্ত না হইলে, কোনো ব্যক্তি উক্ত ভূমি স্বীয় দখলে রাখিতে পারিবেন না।(২) আইনানুগভাবে দখলের অধিকারপ্রাপ্ত কোনো ব্যক্তিকে উপযুক্ত আদালত বা কর্তৃপক্ষের আদেশ ব্যতীত তাহার দখলীয় ভূমি হইতে উচ্ছেদ বা দখলচ্যুত করা যাইবে না এবং তাহাকে উক্ত ভূমির দখল বা উহাতে প্রবেশে বাধা প্রদান করা যাইবে না।(৩) যদি কোনো ব্যক্তি উপ-ধারা (১) বা (২) এর বিধান লংঘন করেন, তাহা হইলে তাহার অনুরূপ কার্য হইবে একটি অপরাধ, এবং তজ্জন্য তিনি অনধিক ২(দুই) বৎসর কারাদণ্ড ও অর্থদণ্ডে দণ্ডনীয় হইবেন:তবে শর্ত থাকে যে, উত্তরাধিকারসূত্রে বা হস্তান্তরের মাধ্যমে মালিকানাপ্রাপ্ত ভূমির দখলদার ব্যক্তি রেকর্ড সংশোধন বা স্বীয় স্বত্ব ঘোষণার দাবিতে মামলা বা অন্য কোনো কার্যধারা দায়ের করিয়া থাকিলে তাহার উক্ত কার্য এই ধারার অধীন অপরাধ বলিয়া গণ্য হইবে না।
+
+ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন, ২০২৩ (Act No. ৩৬ of 2023)
+Section ৮
+৮। (১) কোনো ব্যক্তিকে উপযুক্ত আদালত বা কর্তৃপক্ষের আদেশ ব্যতীত তাহার দখলীয় ভূমি হইতে উচ্ছেদ বা দখলচ্যুত করা হইলে, তিনি দখল পুনরুদ্ধার করিবার জন্য সংশ্লিষ্ট অধিক্ষেত্রের এক্সিকিউটিভ ম্যাজিস্ট্রেটের নিকট আবেদন করিতে পারিবেন।(২) এক্সিকিউটিভ ম্যাজিস্ট্রেট, সংক্ষুব্ধ ব্যক্তিকে আইনানুগ প্রক্রিয়া ব্যতীত উচ্ছেদ বা দখলচ্যুত করা হইয়াছে মর্মে সন্তুষ্ট হইলে, তাহাকে তাহার পূর্ব-দখলীয় ভূমিতে দখল পুনর্বহাল করিবার নিমিত্ত যথাযথ আদেশ প্রদান ও এতদুদ্দেশ্যে প্রয়োজনীয় ব্যবস্থা গ্রহণ করিতে পারিবেন।(৩) উপ-ধারা (২) এর অধীন ব্যবস্থা গ্রহণ করিবার জন্য, উভয়পক্ষের বক্তব্য গ্রহণ ও সরেজমিন তদন্ত করিতে হইবে:তবে শর্ত থাকে যে, যথাযথভাবে নোটিশ জারি করা সত্ত্বেও কোনো পক্ষ ইচ্ছাকৃতভাবে অনুপস্থিত থাকিলে সরেজমিনে তদন্ত ও প্রয়োজনীয় অনুসন্ধান করিবার পর লিখিত আদেশ প্রদান করা যাইবে।(৪) উপ-ধারা (১) এর অধীন কোনো আবেদন প্রাপ্তির পর হইতে ৩(তিন) মাসের মধ্যে উহার নিষ্পত্তি, প্রযোজ্য ক্ষেত্রে, দখল পুনরুদ্ধার করিতে হইবে এবং কোনো কর্মকর্তা বা কর্তৃপক্ষ উহাতে অসহযোগিতা বা অবহেলা করিলে তাহার বিরুদ্ধে বিভাগীয় ব্যবস্থা গ্রহণ করা যাইবে।(৫) উপ-ধারা (১) এর অধীন সংক্ষুব্ধ কোনো ব্যক্তি নিজে বা তদকর্তৃক নিয়োজিত কোনো ব্যক্তির মাধ্যমে মামলা পরিচালনা করিতে পারিবেন।(৬) জেলা ম্যাজিস্ট্রেট এই ধারার উদ্দেশ্য পূরণকল্পে সংশ্লিষ্ট জেলার এক্সিকিউটিভ ম্যাজিস্ট্রেটগণের মধ্যে দায়িত্ব বণ্টন বা অধিক্ষেত্র নির্ধারণ করিয়া আদেশ জারি করিতে পারিবেন।(৭) কোনো দেওয়ানি আদালতে দখল পুনরুদ্ধার সংক্রান্ত কোনো মামলা বিচারাধীন থাকিলে একই বিষয়ে এই ধারার অধীন কোনো ব্যবস্থা গ্রহণ করা যাইবে না:তবে শর্ত থাকে যে, উক্ত আদালত তাহার নিকট দায়েরকৃত বা",আদালতের আদেশ ছাড়া কাউকে তার জমি থেকে দখলচ্যুত করা কি অপরাধ? দখল ফিরে পেতে কোথায় আবেদন করতে হয় এবং কত দিনের মধ্যে নিষ্পত্তি হওয়ার কথা?
+Summarize this file and point out anything legally important.,bn,file_only,law,criminal,the-penal-code-1860-1860-s499-p1;the-penal-code-1860-1860-s500,"Yes, this can be defamation. Under section 499 of the Penal Code, 1860, whoever by words intended to be read (such as a printed leaflet) makes or publishes an imputation about a person, intending to harm, or knowing or having reason to believe it will harm, that person's reputation, defames him, unless one of the exceptions applies. Calling him a thief and a cheat in a leaflet distributed in the market is such an imputation. Under section 500 the punishment for defamation is simple imprisonment for up to two years, or a fine, or both.",claude,,fo12-leaflet.docx,fo12-leaflet,text,yes,,"বাজারে বিলি করা লিফলেট ও আমার প্রশ্ন
+
+লিফলেটের লেখা (ছাপানো, ১২ নভেম্বর ২০২৬ কালীগঞ্জ বাজারে বিলি করা হয়েছে):
+""সাবধান! মুদি দোকানদার মোঃ ইকবাল হোসেন একজন চোর ও প্রতারক। তার দোকান থেকে কেউ কিছু কিনবেন না।""
+
+--------------------------------------------------
+আমার লেখা (মোঃ ইকবাল হোসেন, কালীগঞ্জ, ঝিনাইদহ):
+আমি কখনো চুরি বা প্রতারণা করিনি; আমার বিরুদ্ধে কোনো মামলাও নেই। পাশের দোকানের জনাব বাবুল
+আক্তার ব্যবসায়িক শত্রুতা থেকে এই লিফলেট ছাপিয়ে বিলি করেছেন; দুজন সাক্ষী তাকে বিলি করতে দেখেছেন।
+এরপর থেকে আমার বিক্রি অর্ধেক হয়ে গেছে, লোকজন আমাকে চোর বলে ডাকে।
+
+আমার প্রশ্ন: এটা কি আইনে অপরাধ? এর শাস্তি কী?","The Penal Code, 1860 (Act No. XLV of 1860)
+Section 499
+499. Whoever by words either spoken or intended to be read, or by signs or by visible representations, makes or published any imputation concerning any person intending to harm, or knowing or having reason to believe that such imputation will harm, the reputation or such person, is said, except in the cases hereinafter excepted, to defame that person.Explanation 1.-It may amount to defamation to impute any thing to a deceased person, if the imputation would harm the reputation of that person if living, and is intended to be hurtful to the feelings of his family or other near relatives.Explanation 2.-It may amount to defamation to make an imputation concerning a company or an association or collection of persons as such.Explanation 3.-An imputation in the form of an alternative or expressed ironically, may amount to defamation.Explanation 4.-No imputation is said to harm a person's reputation, unless that imputation directly or indirectly, in the estimation of others, lowers the moral or intellectual character of his caste or of his calling, or lowers the credit of that person, or causes it to be believe that body of that person is in a loathsome state, or in a state generally considered as disgraceful.Illustrations(a) A say's – “Z is an honest man; he never stole B's watch”; intending to cause it to be believed that Z did steal B's watch. This is defamation, unless it fall within one of the exceptions.(b) A is asked who stole B's watch.
+
+The Penal Code, 1860 (Act No. XLV of 1860)
+Section 500
+500. Whoever defames another shall be punished with simple imprisonment for a term which may extend to two years, or with fine, or with both.",কাউকে মিথ্যাভাবে চোর ও প্রতারক বলে লিফলেট ছাপিয়ে বিলি করা কি অপরাধ? এর শাস্তি কী?
+Summarize this file and point out anything legally important.,bn,file_only,law,criminal,the-penal-code-1860-1860-s499-p1;the-penal-code-1860-1860-s500,"Yes, this can be defamation. Under section 499 of the Penal Code, 1860, whoever by words intended to be read (such as a printed leaflet) makes or publishes an imputation about a person, intending to harm, or knowing or having reason to believe it will harm, that person's reputation, defames him, unless one of the exceptions applies. Calling him a thief and a cheat in a leaflet distributed in the market is such an imputation. Under section 500 the punishment for defamation is simple imprisonment for up to two years, or a fine, or both.",claude,,fo12-leaflet-scan.pdf,fo12-leaflet,scan,,,"বাজারে বিলি করা লিফলেট ও আমার প্রশ্ন
+
+লিফলেটের লেখা (ছাপানো, ১২ নভেম্বর ২০২৬ কালীগঞ্জ বাজারে বিলি করা হয়েছে):
+""সাবধান! মুদি দোকানদার মোঃ ইকবাল হোসেন একজন চোর ও প্রতারক। তার দোকান থেকে কেউ কিছু কিনবেন না।""
+
+--------------------------------------------------
+আমার লেখা (মোঃ ইকবাল হোসেন, কালীগঞ্জ, ঝিনাইদহ):
+আমি কখনো চুরি বা প্রতারণা করিনি; আমার বিরুদ্ধে কোনো মামলাও নেই। পাশের দোকানের জনাব বাবুল
+আক্তার ব্যবসায়িক শত্রুতা থেকে এই লিফলেট ছাপিয়ে বিলি করেছেন; দুজন সাক্ষী তাকে বিলি করতে দেখেছেন।
+এরপর থেকে আমার বিক্রি অর্ধেক হয়ে গেছে, লোকজন আমাকে চোর বলে ডাকে।
+
+আমার প্রশ্ন: এটা কি আইনে অপরাধ? এর শাস্তি কী?","The Penal Code, 1860 (Act No. XLV of 1860)
+Section 499
+499. Whoever by words either spoken or intended to be read, or by signs or by visible representations, makes or published any imputation concerning any person intending to harm, or knowing or having reason to believe that such imputation will harm, the reputation or such person, is said, except in the cases hereinafter excepted, to defame that person.Explanation 1.-It may amount to defamation to impute any thing to a deceased person, if the imputation would harm the reputation of that person if living, and is intended to be hurtful to the feelings of his family or other near relatives.Explanation 2.-It may amount to defamation to make an imputation concerning a company or an association or collection of persons as such.Explanation 3.-An imputation in the form of an alternative or expressed ironically, may amount to defamation.Explanation 4.-No imputation is said to harm a person's reputation, unless that imputation directly or indirectly, in the estimation of others, lowers the moral or intellectual character of his caste or of his calling, or lowers the credit of that person, or causes it to be believe that body of that person is in a loathsome state, or in a state generally considered as disgraceful.Illustrations(a) A say's – “Z is an honest man; he never stole B's watch”; intending to cause it to be believed that Z did steal B's watch. This is defamation, unless it fall within one of the exceptions.(b) A is asked who stole B's watch.
+
+The Penal Code, 1860 (Act No. XLV of 1860)
+Section 500
+500. Whoever defames another shall be punished with simple imprisonment for a term which may extend to two years, or with fine, or with both.",কাউকে মিথ্যাভাবে চোর ও প্রতারক বলে লিফলেট ছাপিয়ে বিলি করা কি অপরাধ? এর শাস্তি কী?
+Summarize this file and point out anything legally important.,bn,file_only,law,criminal,the-penal-code-1860-1860-s499-p1;the-penal-code-1860-1860-s500,"Yes, this can be defamation. Under section 499 of the Penal Code, 1860, whoever by words intended to be read (such as a printed leaflet) makes or publishes an imputation about a person, intending to harm, or knowing or having reason to believe it will harm, that person's reputation, defames him, unless one of the exceptions applies. Calling him a thief and a cheat in a leaflet distributed in the market is such an imputation. Under section 500 the punishment for defamation is simple imprisonment for up to two years, or a fine, or both.",claude,,fo12-leaflet-photo.jpg,fo12-leaflet,photo,,,"বাজারে বিলি করা লিফলেট ও আমার প্রশ্ন
+
+লিফলেটের লেখা (ছাপানো, ১২ নভেম্বর ২০২৬ কালীগঞ্জ বাজারে বিলি করা হয়েছে):
+""সাবধান! মুদি দোকানদার মোঃ ইকবাল হোসেন একজন চোর ও প্রতারক। তার দোকান থেকে কেউ কিছু কিনবেন না।""
+
+--------------------------------------------------
+আমার লেখা (মোঃ ইকবাল হোসেন, কালীগঞ্জ, ঝিনাইদহ):
+আমি কখনো চুরি বা প্রতারণা করিনি; আমার বিরুদ্ধে কোনো মামলাও নেই। পাশের দোকানের জনাব বাবুল
+আক্তার ব্যবসায়িক শত্রুতা থেকে এই লিফলেট ছাপিয়ে বিলি করেছেন; দুজন সাক্ষী তাকে বিলি করতে দেখেছেন।
+এরপর থেকে আমার বিক্রি অর্ধেক হয়ে গেছে, লোকজন আমাকে চোর বলে ডাকে।
+
+আমার প্রশ্ন: এটা কি আইনে অপরাধ? এর শাস্তি কী?","The Penal Code, 1860 (Act No. XLV of 1860)
+Section 499
+499. Whoever by words either spoken or intended to be read, or by signs or by visible representations, makes or published any imputation concerning any person intending to harm, or knowing or having reason to believe that such imputation will harm, the reputation or such person, is said, except in the cases hereinafter excepted, to defame that person.Explanation 1.-It may amount to defamation to impute any thing to a deceased person, if the imputation would harm the reputation of that person if living, and is intended to be hurtful to the feelings of his family or other near relatives.Explanation 2.-It may amount to defamation to make an imputation concerning a company or an association or collection of persons as such.Explanation 3.-An imputation in the form of an alternative or expressed ironically, may amount to defamation.Explanation 4.-No imputation is said to harm a person's reputation, unless that imputation directly or indirectly, in the estimation of others, lowers the moral or intellectual character of his caste or of his calling, or lowers the credit of that person, or causes it to be believe that body of that person is in a loathsome state, or in a state generally considered as disgraceful.Illustrations(a) A say's – “Z is an honest man; he never stole B's watch”; intending to cause it to be believed that Z did steal B's watch. This is defamation, unless it fall within one of the exceptions.(b) A is asked who stole B's watch.
+
+The Penal Code, 1860 (Act No. XLV of 1860)
+Section 500
+500. Whoever defames another shall be punished with simple imprisonment for a term which may extend to two years, or with fine, or with both.",কাউকে মিথ্যাভাবে চোর ও প্রতারক বলে লিফলেট ছাপিয়ে বিলি করা কি অপরাধ? এর শাস্তি কী?

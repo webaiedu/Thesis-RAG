@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 10:25 (PC A).
+- **Last updated:** 30 Nov 2026, 12:55 (PC A).
 
 ---
 
@@ -23,6 +23,17 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 12:55 (PC A): temperature guard for both PCs (`benchmark/temp_guard.sh`)
+- **Why:** the user wants both PCs kept at about 70–75 °C without disturbing the runs. **Measured on PC A** under the teacher run (Parallel 4): GPU 67–76 °C at 88–95% load, ~2,420–2,470 MHz (max 3,003). `nvidia-smi` "GPU T.Limit Temp" is 14–16 °C, meaning the GPU is that far below its own slowdown point. The thermal slowdown counters (HW/SW) are 0 us, so it has never slowed for heat. The board sensors (acpitz) read 63–82 °C.
+- **What:** the GB10 has no settable power limit (`power.limit` N/A), so the only control is the GPU clock ceiling. The script lowers it one step (2400 → 2100 → 1800 → 1500 MHz floor) while the GPU is ≥ 75 °C, waiting 60 s between steps, and raises it again at ≤ 70 °C. It never stops a job, and a lower clock changes only speed, never results. It resets clocks on exit and logs one line a minute to `eval/runs/logs/temp-guard-<host>-<date>.log`. It needs root (`sudo -b bash benchmark/temp_guard.sh`), so the user starts it; whether the GB10 accepts `nvidia-smi -lgc` is logged at start. Not yet run, because sudo needs a password.
+
+### 30 Nov 2026, 12:44 (PC A): new add-on test set "file-only" (question inside the file, user types nothing)
+- **Why:** when a user uploads a file without typing, the app sends the fixed prompt `FILE_ONLY_PROMPT` ("Summarize this file and point out anything legally important.", `frontend/components/Chat.tsx:25`). None of the 76 file questions tested that path; all of them have a typed question. The user decided to add it (30 Nov).
+- **What:** `eval/file_docs_only.py` holds 12 invented documents (6 en, 6 bn) with the person's legal question written inside: resignation notice/compensation (BLA s27), cashier's criminal breach of trust (PC s405/408), second marriage without Arbitration Council permission (MFLO s6), dishonoured cheque (NI Act s138/141), proof of return submission for a trade licence (ITA 2023 s264), pre-emption (SAT Act s96), late wages (BLA s123), child arrest without handcuffs (Children Act 2013 s44/45), Hindu marriage registration optional (2012 Act s3/6), late income tax return (ITA 2023 s266/174), land dispossession (Land Offences Act 2023 s7/8), defamation leaflet (PC s499/500). Reference answers come only from those sections. `eval/make_files_only.py` builds each one as text/scan/photo, giving **36 items** in `eval/data/test_files_only.jsonl` (sha256 `278306f1bb3e…`).
+- **Nothing frozen changed:** `make_files.py`, `file_docs.py`, `test_files.jsonl` (sha256 still `1e608e56…`), runner, judge and prompts are unchanged. `files/manifest.jsonl`: the 40 old rows are byte-identical (checked with `cmp`) and 36 `fo*` rows were appended. Training data has 0 file examples (0 / 5,966), so it is not changed.
+- **Finding to report:** the fixed prompt is English, so the app answers Bangla files in English (system prompt: "same language the user writes in"), and the judge's `language_ok` uses the prompt's language. The reference answers are in English for that reason.
+- **Next:** team check of the 36 items; B0 (9 settings) + N0 (3 settings) for the 3 base models, 432 answers each (~2.5 h of answers + ~1 h of 80B judging), planned ~3 Dec while the GGUF exports run on the CPU; E1/E2/E3/N1 with the other after-runs (~+9 machine-hours).
 
 ### 30 Nov 2026, 11:18 (PC A): training made safe for day-only sessions; transformers 5 bug fixed in train.py
 - **Why:** the user cannot run the PCs overnight and stops them by hand. `train.py` saved only at epoch ends (80B: one epoch ≈ 4–7.5 h), so a stop could lose a day of training.
