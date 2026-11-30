@@ -427,7 +427,6 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 body.qmode .mode-btn { background: var(--surface); border-color: var(--line-strong); }
 body.qmode .mode-btn .i, body.qmode .mode-text b { color: var(--text); }
 body.qmode .model-pick { display: none; }
-body.qmode .phase { display: none; }      /* "(Before fine-tune)" is shown in Answer rating only */
 .qno .qsep { color: var(--text-2); }
 .qno .qarea { font-weight: 600; color: var(--text-2); }
 

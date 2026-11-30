@@ -418,9 +418,12 @@ async function save(ev) {
 function modeLabels() {
   const q = MODE === 'questions';
   document.body.classList.toggle('qmode', q);
-  // "(Before fine-tune)" belongs to the answers only: the questions are the same before and after fine-tuning
-  document.title = q ? 'AinSutro Scoring Page' : 'AinSutro Scoring Page (Before fine-tune)';
-  $('modeLbl').textContent = q ? 'Answer rating' : 'Questions rating';
+  // "Before fine-tuning" belongs to the answers only: the questions are the same before and after fine-tuning
+  const phase = q ? 'Question Rating' : 'Before fine-tuning: Answer Scoring';
+  document.title = phase + ' | AinSutro Scoring Page';
+  $('phase').textContent = phase;
+  $('phase').title = q ? 'Check each benchmark question: keep or remove' : 'These are the chatbot\'s answers before fine-tuning';
+  $('modeLbl').textContent = q ? 'Switch to Answer Rating' : 'Switch to Question Rating';
   $('modeSub').textContent = q ? 'Back to scoring the chatbot\'s answers' : 'Check if each question is good or should be removed';
   $('modeBtn').setAttribute('aria-label', q ? 'Switch to Answer rating: score the chatbot\'s answers'
                                             : 'Switch to Questions rating: check if each question is good or should be removed');

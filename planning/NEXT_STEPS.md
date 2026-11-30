@@ -1,4 +1,21 @@
-# State at 30 Nov 14:20 (PC A stopped for a shutdown) → resume
+# State at 30 Nov 16:31 (PC A stopped for the day) → resume next session
+
+Start prompt: `~/Desktop/"Tomorrows promt.txt"` (PC A). Details: `planning/THESIS_LOG_PC_A.md`, 30 Nov entries (15:13–16:31).
+
+| Item | Status |
+|---|---|
+| **Teacher targets PC A** (shard 0/2) | **2,190 / 3,464** (95.4% ok; this session 482 rows, 95.6% ok), 0 broken lines, 0 duplicates, 0 errors; stopped cleanly 16:30 (watcher first, then run by PID). **1,274 left**, resumable with the same command; ~6.2 / min → **~3 h 25 min alone**. 80B at **131072 / Parallel 4** |
+| **Teacher targets PC B** (shard 1/2) | resumed 15:07 after its shutdown at 2,511 / 3,532 (PC B checked: old lines unchanged, no duplicates); ~6.4 / min; last report 2,556 at ~15:14. See PC B's log/push for where it stopped (estimate ~3,050 at 16:30, ~480 left, ~1 h 15 min) |
+| **Split of PC A's rest** (recommended next session) | when PC B's half is complete: `make_targets.py --keys` overrides `--shard`, resume is by the `--out` file. PC A writes two key lists of its remaining keys (`finetune/work/keys-pcA-rest.txt`, `keys-pcB-extra.txt`); PC A runs `--keys keys-pcA-rest.txt --out targets-pcA.jsonl`, PC B `--keys keys-pcB-extra.txt --out finetune/work/targets-pcB-extra.jsonl`. Both together ~2 h 20 min. Check that `build_sft.py` reads the extra file (or merge it) |
+| **Temperature guard v2** | `benchmark/temp_guard.sh start\|stop\|status` (sudo) on both PCs; restart after every reboot |
+| **Add-on test sets** | before-runs ~3 Dec: exact commands and order in **`benchmark/ADDON_RUNS.md`** (Gemma on PC A first: it fills route/file caches for the 72 new questions; push them; then PC B 30B; then PC A 80B; then 80B judging) |
+| **Scoring page** | live: button **Switch to Question Rating / Switch to Answer Rating**, title label **Before fine-tuning: Answer Scoring** / **Question Rating** (30 Nov). Human status 30 Nov 15:15: 14 answers rated, 0 / 513 questions rated |
+| **Invitation PDFs** (Desktop, not in git) | 5- and 10-page updated to **513 questions** (answers unchanged); new `AinSutro_Scoring_Page_Application_with_Question_Rating.pdf` (13 pages, section 6.6 + screenshots) |
+| **Decided 30 Nov** | keep the 80B as teacher and the same 3 models (no new model); bias handled by humans + Claude as independent judges |
+| **Next** | finish targets → `build_sft.py` → training (PC A 80B QLoRA; PC B Gemma, then 30B) → exports on PC A + add-on before-runs (~3 Dec) → after-runs → judging → `eval/stats.py` |
+
+---
+# State at 30 Nov 14:20 (PC A stopped for a shutdown) → resume (superseded by 16:31 above)
 
 Start prompt: `~/Desktop/"Tomorrows promt.txt"` (PC A). Details: `planning/THESIS_LOG_PC_A.md`, 30 Nov entries.
 
@@ -8,7 +25,7 @@ Start prompt: `~/Desktop/"Tomorrows promt.txt"` (PC A). Details: `planning/THESI
 | **Teacher targets PC B** (shard 1/2) | 2,355 / 3,532 at 13:59 (95.9% ok today, 0 errors); expected end ~16:15–16:20; then push `targets-pcB.jsonl` + log, PC A checks it and adds the sha256 line |
 | **Split of PC A's rest** | optional, if PC B is idle: by key list (`--keys`), so no prompt is written twice; user decides |
 | **Temperature guard v2** | `benchmark/temp_guard.sh start\|stop\|status` (sudo) on both PCs; restart after every reboot; ≤ ~74 °C, no measurable slowdown |
-| **Add-on test sets** | `eval/data/test_files_only.jsonl` (36, question inside the file) and `eval/data/test_banglish.jsonl` (36, Banglish twins of Bangla questions); frozen sets unchanged; before-runs ~3 Dec (B0 9 settings + N0 3 settings, 864 answers per model for both) + 80B judging; after-runs with the others |
+| **Add-on test sets** | `eval/data/test_files_only.jsonl` (36, question inside the file) and `eval/data/test_banglish.jsonl` (36, Banglish twins of Bangla questions); frozen sets unchanged; before-runs ~3 Dec (B0 9 settings + N0 3 settings, 864 answers per model for both) + 80B judging (exact commands and order: `benchmark/ADDON_RUNS.md`, Gemma on PC A first because it fills the route/file caches); after-runs with the others |
 | **Scoring page** | Questions rating live with **513** (441 + C-001…036 + D-001…036; store @15); Word doc with Parts C/D (297 pages) on the Desktop |
 | **Next** | finish targets → `build_sft.py` → training (PC A 80B QLoRA; PC B Gemma, then 30B) → exports on PC A + add-on before-runs (~3 Dec) → after-runs → judging → `eval/stats.py` |
 

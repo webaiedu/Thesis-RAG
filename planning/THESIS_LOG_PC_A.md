@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 14:21 (PC A).
+- **Last updated:** 30 Nov 2026, 16:31 (PC A).
 
 ---
 
@@ -23,6 +23,42 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 16:31 (PC A): stopped for the day (user)
+- **Stopped 16:30:** watcher 86625 first (`kill`, gone at once), then run 86227 by exact PID (`kill -INT`, exited after 72 s while the 4 open requests ended; Python printed the KeyboardInterrupt traceback, as expected). No `make_targets` / watcher process left. Last log line "450/1756 ok 430 errors 0 72.8 min".
+- **`finetune/work/targets-pcA.jsonl`:** **2,190 / 3,464** rows, 2,089 ok (**95.4%**), 0 broken lines (ends with a newline), 2,190 unique keys, all with `prompt_sha`, 0 errors. This session: 482 rows, 461 ok (95.6%), ~6.2 / min. **1,274 left** (~3 h 25 min alone). Not committed (only when complete).
+- 80B left loaded (131072 / 4, idle); temperature guard still running (stops at shutdown).
+- **Decisions (user, 30 Nov):** keep the 80B as teacher and the same three models; no new model. (Discussed: students are expected to approach but not exceed the 80B in legal knowledge, possibly beat it on narrow skills such as citation and privacy; bias sources = judge self-preference, teacher bias, question-generation bias; handled by humans + Claude judging the same answers; for "Threats to validity".)
+- **Next session:** resume (same command), and once PC B's half is complete split PC A's rest by key lists (`--keys` overrides `--shard`; see NEXT_STEPS). Start prompt updated on the Desktop.
+
+### 30 Nov 2026, 16:01 (PC A): invitation PDFs: counts updated to 513; new version with Question Rating (user)
+- **Counts only (user: "add the updated question number, nothing else"; chose "513 questions, answers unchanged", both PDFs):** in `~/Documents/AinSutro-application/application-5pages.html` and `application-10pages.html`, Table 1 got two rows, File-only questions 36 (inside the file: PDF, scanned PDF, photo, 12 each) and Banglish questions 36, both with "–" answers (they have no answers until the ~3 Dec runs); Total 441 → **513**; Figure 1 "441 questions" → "513 questions". Answer counts unchanged (3,969 per model, 11,907). In the 10-page version Figure 1 was drawn at 80 % width so it stays on page 3. Still **5 and 10 pages**; the 5-page page breaks are unchanged. Old versions kept (`*_26Nov` / `*_29Nov` .html/.pdf). PDFs copied to the Desktop.
+- **New document `AinSutro_Scoring_Page_Application_with_Question_Rating.pdf`** (13 pages; source `application-question-rating.html`): the whole 10-page version plus **6.6 Question Rating** (switch button and title labels, 513 questions A/B/C/D numbering, Table 3 groups: Law Questions 401 = English 161 / Bangla 158 / Other 82; File Questions 112 = PDF 27 / scanned PDF 37 / photo 37 / Word 11; Good, keep / Remove + comment; Save and next / Skip / Back; how to judge file-only C and Banglish D; My rated questions) with the user's 4 screenshots (`~/Desktop/Questionss`, copied to `figures/qrate-*.png`) as Figures 8–10; thesis-group table renumbered Table 4; Figure 2 caption names the new label. Rendered with headless Chromium (`--print-to-pdf`). Contains the page link, so not in git.
+
+### 30 Nov 2026, 15:34 (PC A): Scoring Page: clearer switch button and title label (user); 100-row check; new time estimate
+- **User request:** the wide button now says **"Switch to Question Rating"** (in Answer rating) / **"Switch to Answer Rating"** (in Question rating); the label next to the title says **"Before fine-tuning: Answer Scoring"** (was "(Before fine-tune)") and, in Question rating, **"Question Rating"** (it was hidden there before). The browser tab title follows the label. Files: `eval/human_app/site/public/index.html` (2 labels, `<title>`, guide EN + BN), `app.js` (`modeLabels()`), `app.css` (the qmode hide rule removed); `eval/HUMAN_GUIDE.md` updated. Header checked in headless Chromium at 360 and 1,280 px in both modes (fits, no overflow). `build.py` + `firebase deploy --only hosting`; the live page serves the new labels (checked with curl). No store change.
+- **100-row check (15:31):** 95 / 101 new rows ok (**94.1%**); file 1,809 rows, 0 broken, 1,809 unique keys, 95.2% ok overall.
+- **Rate is lower than this morning:** ~5.4 / min now (100 rows in 19.3 min; 113 in 21 min) vs ~7.5 / min this morning (1,700 in 228 min). Not the guard: GPU 68–73 C at ~2,360 MHz, ceiling 2,400 MHz, no step-down. At 15:33: 1,821 / 3,464, **~1,640 left ≈ 5 h alone** (the run's own estimate: ~319 min). PC B (user's report): ~6.4 / min, 1,021 left at 15:07, ends ~17:45 if left running.
+- **If both stop at ~16:25:** PC A ~2,100 (≈1,365 left, ~4 h 10 min alone), PC B ~3,010 (≈520 left, ~1 h 20 min). Next session with a key split (PC B takes part of PC A's rest after its own half): ~1,885 left at ~11.8 / min together ≈ **2 h 40 min** for both.
+
+### 30 Nov 2026, 15:17 (PC A): PC B resumed its half (reported by the user)
+- PC B restarted shard 1/2 at ~15:07 after its shutdown. PC B's check: first line "1021 targets to write (2511 done)" (2,511 + 1,021 = 3,532); the first 2,511 lines keep the sha256 from the 14:17 stop (67ae47f2…c4b8c, append-only); 2,556 rows = 2,556 unique keys (no duplicates); 41 / 45 new rows ok (91%; small sample, its earlier rate was 94.7%). Rate ~45 per 7 min, the same as before the stop. If it keeps running, PC B finishes around 17:20–17:30.
+- PC A at 15:17: 1,734 / 3,464 (26 new since 15:12); GPU 68 C at 2,359 MHz, guard running.
+
+### 30 Nov 2026, 15:15 (PC A): human scoring status (no change)
+- `python3 eval/human.py pull`: 15 rows / 15 ratings pulled; `ratings.jsonl` unchanged in git (no new ratings). `status`: **14 ratings on 14 answers** (gemma 12, qwen3-30b 2, 80B 0; of 3,969 each); 0 answers rated by 2+ people.
+- **Questions rating: 0 of 513 rated** (0 choices). No expert removals yet, so `finetune/clean_train.py --check` is not needed.
+
+### 30 Nov 2026, 15:14 (PC A): add-on before-run commands prepared (not run)
+- New runbook **`benchmark/ADDON_RUNS.md`** (linked from `planning/NEXT_STEPS.md`): exact `npm run eval` commands for B0 (9 settings) and N0 (3 settings, `--mode general --tech auto`) on `test_files_only.jsonl` and `test_banglish.jsonl` per model (out folders `runs/B0|N0/<model>-fileonly|-banglish`), then `score.py judge ... --test <set>` + `report` with the 80B. Flags copied from the earlier run configs (`run-config.json`).
+- **Finding: order matters.** Every earlier run used Gemma as the router (`LMSTUDIO_CHAT_MODEL=google/gemma-4-e4b`, `ROUTER_LMSTUDIO_MODEL` empty in all B0 configs), and PC B only reads `route-cache.jsonl` / `file-cache.jsonl`. The 36 Banglish questions are not in the route cache, and the 36 file-only files are not in the file cache. So PC A runs Gemma first (fills both caches), pushes them, and only then does PC B run the 30B. Both PCs then use identical router decisions and file text.
+- Checked: all 36 file-only items have their file in `eval/data/files`; the Banglish set has no files.
+
+### 30 Nov 2026, 15:13 (PC A): resumed after the shutdown: teacher run shard 0/2 restarted
+- **PC rebooted** (~14:58). After the reboot, no model was loaded and the temperature guard was not running. Loaded `qwen3-next-80b-a3b-instruct` with `lms load ... -c 131072 --parallel 4 --gpu max` (loaded in 7.8 s; `lms ps`: CONTEXT 131072, PARALLEL 4). The user started the guard with sudo at 15:11:03 ("start v2: TOP=2400 HIGH=74 LOW=70 ... can_cap=1", GPU 39 C).
+- **`git pull`:** up to date (blocked at first only by the build file `frontend/tsconfig.tsbuildinfo`; pulled with `--autostash`). **PC B had not finished:** its last commit (713e58f, 14:17) says it was also stopped for a shutdown at **2,511 / 3,532** (94.7% ok, 0 errors, 1,021 left, resumable; unfinished file not pushed). So there is nothing to check yet for `targets-pcB.jsonl` / `transfer-sha256.txt`.
+- **Run resumed 15:12** (same command, `--shard 0/2 --workers 4`), **PID 86227**, log `eval/runs/logs/targets-pcA-30novb.log`; first line "1756 targets to write (1708 done)". Watcher copy `eval/runs/logs/targets-watch-pcA-30novb.sh` (log `targets-watch-pcA-30novb.log`), **PID 86625**, started 15:12:08 and reports context 131072.
+- **Plan today:** the user has until about 16:25. At ~8/min that is about 550–600 more rows (about 2,300 / 3,464); the rest (~1,150, ~2 h 20 min) is for the next session. When stopping: watcher 86625 first, then run 86227 by exact PID.
 
 ### 30 Nov 2026, 14:21 (PC A): CHECKPOINT: PC A stopped for a shutdown (user)
 - **Teacher run stopped at 14:19** on the user's instruction (the PC shuts down for a while). The watcher was stopped first, then the run by its PID (128224), which exited in 2 s. My first stop command used a `pgrep` pattern that also matched its own shell and killed it; the watcher and my end-of-run waiter stopped, and the run was then stopped by its exact PID. Lesson, written into the start prompt: stop by exact PID only.
