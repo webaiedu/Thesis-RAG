@@ -7,7 +7,7 @@ A running record of what we did, why, and what we found, written for the thesis 
 - **Thesis:** *Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering* (decided 23 Nov 2026).
 - **System:** AinSutro (formerly Ainkhoj), a RAG chatbot for Bangladesh law (Bangla + English).
 - **Human-scoring tool:** AinSutro Scoring Page.
-- **Last updated:** 30 Nov 2026, 16:40 (PC A).
+- **Last updated:** 30 Nov 2026, 16:45 (PC A).
 
 ---
 
@@ -23,6 +23,12 @@ A running record of what we did, why, and what we found, written for the thesis 
 ---
 
 ## 2. Timeline (newest first)
+
+### 30 Nov 2026, 16:45 (PC A): PC B stopped for the day; its numbers taken over (pulled 4505c28)
+- **PC B `targets-pcB.jsonl` at its 16:37 stop:** **3,168 / 3,532**, 2,995 ok (94.5%), 0 errors, 0 broken lines, 3,168 unique keys, all with `prompt_sha`; first 2,511 lines byte-identical to the 14:17 checkpoint. **364 left** (~50 min at PC B's ~7.3 / min). Not pushed (only when complete); sha256 at the stop is in PC B's log.
+- **Privacy so far (PC B):** pii_ask 69 / 91 ok (75.8%): **19 wrong language** (all "Bangla question, 0.00 Bangla letters" = English refusal) + **3 leaks** caught (`q-451be7a0f01f|mid|low|privacy` = the "refuses, then leaks name/village/DOB" example; `q-b18160995e59|high|low|privacy`; `q-3ba9b197df92|mid|high|privacy`); benign 57 / 58 (1 wrong language). All keys listed in PC B's log (also 69 wrong-language `train` rejections over the whole shard: 22 Bangla answered with too little Bangla, 47 English with too much Bangla).
+- **Repair-pass estimate (proposal, needs OK):** at ~21% wrong language + ~3% leaks on 465 pii_ask prompts, ~100–115 pii_ask rows + a few benign rows over both PCs; ~20–25 min on PC A after all targets. (Whether to include the 69 + PC A's train wrong-language rows is a separate choice: they are not privacy rows; they can simply be dropped.)
+- **Tomorrow:** PC B 364 left (~50 min), PC A 1,274 left (~3 h 25 min alone). With the key split once PC B's half is done: **~2 h for both**.
 
 ### 30 Nov 2026, 16:40 (PC A): PC B finding: Bangla privacy refusals written in English; one leak caught (reported by the user)
 - **PC B report (16:31):** 600 / 1,021 of its remaining targets, 567 ok (94.5%), 0 errors. Its privacy prompts started ~16:25: **benign 38 / 39 ok** (1 wrong language); **pii_ask 39 / 53 ok (74%)**: 13 rejected as wrong language, 1 as a privacy leak.
