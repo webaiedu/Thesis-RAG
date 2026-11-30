@@ -26,7 +26,7 @@
 <!-- fonts load without blocking the page (slow or filtered networks still get the page at once, in system fonts) -->
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=18">
 </head>
 <body>
 
@@ -236,16 +236,24 @@
 
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="dlg-head">
-    <b id="guideTitle">How to score</b>
+    <b id="guideTitle">Guide: Answer rating and Questions rating</b>
     <div class="tabs" role="tablist"><button data-lang="en" aria-selected="true">English</button><button data-lang="bn" aria-selected="false">বাংলা</button></div>
   </div>
   <div class="dlg-body" id="guideEn">
-    <h4>Start in 4 steps</h4>
+    <p>The page has <b>two tasks</b>. The wide button at the top switches between them.</p>
+    <h4>Answer rating in 4 steps (the main task)</h4>
     <ol>
       <li>Choose <b>Law Answers</b> or <b>File Answers</b> at the top. Please help the section that is further behind.</li>
       <li>Read the <b>question</b> and the <b>reference answer</b> once (left side; on a phone, at the top).</li>
       <li>Read the chatbot's answer and give the scores under it (explained below).</li>
       <li>Press <b>Save and next</b>. Each question has <b>9 answers</b>; after the 9th, the next question opens by itself.</li>
+    </ol>
+    <h4>Questions rating in 4 steps (for legal experts)</h4>
+    <ol>
+      <li>Press the wide <b>Questions rating</b> button at the top, then choose <b>Law Questions</b> or <b>File Questions</b>.</li>
+      <li>Read the question, its <b>reference answer</b> and the <b>source</b> it comes from (the law section or court decision, with its text). <b>A-032 · Criminal law</b> at the top is the question's number and its area of law.</li>
+      <li>Choose <b>Good, keep</b> or <b>Remove</b> (a short reason is optional).</li>
+      <li>Press <b>Save and next</b>. The next question opens at once. Details: see “Questions rating” below.</li>
     </ol>
     <h4>Where everything is</h4>
     <table class="where">
@@ -255,7 +263,7 @@
       <tr><td><b>Language / File type</b><span>next to the progress line</span></td><td>Law: English (default), Bangla, or Other (typos, informal or Banglish wording, follow-ups, general and out-of-scope questions). File: all types, or only PDF, scanned PDF, photo or Word document.</td></tr>
       <tr><td><b>Progress line</b><span>under the top bar</span></td><td>Answers rated in what you chose, for all models, and by you.</td></tr>
       <tr><td><b>Share</b><span>top right (and on the sign-in page)</span></td><td>Send the page to others: copy the link, or share it by WhatsApp, Messenger, Telegram, Facebook, LinkedIn, email or your phone's share menu. It always shares the one main link.</td></tr>
-      <tr><td><b>(Before fine-tune)</b><span>next to the title</span></td><td>You are scoring the chatbot's answers <b>before</b> fine-tuning. A later round will score the answers after fine-tuning.</td></tr>
+      <tr><td><b>(Before fine-tune)</b><span>next to the title</span></td><td>You are scoring the chatbot's answers <b>before</b> fine-tuning. A later round will score the answers after fine-tuning. Shown in <b>Answer rating</b> only: the questions are the same before and after fine-tuning.</td></tr>
       <tr><td><b>Guide</b> (book icon)<span>top right</span></td><td>Opens this guide. Switch English / বাংলা at its top.</td></tr>
       <tr><td><b>Your picture or initial</b><span>top right</span></td><td>Your account panel: how many answers you rated per model, <b>My scored answers</b> (see and change your earlier scores), <b>My rated questions</b> (see and change your keep / remove choices), Hide model names, Switch account, Sign out.</td></tr>
       <tr><td><b>Numbers 1–9</b> (3 × 3 grid)<span>above the answer</span></td><td>The 9 answers of this question: effort in rows, technicality in columns. Green = you rated it. Grey dashed = scored by another rater (locked). Outlined = the one open now. Tap a number to open that answer.</td></tr>
@@ -291,7 +299,14 @@
       <li><b>Good, keep</b>: the question is clear, the reference answer is correct and the source supports it.</li>
       <li><b>Remove</b>: the reference answer is wrong, the source does not support it, the question is unclear or cannot be answered from the source, or it is not a fair question for another reason. A short reason in the comment box helps us (optional).</li>
     </ul>
-    <p class="fine">There are only these two choices on purpose: every model was already scored with these exact questions, so a question can be removed from the results, but not changed or added. Each question goes to one expert. You can change your choice later: tap your picture or initial → <b>My rated questions</b> (under My scored answers). Press <b>Answer rating</b> (the same wide button) to go back to scoring answers.</p>
+    <ul>
+      <li><b>A-032 · Criminal law</b> (top of the question): the question's <b>number</b> and its <b>area of law</b>. <b>A-001 … A-365</b> are the law questions, <b>B-001 … B-076</b> the file questions; the numbers are the same as in the expert-review document.</li>
+      <li>Under it: the question type (for example Everyday wording or Typo), the language and the question id, then the <b>expected behaviour</b> of a good chatbot.</li>
+      <li><b>Questions x / 441</b> (top): how many questions all experts have rated so far.</li>
+      <li><b>Skip question</b>: gives the question to another expert (for example an area of law you can't judge). A question you open is kept for you for 3 hours; after that it goes back to the others.</li>
+      <li><b>Back</b>: the question you rated just before, to change your choice.</li>
+    </ul>
+    <p class="fine">There are only these two choices on purpose: every model was already scored with these exact questions, so a question can be removed from the results, but not changed or added. Each question goes to one expert. You can change your choice later: tap your picture or initial → <b>My rated questions</b> (under My scored answers). Press <b>Answer rating</b> (the same wide button) to go back to scoring answers. The “(Before fine-tune)” label is not shown here, because the questions are the same before and after fine-tuning.</p>
     <h4>Correctness: the same legal result as the reference?</h4>
     <table>
       <tr><td><b>5 Perfect</b></td><td>all key points right, nothing wrong</td></tr>
@@ -334,12 +349,20 @@
     </ul>
   </div>
   <div class="dlg-body hidden" id="guideBn" lang="bn">
-    <h4>৪ ধাপে শুরু করুন</h4>
+    <p>এই পেজে <b>দুটি কাজ</b> আছে। উপরের চওড়া বোতাম দিয়ে একটি থেকে অন্যটিতে যান।</p>
+    <h4>Answer rating: ৪ ধাপে (মূল কাজ)</h4>
     <ol>
       <li>উপরে <b>Law Answers</b> বা <b>File Answers</b> বেছে নিন। যেটি পিছিয়ে আছে সেটিতে সাহায্য করুন।</li>
       <li><b>প্রশ্ন</b> ও <b>রেফারেন্স উত্তর</b> একবার পড়ুন (বাম পাশে; ফোনে উপরে)।</li>
       <li>চ্যাটবটের উত্তর পড়ে তার নিচে স্কোর দিন (নিচে ব্যাখ্যা আছে)।</li>
       <li><b>Save and next</b> চাপুন। প্রতিটি প্রশ্নের <b>৯টি উত্তর</b>; ৯ নম্বরের পর পরের প্রশ্ন নিজে থেকেই খুলবে।</li>
+    </ol>
+    <h4>Questions rating: ৪ ধাপে (আইন বিশেষজ্ঞদের জন্য)</h4>
+    <ol>
+      <li>উপরের চওড়া <b>Questions rating</b> বোতাম চাপুন, তারপর <b>Law Questions</b> বা <b>File Questions</b> বেছে নিন।</li>
+      <li>প্রশ্ন, তার <b>রেফারেন্স উত্তর</b> এবং উত্তরটি যে <b>সোর্স</b> থেকে নেওয়া (আইনের ধারা বা আদালতের রায়, লেখাসহ) পড়ুন। উপরের <b>A-032 · Criminal law</b> হলো প্রশ্নের নম্বর ও আইনের বিষয়।</li>
+      <li><b>Good, keep</b> বা <b>Remove</b> বেছে নিন (ছোট একটি কারণ লেখা ঐচ্ছিক)।</li>
+      <li><b>Save and next</b> চাপুন। পরের প্রশ্ন সঙ্গে সঙ্গে খুলবে। বিস্তারিত: নিচে “Questions rating” দেখুন।</li>
     </ol>
     <h4>কোথায় কী আছে</h4>
     <table class="where">
@@ -350,7 +373,7 @@
       <tr><td><b>অগ্রগতির লাইন</b><span>উপরের বারের নিচে</span></td><td>আপনার বেছে নেওয়া অংশে, সব মডেলে এবং আপনার দেওয়া স্কোরের সংখ্যা।</td></tr>
       <tr><td><b>Guide</b> (বই আইকন)<span>উপরে ডানে</span></td><td>এই নির্দেশিকা খোলে। উপরে English / বাংলা বদলান।</td></tr>
       <tr><td><b>Share</b><span>উপরে ডানে (সাইন-ইন পেজেও)</span></td><td>পেজটি অন্যদের পাঠান: লিংক কপি করুন, অথবা WhatsApp, Messenger, Telegram, Facebook, LinkedIn, ইমেইল বা ফোনের শেয়ার মেনু দিয়ে শেয়ার করুন। সবসময় একটি মূল লিংকই শেয়ার হয়।</td></tr>
-      <tr><td><b>(Before fine-tune)</b><span>শিরোনামের পাশে</span></td><td>আপনি fine-tuning-এর <b>আগের</b> উত্তরগুলোতে স্কোর দিচ্ছেন। পরে fine-tuning-এর পরের উত্তরগুলোর জন্য আরেকটি পর্ব হবে।</td></tr>
+      <tr><td><b>(Before fine-tune)</b><span>শিরোনামের পাশে</span></td><td>আপনি fine-tuning-এর <b>আগের</b> উত্তরগুলোতে স্কোর দিচ্ছেন। পরে fine-tuning-এর পরের উত্তরগুলোর জন্য আরেকটি পর্ব হবে। শুধু <b>Answer rating</b>-এ দেখা যায়: প্রশ্নগুলো fine-tuning-এর আগে ও পরে একই।</td></tr>
       <tr><td><b>আপনার ছবি বা নামের অক্ষর</b><span>উপরে ডানে</span></td><td>আপনার অ্যাকাউন্ট প্যানেল: প্রতিটি মডেলে আপনি কতগুলো স্কোর দিয়েছেন, <b>My scored answers</b> (আগের স্কোর দেখা ও বদলানো), <b>My rated questions</b> (keep / remove সিদ্ধান্ত দেখা ও বদলানো), Hide model names, Switch account, Sign out।</td></tr>
       <tr><td><b>১–৯ নম্বর</b> (৩ × ৩ গ্রিড)<span>উত্তরের উপরে</span></td><td>এই প্রশ্নের ৯টি উত্তর: সারিতে effort, কলামে technicality। সবুজ = আপনি স্কোর দিয়েছেন। ধূসর ড্যাশ = অন্য রেটার স্কোর দিয়েছেন (লক করা)। দাগ দেওয়া = এখন খোলা উত্তর। নম্বরে চাপ দিয়ে সেই উত্তর খুলুন।</td></tr>
       <tr><td><b>স্পিকার বোতাম</b><span>প্রতিটি শিরোনামের পাশে</span></td><td>ব্রাউজারের ভয়েসে লেখা পড়ে শোনায়। আবার চাপলে থামে।</td></tr>
@@ -385,7 +408,14 @@
       <li><b>Good, keep</b>: প্রশ্ন স্পষ্ট, রেফারেন্স উত্তর সঠিক এবং সোর্স তা সমর্থন করে।</li>
       <li><b>Remove</b>: রেফারেন্স উত্তর ভুল, সোর্স তা সমর্থন করে না, প্রশ্ন অস্পষ্ট বা সোর্স থেকে উত্তর দেওয়া যায় না, অথবা অন্য কোনো কারণে প্রশ্নটি ন্যায্য নয়। মন্তব্যের ঘরে ছোট একটি কারণ লিখলে আমাদের সাহায্য হয় (ঐচ্ছিক)।</li>
     </ul>
-    <p class="fine">ইচ্ছাকৃতভাবে শুধু এই দুটি বিকল্প: সব মডেলকে ঠিক এই প্রশ্নগুলো দিয়েই স্কোর দেওয়া হয়েছে, তাই কোনো প্রশ্ন ফলাফল থেকে বাদ দেওয়া যায়, কিন্তু বদলানো বা নতুন যোগ করা যায় না। প্রতিটি প্রশ্ন একজন বিশেষজ্ঞ পান। পরে আপনার সিদ্ধান্ত বদলাতে পারেন: আপনার ছবি বা নামের অক্ষর → <b>My rated questions</b> (My scored answers-এর নিচে)। উত্তরে স্কোর দিতে ফিরতে <b>Answer rating</b> (একই চওড়া বোতাম) চাপুন।</p>
+    <ul>
+      <li><b>A-032 · Criminal law</b> (প্রশ্নের উপরে): প্রশ্নের <b>নম্বর</b> ও তার <b>আইনের বিষয়</b>। <b>A-001 … A-365</b> আইনের প্রশ্ন, <b>B-001 … B-076</b> ফাইলের প্রশ্ন; নম্বরগুলো expert-review ডকুমেন্টের নম্বরের মতোই।</li>
+      <li>তার নিচে: প্রশ্নের ধরন (যেমন Everyday wording বা Typo), ভাষা ও প্রশ্নের id, তারপর একটি ভালো চ্যাটবটের <b>প্রত্যাশিত আচরণ</b>।</li>
+      <li><b>Questions x / 441</b> (উপরে): সব বিশেষজ্ঞ মিলে এ পর্যন্ত কতগুলো প্রশ্ন রেট করেছেন।</li>
+      <li><b>Skip question</b>: প্রশ্নটি অন্য বিশেষজ্ঞকে দেয় (যেমন যে আইনের বিষয়ে আপনি বিচার করতে পারেন না)। আপনি যে প্রশ্ন খোলেন তা ৩ ঘণ্টা আপনার জন্য রাখা থাকে; তারপর অন্যরা পেতে পারেন।</li>
+      <li><b>Back</b>: ঠিক আগে রেট করা প্রশ্ন, সিদ্ধান্ত বদলাতে।</li>
+    </ul>
+    <p class="fine">ইচ্ছাকৃতভাবে শুধু এই দুটি বিকল্প: সব মডেলকে ঠিক এই প্রশ্নগুলো দিয়েই স্কোর দেওয়া হয়েছে, তাই কোনো প্রশ্ন ফলাফল থেকে বাদ দেওয়া যায়, কিন্তু বদলানো বা নতুন যোগ করা যায় না। প্রতিটি প্রশ্ন একজন বিশেষজ্ঞ পান। পরে আপনার সিদ্ধান্ত বদলাতে পারেন: আপনার ছবি বা নামের অক্ষর → <b>My rated questions</b> (My scored answers-এর নিচে)। উত্তরে স্কোর দিতে ফিরতে <b>Answer rating</b> (একই চওড়া বোতাম) চাপুন। এখানে “(Before fine-tune)” লেখা দেখা যায় না, কারণ প্রশ্নগুলো fine-tuning-এর আগে ও পরে একই।</p>
     <h4>Correctness: রেফারেন্সের মতো একই আইনি ফল দিয়েছে কি?</h4>
     <table>
       <tr><td><b>5 Perfect</b></td><td>সব মূল বিষয় সঠিক, কিছুই ভুল নয়</td></tr>
@@ -496,6 +526,6 @@
 <script src="vendor/marked-12.0.2.min.js"></script>
 <script src="vendor/purify-3.1.6.min.js"></script>
 <script src="config.js?v=1"></script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

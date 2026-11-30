@@ -427,11 +427,14 @@ dialog::backdrop { background: rgba(0, 0, 0, .4); }
 body.qmode .mode-btn { background: var(--surface); border-color: var(--line-strong); }
 body.qmode .mode-btn .i, body.qmode .mode-text b { color: var(--text); }
 body.qmode .model-pick { display: none; }
+body.qmode .phase { display: none; }      /* "(Before fine-tune)" is shown in Answer rating only */
+.qno .qsep { color: var(--text-2); }
+.qno .qarea { font-weight: 600; color: var(--text-2); }
 
 /* the question check, on the right (under the question on phones) */
 .qhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .qno { font-size: 14px; color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
-.qno b { font: 600 16px/24px var(--mono); color: var(--text); margin-right: 8px; }
+.qno b { font: 600 16px/24px var(--mono); color: var(--text); }
 .qpaper .meta-row { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
 .qexpect { padding: 10px 14px; border-radius: 10px; background: var(--raised); font-size: 14px; color: var(--text-2); }
 .qexpect b { color: var(--text); font-weight: 500; }

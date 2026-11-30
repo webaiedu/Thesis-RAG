@@ -418,6 +418,8 @@ async function save(ev) {
 function modeLabels() {
   const q = MODE === 'questions';
   document.body.classList.toggle('qmode', q);
+  // "(Before fine-tune)" belongs to the answers only: the questions are the same before and after fine-tuning
+  document.title = q ? 'AinSutro Scoring Page' : 'AinSutro Scoring Page (Before fine-tune)';
   $('modeLbl').textContent = q ? 'Answer rating' : 'Questions rating';
   $('modeSub').textContent = q ? 'Back to scoring the chatbot\'s answers' : 'Check if each question is good or should be removed';
   $('modeBtn').setAttribute('aria-label', q ? 'Switch to Answer rating: score the chatbot\'s answers'
@@ -494,7 +496,10 @@ async function qNext(promise) {
 
 function qRender() {
   const lang = B.question.lang === 'bn' ? 'Bangla' : 'English';
-  $('qNo').innerHTML = `<b>${esc(B.no)}</b>${esc(B.area)}`;
+  // "A-032 · Criminal law": the question's number (A = law, B = file questions; the same numbers as the
+  // expert-review document) and its area of law
+  $('qNo').innerHTML = `<b title="Question number (the same as in the expert-review document)">${esc(B.no)}</b>` +
+    (B.area ? ` <span class="qsep" aria-hidden="true">·</span> <span class="qarea" title="Area of law">${esc(B.area)}</span>` : '');
   $('qInfo').innerHTML = [['', B.type_label], ['', lang], ['id ', B.qid]].filter(m => m[1])
     .map(([k, v]) => `<span>${esc(k)}<b>${esc(v)}</b></span>`).join('');
   $('qExpect').innerHTML = `Expected behaviour of a good chatbot: <b>${esc(B.expected)}</b>`;

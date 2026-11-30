@@ -24,6 +24,13 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 30 Nov 2026, 10:49 (PC A): Scoring Page: question header, "(Before fine-tune)" only in Answer rating, guide covers Questions rating
+- User asked what "A-032Criminal law" means: the question's number (as in the expert-review document) and its area of law, shown without a separator (in copied text no space at all). Now `A-032 · Criminal law` with real spaces and tooltips (`app.js` v20, `app.css` v18).
+- "(Before fine-tune)" (header label and browser tab title) is now shown in **Answer rating only**; hidden in Questions rating (the questions do not change with fine-tuning).
+- In-page guide (English + Bangla): title "Guide: Answer rating and Questions rating"; starts with "The page has two tasks" and two 4-step lists (Answer rating, Questions rating); the Questions rating section explains the header (A/B numbers, area), question type / language / id, the Questions x / 441 counter, Skip (3 h hold), Back; the "(Before fine-tune)" row says it is shown in Answer rating only. `eval/HUMAN_GUIDE.md` updated.
+- Tested before deploying (local copy) and after (`build.py` + `firebase deploy`): Chromium + Firefox at 360–1,920 px, sign-in and store stubbed in the browser: **200 / 200** (the 16 earlier checks + number/area separated, no label in Questions rating, label back in Answer rating, guide steps in both languages); hosted files byte-identical to the build; store unchanged (0 question ratings, 15 answer rating rows).
+- Correction to 10:55: PC B does not edit `finetune/transfer-sha256.txt` (shared file); PC B reports its sha256 in its log and PC A adds the line after checking.
+
 ### 30 Nov 2026, 10:55 (PC A): transfer files between the PCs go through git (user's decision)
 - User: push every transfer file that fits in git so PC B can access it. `finetune/.gitignore` now ignores `work/*` except `targets-pcA.jsonl`, `targets-pcA-fix.jsonl`, `targets-pcB.jsonl`, `sft-train.jsonl.gz`, `sft-dev.jsonl.gz` (prompts, test targets and the context-262,144 targets stay local). New `finetune/transfer-sha256.txt`: sha256 + rows of every transferred file; the receiving PC runs `sha256sum -c` on it.
 - Committed now: `targets-pcA-fix.jsonl` (6 rows, sha256 a568e21c…). Later: `targets-pcA.jsonl` when PC A's run ends (~21:00–21:30), PC B commits `targets-pcB.jsonl` and adds its line to `transfer-sha256.txt` when its run ends (~17:30), SFT files gzipped after `build_sft.py`.
