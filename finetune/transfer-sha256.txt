@@ -4,5 +4,5 @@ a568e21c8b4387de90c7976529c28e65c206edae81cd340a662588f3d0b32cb3  6  finetune/wo
 5ebaaeaba760979beda23f8a40bc51d25783bc57141a1999424c7149dcfe7c00  2946  finetune/work/targets-pcA.jsonl
 2db5267f5a0995dd5f2e4aef7a8e41ba5b0384e9da6d4e6f7d5781889a1de212  518  finetune/work/targets-pcB-extra.jsonl
 25055f2e3180e659a6cf2d23a3e3cce6bc749986f850507352fba4fe93419ae6  144  finetune/work/targets-privacy-fix.jsonl
-c47bfc8dac2ed160ebb01469cc13fd9cffb5811a991b9a06d80f7692490898ab  6391  finetune/work/sft-train.jsonl.gz
-b0cdc4899e21a095458169e9d3b990b41af5e5a2903f11e7f23c1b2baf3fde96  285  finetune/work/sft-dev.jsonl.gz
+24bda4d35aa34a5fa9acf96732f9b3e0535ef302aa48bded84e3876c27e5be61  6370  finetune/work/sft-train.jsonl.gz
+b042856d73cbf4d12c335fd0b75303b4e78f30f1f6571b18cec4a584c9c28e5d  283  finetune/work/sft-dev.jsonl.gz

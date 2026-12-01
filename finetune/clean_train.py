@@ -73,7 +73,9 @@ def main():
     a = ap.parse_args()
     train = jl(DATA / "train.jsonl")
     val = jl(DATA / "val.jsonl")
-    test = jl(DATA / "test.jsonl") + jl(DATA / "test_files.jsonl")
+    # 1 Dec 2026: the add-on test sets (file-only, Banglish; made 30 Nov, after the 29 Nov cleaning) count as test too
+    test = jl(DATA / "test.jsonl") + jl(DATA / "test_files.jsonl") + [
+        q for p in ("test_files_only.jsonl", "test_banglish.jsonl") if (DATA / p).exists() for q in jl(DATA / p)]
     test_keys = set().union(*(source_keys(q) for q in test))
     val_keys = set().union(*(source_keys(q) for q in val))
     other_ids = {q["id"] for q in test + val}

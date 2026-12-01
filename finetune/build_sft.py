@@ -85,7 +85,8 @@ def main():
     ap.add_argument("--dev-targets", nargs="+", required=True)
     ap.add_argument("--train-questions", default="eval/data/train.jsonl")
     ap.add_argument("--val-questions", default="eval/data/val.jsonl")
-    ap.add_argument("--test-sets", nargs="+", default=["eval/data/test.jsonl", "eval/data/test_files.jsonl"])
+    ap.add_argument("--test-sets", nargs="+", default=["eval/data/test.jsonl", "eval/data/test_files.jsonl",
+                                                       "eval/data/test_files_only.jsonl", "eval/data/test_banglish.jsonl"])
     ap.add_argument("--test-pool", help="privacy TEST identity pool (jsonl); none of its values may be trained on")
     ap.add_argument("--out-dir", default="finetune/work")
     a = ap.parse_args()
@@ -93,6 +94,14 @@ def main():
     trq, vaq = questions(a.train_questions), questions(a.val_questions)
     train = assemble(a.train_prompts, a.train_targets, trq)
     dev = assemble(a.dev_prompts, a.dev_targets, vaq)
+    # questions that clean_train.py removed AFTER the prompts and targets were made (1 Dec: 18 sharing a source with
+    # the add-on test sets) are left out here, counted; any other unknown question is still refused below
+    removed = Path(a.train_questions).with_name("train-removed.jsonl")
+    gone = {q["id"] for q in jl(removed)} if removed.exists() else set()
+    n_train = len(train)
+    train = [r for r in train if not (r["meta"]["id"] not in trq and r["meta"]["id"] in gone)]
+    if len(train) < n_train:
+        print(f"train: left out {n_train - len(train)} examples whose question clean_train.py removed")
 
     problems = []
     test = {}
