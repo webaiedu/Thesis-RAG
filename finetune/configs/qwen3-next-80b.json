@@ -4,5 +4,6 @@
   "base_revision": "Qwen/Qwen3-Next-80B-A3B-Instruct@9c7f2fbe84465e40164a94cc16cd30b6999b0cc7",
   "out": "finetune/out/qwen3-next-80b-a3b-ft",
   "load_4bit": true,
-  "_note": "163 GB in bf16 does not fit the 128 GB Spark: 4-bit NF4 base (QLoRA). Every other setting is the shared default in train.py."
+  "_note": "163 GB in bf16 does not fit the 128 GB Spark: 4-bit NF4 base (QLoRA). Every other setting is the shared default in train.py. 1 Dec: transformers 5.x stores the routed experts as fused 3-D tensors that bitsandbytes cannot quantize; split_experts=true loads them as separate Linear layers (finetune/split_experts.py, same math).",
+  "split_experts": true
 }

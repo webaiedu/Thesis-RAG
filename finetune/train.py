@@ -42,7 +42,7 @@ DEFAULTS = {
     "lora_r": 16, "lora_alpha": 32, "lora_dropout": 0.05,
     "learning_rate": 1e-4, "epochs": 2, "warmup_ratio": 0.03, "scheduler": "cosine", "weight_decay": 0.0,
     "batch_size": 1, "grad_accum": 16, "max_len": 16384, "eval_steps": 100, "seed": 42, "save_steps": 20,
-    "load_4bit": False, "gradient_checkpointing": True,
+    "load_4bit": False, "gradient_checkpointing": True, "split_experts": False,
     "train": "finetune/work/sft-train.jsonl", "dev": "finetune/work/sft-dev.jsonl",
 }
 SKIP = re.compile(r"(vision|visual|audio|image|multi_modal|mm_|embed|lm_head|\.experts\.|\.router\b|mlp\.gate$|\.gate$)")
@@ -61,12 +61,19 @@ def load_model(cfg, device_map="auto"):
         kw["quantization_config"] = BitsAndBytesConfig(
             load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
             bnb_4bit_compute_dtype=torch.bfloat16)
+    if cfg.get("split_experts"):   # 80B only: experts as separate Linear layers so 4-bit can quantize them
+        import split_experts
+        split_experts.apply()
     try:
         return AutoModelForCausalLM.from_pretrained(cfg["base"], **kw)
-    except (ValueError, KeyError):
+    except (ValueError, KeyError) as first:
         # multimodal checkpoints (Gemma 4) may only map to the image-text class; train its text decoder
         from transformers import AutoModelForImageTextToText
-        return AutoModelForImageTextToText.from_pretrained(cfg["base"], **kw)
+        try:
+            return AutoModelForImageTextToText.from_pretrained(cfg["base"], **kw)
+        except (ValueError, KeyError) as second:
+            # show the causal-LM error too (1 Dec: the 80B's real error was hidden behind this fallback)
+            raise first from second
 
 
 def lora_targets(model):
@@ -83,6 +90,9 @@ def inspect(cfg):
     from accelerate import init_empty_weights
     from transformers import AutoConfig, AutoModelForCausalLM
     conf = AutoConfig.from_pretrained(cfg["base"])
+    if cfg.get("split_experts"):
+        import split_experts
+        split_experts.apply()
     with init_empty_weights():
         try:
             model = AutoModelForCausalLM.from_config(conf)
