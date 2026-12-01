@@ -14,5 +14,6 @@ work/*
 !work/keys-*.tsv
 !work/sft-train.jsonl.gz
 !work/sft-dev.jsonl.gz
+!work/sft-stats.json
 prompts/dist/
 *.gguf

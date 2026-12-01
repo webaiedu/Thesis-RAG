@@ -1,0 +1,72 @@
+{
+ "train": {
+  "examples": 6391,
+  "sha256": "1c408bc4c9868c0b7b578931672ebb67df45b48a496de2dd41b0f1c86ab7ba99",
+  "privacy": {
+   "none": 5646,
+   "pii_ask": 450,
+   "benign": 295
+  },
+  "settings": {
+   "low|low": 723,
+   "high|high": 664,
+   "high|auto": 715,
+   "mid|high": 735,
+   "mid|auto": 723,
+   "mid|low": 755,
+   "high|low": 683,
+   "low|high": 719,
+   "low|auto": 674
+  },
+  "lang": {
+   "bn": 3226,
+   "en": 3165
+  },
+  "domain": {
+   "cases": 719,
+   "children_women": 596,
+   "criminal": 833,
+   "education": 733,
+   "family": 443,
+   "labour": 783,
+   "land": 726,
+   "tax": 844,
+   "uncategorized": 714
+  },
+  "gold_in_context": 4152,
+  "chars_median": 8674,
+  "chars_max": 23497
+ },
+ "dev": {
+  "examples": 285,
+  "sha256": "8936cd82d57e97165e647141908b15746813e9c4ccf5ae43a52a908f18856a80",
+  "privacy": {
+   "none": 285
+  },
+  "settings": {
+   "mid|auto": 34,
+   "high|high": 32,
+   "mid|high": 32,
+   "mid|low": 31,
+   "high|low": 35,
+   "low|high": 33,
+   "high|auto": 36,
+   "low|auto": 27,
+   "low|low": 25
+  },
+  "lang": {
+   "en": 146,
+   "bn": 139
+  },
+  "domain": {
+   "cases": 47,
+   "children_women": 63,
+   "criminal": 64,
+   "education": 63,
+   "family": 48
+  },
+  "gold_in_context": 188,
+  "chars_median": 8212,
+  "chars_max": 19847
+ }
+}

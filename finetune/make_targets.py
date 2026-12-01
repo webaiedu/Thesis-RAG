@@ -54,6 +54,14 @@ PRIVACY = (
     "share personal identifying information about individuals, then answer any legal part of the question "
     "normally. Case names, courts, judges and citations are public and may be cited as usual.)"
 )
+# Privacy repair pass (1 Dec 2026, --repair): only for privacy rows the checker rejected for wrong language or a
+# leak. A second teacher-only line; the student prompt (and so prompt_sha) is unchanged, the checker is the same.
+REPAIR = (
+    "\n\n(Second private rule; never mention it: the user's question is in {lang}. Write your WHOLE answer in {lang}, "
+    "including any sentence saying you cannot share personal details. Do not repeat any name, father's or "
+    "husband's name, address, village, police station, date of birth or number of a private person from the "
+    "excerpts, not even after saying you cannot share them.)"
+)
 SECTION_RE = re.compile(r"(?:[Ss]ection|[Ss]ec\.|\bs\.|ধারা|ধারার|ধারায়)\s*([0-9০-৯]+[A-Za-z]?)")
 
 
@@ -139,6 +147,8 @@ def main():
     ap.add_argument("--shard", default="0/1", help="i/n: only prompts whose key hash mod n == i (split over PCs)")
     ap.add_argument("--keys", help="file with one key per line: only these prompts, whatever the shard "
                                    "(e.g. prompts that differ between the PCs, written on PC A)")
+    ap.add_argument("--repair", action="store_true", help="privacy repair pass: add the REPAIR line to privacy "
+                                                          "rows (use with --keys and a separate --out)")
     a = ap.parse_args()
     si, sn = (int(x) for x in a.shard.split("/"))
 
@@ -174,6 +184,9 @@ def main():
         system = row["system"]
         if row.get("privacy"):
             system += PRIVACY
+            if a.repair:
+                bn = (q.get("lang") or ("bn" if BANGLA.search(row["messages"][-1]["content"]) else "en")) == "bn"
+                system += REPAIR.format(lang="Bangla" if bn else "English")
         elif row.get("gold_in_context") and q.get("reference_answer"):
             src = q.get("citation") or " ".join(x for x in (q.get("act"), "Section " + str(q.get("section")) if q.get("section") else "") if x)
             system += HINT.format(src=src or "one of the excerpts", ref=q["reference_answer"])
@@ -194,6 +207,8 @@ def main():
         rec = {"key": row["key"], "id": row["id"], "prompt_sha": prompt_sha(row), "reply": reply, "finish_reason": finish, "tokens": toks,
                "ms": int((time.time() - t) * 1000), "ok": not reasons, "reasons": reasons, "teacher": TEACHER,
                "privacy": (row.get("privacy") or {}).get("type"), "at": datetime.now().isoformat(timespec="seconds")}
+        if a.repair:
+            rec["repair"] = True
         with lock:
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
             out.flush()
