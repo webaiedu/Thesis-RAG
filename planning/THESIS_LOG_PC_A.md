@@ -24,6 +24,12 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 1 Dec 2026, 15:40 (PC A): system-wide memory guard for both PCs (user)
+- **User:** a guard so that neither PC can go above 80% memory. Answered: a hard 80% limit would stop the 80B training every time (its first step on the longest examples ran at ~80%, 97 / 121 GB, normal use); recommended three levels instead (configurable).
+- **New `benchmark/mem_guard.sh`** (start|stop|status|autostart on/off; no sudo; like `temp_guard.sh`): every 5 s, share of memory in use = 100 − MemAvailable/MemTotal. **≥ 85%**: STOP file for every running `finetune/train.py` (its config's `out`; clean, resumable); **≥ 92%**: SIGTERM to every GPU process (`nvidia-smi --query-compute-apps`) and training process; **≥ 96%**: SIGKILL to them at once. Each level once per episode (reset below 80%); log `eval/runs/logs/mem-guard-<host>-<date>.log` (a line a minute + every action). Targets GPU processes because on the Spark their GPU memory does not show in RSS.
+- **Tested** (dry run, thresholds 1/2/3%, fake `finetune/.venv/bin/python … finetune/train.py --config configs/gemma-4-e4b.json`): found the process, the right STOP folder (`finetune/out/gemma-4-e4b-ft`), all three levels logged, nothing done (dry run).
+- **Started on PC A** and **autostart on** (user crontab `@reboot sleep 60 && bash "…/benchmark/mem_guard.sh" start`; path quoted because PC B's folder has a space). `finetune/memwatch.sh` stays as the per-run watchdog.
+
 ### 1 Dec 2026, 15:30 (PC A): stopped for the day (user); PC B stuck at the NVIDIA logo
 - **80B test (c) stopped 15:29** (user: stop for today): memwatch 694800 first (`kill`), then run 690486 by exact PID (SIGTERM, still in the first step after 30 s → SIGKILL; a memory test writes no adapter, nothing lost). State at the stop: all weights loaded, LoRA 348 modules / 24.6 M, step 1 of 2 on the 32 longest examples (14,952–16,364 tokens) still running after ~4.5 min at GPU 94 %, 56 °C; available memory steady at **23 GB** (97 GB used) during the step. transformers warned: "`causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed … much slower". No speed figure yet. Memory back to 116 GB available.
 - PC A at the stop: nothing running, no model loaded, retrieval server stopped, guard running (stops at shutdown). `planning/TOMORROWS_PROMPT_PC_A.txt` and `planning/NEXT_STEPS.md` ("State at 1 Dec 15:35") updated.

@@ -3,6 +3,7 @@ For: 2 Dec 2026 (or the next session)     Written: 1 Dec 2026, 15:35 (PC A stopp
 =====================================================================================
 
 BEFORE YOU PASTE THE PROMPT (in a normal terminal, NOT the ! prompt: sudo needs your password)
+0. The memory guard starts by itself after every boot (benchmark/mem_guard.sh, autostart on); check: bash benchmark/mem_guard.sh status
 1. Start the temperature guard (it stops on every shutdown):
      cd ~/Desktop/Thesis-RAG && sudo bash benchmark/temp_guard.sh start
    It must print "temp guard: started". Check later: bash benchmark/temp_guard.sh status
