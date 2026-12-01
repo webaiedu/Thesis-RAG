@@ -24,6 +24,9 @@ while kill -0 "$PID" 2>/dev/null; do
   if [ "$a" -lt "$SOFT" ] && [ ! -e "$OUT/STOP" ]; then
     touch "$OUT/STOP"; say "LOW MEMORY (${a} GB < ${SOFT}): STOP file written | $(top5)"
   fi
+  if [ "$a" -lt "${CRIT_GB:-2}" ]; then   # about to freeze (e.g. while the model is still loading): no waiting
+    kill -KILL "$PID"; say "CRITICAL MEMORY (${a} GB < ${CRIT_GB:-2}): SIGKILL sent at once | $(top5)"; break
+  fi
   if [ "$a" -lt "$HARD" ]; then
     if [ "$hard_since" -eq 0 ]; then
       hard_since=$(date +%s); kill -TERM "$PID"; say "VERY LOW MEMORY (${a} GB < ${HARD}): SIGTERM sent | $(top5)"

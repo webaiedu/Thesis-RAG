@@ -53,8 +53,31 @@ def log(*a):
     print(datetime.now().strftime("%H:%M:%S"), *a, flush=True)
 
 
-def load_model(cfg, device_map="auto"):
+def read_weights_with_pread():
+    """1 Dec 2026: on the DGX Spark, transformers 5 memory-maps every safetensors shard at the start of loading and
+    closes them only at the end; the mapped pages stay counted as used memory until then (measured: 8 of the 80B's 48
+    layers in 4-bit raised system memory 9 -> 52 GB for 7.5 GiB of weights; the 30B in bf16 had to be killed at
+    110 GB). pread reads each tensor on demand instead (the same bytes; 8 layers: peak 21 GB, 42 s instead of 145 s).
+    transformers already uses pread on MPS/Windows; here it is used for every model (Gemma, 30B, 80B alike)."""
+    import transformers.modeling_utils as mu
+    if getattr(mu.safe_open, "_pread", False):
+        return
+    orig = mu.safe_open
+
+    def safe_open_pread(file, framework="pt", device="cpu", backend=None):
+        return orig(file, framework=framework, device="cpu", backend="pread")
+
+    safe_open_pread._pread = True
+    mu.safe_open = safe_open_pread
+
+
+def load_model(cfg, device_map=None):
     from transformers import AutoConfig, AutoModelForCausalLM
+    read_weights_with_pread()
+    if device_map is None:
+        # 1 Dec: the whole model on the one GPU. With "auto", a full page cache made CUDA report ~3 GiB free on PC B and
+        # transformers silently planned to offload Gemma to disk; now it fails loudly instead of offloading.
+        device_map = {"": 0} if torch.cuda.is_available() else "auto"
     kw = {"dtype": torch.bfloat16, "device_map": device_map}
     if cfg["load_4bit"]:
         from transformers import BitsAndBytesConfig
