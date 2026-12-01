@@ -24,6 +24,13 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 1 Dec 2026, 12:34 (PC A): PC A's targets COMPLETE (2,946 = shard 0/2 minus PC B's 518 extra keys); committed
+- **Run 230694 ended by itself at 12:28** ("done: 408 written, 358 ok, 0 errors", ~62 min, ~6.6 / min); the watcher 230898 ended with it ("run ended").
+- **`finetune/work/targets-pcA.jsonl`: 2,946 rows**, 2,946 unique keys, 2,779 ok (94.3%), 0 broken lines (ends with a newline), 0 without `prompt_sha`, 0 cut off (`length`), 0 keys outside shard 0/2, 0 of PC B's extra keys, **0 shard keys missing** (3,464 − 518 = 2,946). sha256 `5ebaaeab…dcfe7c00`, line added to `finetune/transfer-sha256.txt` (`sha256sum -c` OK for all three files).
+- **By type:** train 2,578 / 2,701 (95.4%; 59 wrong language, 39 cites sections not in the excerpts, 4 mention the hidden note, rest gold section/case not cited); **pii_ask 81 / 117 (69.2%): 18 wrong language, 20 privacy leaks** (13 at high effort, 7 mid, 0 low; caught by the checker, not used); benign 60 / 61 (1 cites not in excerpts); dev 60 / 67 (89.6%).
+- **Leaks are more frequent in PC A's half** (20 / 117 = 17% vs PC B 11 / 218 = 5%); again none at low effort. Thesis point: the teacher's own refusals leak more often with longer (high-effort) answers.
+- PC B's extra share (518 keys, `targets-pcB-extra.jsonl`) still running on PC B. Privacy repair pass still needs the user's OK.
+
 ### 1 Dec 2026, 11:27 (PC A): PC B's half checked and recorded; PC A's rest split between the PCs by key list (user OK)
 - **`targets-pcB.jsonl` (6153db5) checked on PC A:** 3,532 rows (= shard 1/2), 3,532 unique keys, 3,313 ok (93.8%), 0 broken lines, 0 without `prompt_sha`, 0 errors, 0 keys shared with `targets-pcA.jsonl`; sha256 `10242b82…8935d` = PC B's log. Line added to `finetune/transfer-sha256.txt`; `sha256sum -c` OK for both listed files. PC B's per-type counts (its report): train 2,869 / 3,019, pii_ask 157 / 218 (51 English refusals to Bangla, 11 leaks: 9 at high effort, 2 mid, 0 low), benign 142 / 148, dev 145 / 147.
 - **Split (user chose "yes", estimate given: PC A alone ~2 h 40 min to ~14:00; split ~1 h 20 min incl. setup, both ~12:45):** stopped the watcher 97498 first (`kill`, gone at once), then run 97034 by exact PID (`kill -INT`, exited after 79 s, KeyboardInterrupt traceback as expected). `targets-pcA.jsonl`: **2,538** rows, 0 broken (ends with a newline), 2,538 unique, 2,421 ok.
