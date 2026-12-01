@@ -24,6 +24,13 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 1 Dec 2026, 12:50 (PC A): ALL teacher targets complete (6,996 / 6,996); PC B's extra file checked; repair-pass count
+- **`targets-pcB-extra.jsonl` (5dd9840) checked on PC A:** 518 rows = exactly `keys-pcB-extra.txt`, 518 unique, `prompt_sha` = `keys-pcB-extra-sha.tsv` for 518 / 518, 0 keys shared with the other target files, 456 ok (88.0%), 0 broken lines; sha256 `2db5267f…1de212` = PC B's report; line added to `finetune/transfer-sha256.txt` (`sha256sum -c` OK for all four files).
+- **Coverage:** the 6,996 prompts (train 5,966 + privacy 770 + dev 300 minus rows without a system prompt = 6,996 keys) all have a target: `targets-pcA.jsonl` 2,946 + `targets-pcB.jsonl` 3,532 + `targets-pcB-extra.jsonl` 518; 0 missing, 0 duplicates.
+- **Privacy over all files:** pii_ask **322 / 465 ok (69.2%)**: 96 wrong language, **44 leaks** (all caught), 3 other; benign 291 / 305 (4 wrong language, 10 citation problems).
+- **Repair pass (proposal, waiting for the user's OK):** re-ask the **144** rows rejected for language or a leak (pii_ask 96 + 44, benign 4) with an extra teacher-only line (reply in the language of the user's question; never repeat any personal detail from the excerpts), same checker, output `targets-privacy-fix.jsonl`. ~15 min code + 3-row test, ~22 min run on PC A (~13:35 done), then `build_sft.py` + push (~13:45).
+- PC A and PC B idle (80B loaded on both, guards running).
+
 ### 1 Dec 2026, 12:34 (PC A): PC A's targets COMPLETE (2,946 = shard 0/2 minus PC B's 518 extra keys); committed
 - **Run 230694 ended by itself at 12:28** ("done: 408 written, 358 ok, 0 errors", ~62 min, ~6.6 / min); the watcher 230898 ended with it ("run ended").
 - **`finetune/work/targets-pcA.jsonl`: 2,946 rows**, 2,946 unique keys, 2,779 ok (94.3%), 0 broken lines (ends with a newline), 0 without `prompt_sha`, 0 cut off (`length`), 0 keys outside shard 0/2, 0 of PC B's extra keys, **0 shard keys missing** (3,464 − 518 = 2,946). sha256 `5ebaaeab…dcfe7c00`, line added to `finetune/transfer-sha256.txt` (`sha256sum -c` OK for all three files).
