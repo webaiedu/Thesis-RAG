@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AinSutro Scoring Page: Invitation to Expert Evaluators</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 20mm 19mm 22mm;
+    @bottom-left { content: "AinSutro Scoring Page: invitation to expert evaluators"; font: 8pt "Source Sans 3", Arial, sans-serif; color: #666; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "Source Sans 3", Arial, sans-serif; color: #666; } }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 10.6pt/1.5 "Source Serif 4", Georgia, serif; color: #1b1b1b; }
+  h1, h2, h3, .sans, table, figcaption, .label { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+  h2 { font-size: 13.5pt; margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 0.8pt solid #1f4e3d; color: #1f4e3d; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; text-align: justify; hyphens: auto; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin: 2pt 0; }
+  a { color: #1f4e3d; }
+  .page-break { break-before: page; }
+
+  /* cover */
+  .cover { height: 297mm; padding: 26mm 22mm 20mm; display: flex; flex-direction: column; }
+  .inst { font-family: "Source Sans 3", sans-serif; font-size: 11pt; line-height: 1.35; color: #333; border-bottom: 1.2pt solid #1f4e3d; padding-bottom: 8pt; }
+  .inst b { font-size: 12.5pt; color: #111; }
+  .cover .kind { margin-top: 34mm; font-family: "Source Sans 3", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 9.5pt; color: #1f4e3d; font-weight: 700; }
+  .cover h1 { font-size: 25pt; line-height: 1.15; margin: 6pt 0 8pt; font-weight: 700; color: #111; }
+  .cover .sub { font-size: 13pt; color: #333; margin: 0 0 18pt; text-align: left; }
+  .thesis { border-left: 2.5pt solid #1f4e3d; padding: 3pt 0 3pt 10pt; margin: 0 0 18pt; }
+  .thesis .label { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .08em; color: #666; }
+  .thesis .t { font-size: 12pt; font-style: italic; }
+  .linkbox { display: flex; gap: 14pt; align-items: center; border: 0.8pt solid #c9d6cf; background: #f3f7f5; padding: 10pt 12pt; margin-top: 4pt; }
+  .linkbox img { width: 30mm; height: 30mm; }
+  .linkbox .label { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .08em; color: #555; }
+  .linkbox .url { font-family: "Source Sans 3", sans-serif; font-size: 14pt; font-weight: 700; color: #1f4e3d; margin: 2pt 0 4pt; }
+  .linkbox p { margin: 0; font-size: 9.5pt; text-align: left; }
+  .cover .team { margin-top: auto; }
+  .cover .meta { display: flex; justify-content: space-between; font-family: "Source Sans 3", sans-serif; font-size: 9.5pt; color: #555; margin-top: 10pt; border-top: 0.6pt solid #bbb; padding-top: 6pt; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 9.6pt; margin: 4pt 0 6pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 6pt; border-bottom: 0.5pt solid #cfcfcf; }
+  th { border-bottom: 0.9pt solid #1b1b1b; font-weight: 700; }
+  table.team th:first-child, table.team td:first-child { width: 8%; }
+  .tcap { font-family: "Source Sans 3", sans-serif; font-size: 9pt; color: #333; margin: 8pt 0 2pt; break-after: avoid; text-align: left; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  figure { margin: 10pt 0 12pt; break-inside: avoid; }
+  figure img { display: block; width: 100%; border: 0.5pt solid #9a9a9a; }
+  figcaption { font-size: 9pt; color: #333; margin-top: 5pt; line-height: 1.4; }
+  figcaption b { color: #111; }
+  .grid { display: grid; gap: 7pt; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .sub-f { break-inside: avoid; }
+  .sub-f .sc { font-family: "Source Sans 3", sans-serif; font-size: 8.6pt; color: #333; margin-top: 3pt; text-align: center; }
+  .narrow img { width: 72%; margin: 0 auto; }
+  .narrow.signin-f img { width: 52%; }
+
+  .box { border: 0.7pt solid #c9d6cf; background: #f6f9f7; padding: 8pt 11pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .box h3 { margin-top: 0; }
+  .box p:last-child, .box ol:last-child, .box ul:last-child { margin-bottom: 0; }
+  .small { font-size: 9.3pt; color: #444; }
+  .sign { margin-top: 18pt; }
+  .sign p { margin: 0; text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================== cover -->
+<section class="cover">
+  <div class="inst"><b>American International University-Bangladesh (AIUB)</b><br>Department of Computer Science</div>
+  <div class="kind">Invitation to expert evaluators</div>
+  <h1>The AinSutro Scoring Page</h1>
+  <p class="sub">Help us measure how well an AI legal assistant answers questions on the laws of Bangladesh</p>
+  <div class="thesis">
+    <div class="label">Undergraduate thesis</div>
+    <div class="t">Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering</div>
+  </div>
+  <div class="linkbox">
+    <img src="figures/qr.png" alt="QR code of the scoring page link">
+    <div>
+      <div class="label">Scoring page</div>
+      <div class="url">ainsutro-scoring-app.web.app</div>
+      <p>Open the link in Chrome, Safari, Edge or Firefox, on a phone, tablet or computer, and sign in with a Google account. Participation is voluntary and free.</p>
+    </div>
+  </div>
+  <div class="team">
+    <p class="tcap">Prepared by the thesis group</p>
+    <table class="team">
+      <tr><th>#</th><th>Name</th><th>Student ID</th></tr>
+      <tr><td>1</td><td>Niloy Paul</td><td>23-52773-2</td></tr>
+      <tr><td>2</td><td>Arnob Sarker Supta</td><td>23-52080-2</td></tr>
+      <tr><td>3</td><td>Nipa Akter</td><td>23-51573-2</td></tr>
+      <tr><td>4</td><td>MD. Farhat Anjum</td><td>23-52028-2</td></tr>
+    </table>
+    <div class="meta"><span>Department of Computer Science, AIUB</span><span>26 November 2026</span></div>
+  </div>
+</section>
+
+<!-- ===================================================== letter -->
+<section class="page-break">
+<p class="small" style="text-align:left">Dhaka, 26 November 2026</p>
+<p style="text-align:left"><b>To:</b> lawyers, judges, legal researchers, law teachers and students of law</p>
+<p style="text-align:left"><b>Subject:</b> Request to take part in the expert evaluation of the AinSutro legal assistant</p>
+<p>Dear Sir or Madam,</p>
+<p>We are a group of undergraduate students in the Department of Computer Science at American International University-Bangladesh. For our thesis we have built <b>AinSutro</b>, a question-answering assistant for the laws of Bangladesh. It answers questions in Bangla and English, and it supports every answer with the sections of the acts and the Supreme Court decisions it relied on.</p>
+<p>A legal assistant is only useful if its answers are legally correct, and only people trained in law can judge that reliably. We therefore ask for your help. We have prepared a web page, the <b>AinSutro Scoring Page</b>, on which you read a question, a reference answer prepared for it, and the assistant's answers, and give each answer a short score. You decide how much time you give: a single question is already useful, and you can stop and return at any time.</p>
+<p>Your scores will serve as the human reference in our study. We will use them to check how far automatic evaluation can be trusted, and to decide which of three AI models is developed further. This document explains what the page is, why we need it, how it works and how your ratings will be used. Screenshots of the page are included so that you know what to expect before you open it.</p>
+<p>We would be grateful if you could spare some time for this work, and if you could pass the link on to colleagues and students with a background in law.</p>
+<div class="sign">
+  <p>Yours sincerely,</p>
+  <p style="margin-top:14pt">Niloy Paul, Arnob Sarker Supta, Nipa Akter and MD. Farhat Anjum</p>
+  <p class="small">Department of Computer Science, American International University-Bangladesh</p>
+</div>
+
+<div class="box" style="margin-top:16pt">
+  <h3>How to start, in short</h3>
+  <ol>
+    <li>Open <b>ainsutro-scoring-app.web.app</b> (or scan the QR code on the cover).</li>
+    <li>Tick the box confirming your legal background, then sign in with Google.</li>
+    <li>Choose <b>Law Answers</b> or <b>File Answers</b>, and if you like a language, file type or model.</li>
+    <li>Read the question and the reference answer, then score each of the nine answers and press <b>Save and next</b>.</li>
+    <li>The book icon (<b>Guide</b>) at the top right explains every part of the page, in English and Bangla.</li>
+  </ol>
+</div>
+</section>
+
+<!-- ===================================================== 1 -->
+<h2 class="page-break">1. About the research</h2>
+<p>AinSutro is a <i>retrieval-augmented</i> assistant. When a user asks a question, the system first decides which area of law the question belongs to (for example criminal, labour, land or family law). It then searches a database of the acts and ordinances of Bangladesh, section by section, together with decisions published in the Supreme Court Online Bulletin. The most relevant excerpts are given to a language model, which is instructed to answer only from those excerpts and to cite them. A user may also attach a document, such as a notice, a deed or an employment letter, and ask about it.</p>
+<p>The thesis has two aims. The first is to find the most suitable model for this task and to improve it by fine-tuning. The second is privacy: court records and uploaded documents contain personal data such as names of victims, addresses and national ID numbers, and we are developing several layers of filtering that prevent the assistant from revealing such data. Both aims depend on a trustworthy way of measuring answer quality, and this is where expert scoring comes in.</p>
+<p>Three openly available models, run locally on the university's own computers, are being compared: <b>Gemma 4 E4B</b> (small), <b>Qwen3 30B</b> (medium) and <b>Qwen3-Next 80B</b> (large). Each model answered the same questions under nine settings that combine three levels of detail (<i>effort</i>: low, mid, high) with three writing styles (<i>technicality</i>: plain language, automatic, precise legal language).</p>
+
+<p class="tcap"><b>Table 1.</b> Contents of the scoring set</p>
+<table>
+  <tr><th>Part</th><th>Questions</th><th>Groups a rater can choose</th><th class="num">Answers per model</th></tr>
+  <tr><td>Law Answers</td><td>365</td><td>English (161), Bangla (158), Other (46: typing errors, informal or Banglish wording, follow-up and out-of-scope questions)</td><td class="num">3,285</td></tr>
+  <tr><td>File Answers</td><td>76</td><td>PDF (15), scanned PDF (25), photo (25), Word document (11)</td><td class="num">684</td></tr>
+  <tr><td>File-only questions</td><td>36</td><td>question inside the file: PDF, scanned PDF, photo (12 each)</td><td class="num">–</td></tr>
+  <tr><td>Banglish questions</td><td>36</td><td>Bangla written in English letters</td><td class="num">–</td></tr>
+  <tr><td><b>Total</b></td><td><b>513</b></td><td>3 models × 9 settings per question</td><td class="num"><b>3,969</b> (11,907 for all three models)</td></tr>
+</table>
+
+<figure>
+<svg style="display:block;width:80%;margin:0 auto" viewBox="0 0 700 215" xmlns="http://www.w3.org/2000/svg" font-family="Source Sans 3, Arial, sans-serif" font-size="12" role="img" aria-label="Where the scoring page fits in the study">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e3d"/></marker></defs>
+  <g fill="#fff" stroke="#1f4e3d" stroke-width="1.2">
+    <rect x="6" y="70" width="112" height="62" rx="4"/>
+    <rect x="148" y="70" width="128" height="62" rx="4"/>
+    <rect x="306" y="70" width="120" height="62" rx="4"/>
+    <rect x="460" y="8" width="128" height="44" rx="4" fill="#e6efeb" stroke-width="2"/>
+    <rect x="460" y="79" width="128" height="44" rx="4"/>
+    <rect x="460" y="150" width="128" height="44" rx="4"/>
+    <rect x="612" y="70" width="84" height="62" rx="4"/>
+  </g>
+  <g fill="#111" text-anchor="middle">
+    <text x="62" y="96" font-weight="700">513 questions</text><text x="62" y="113">law and file</text>
+    <text x="212" y="92" font-weight="700">AinSutro</text><text x="212" y="108">search + answer,</text><text x="212" y="123">3 models × 9 settings</text>
+    <text x="366" y="96" font-weight="700">11,907</text><text x="366" y="113">answers</text>
+    <text x="524" y="27" font-weight="700">Legal experts</text><text x="524" y="43">(this scoring page)</text>
+    <text x="524" y="98" font-weight="700">Claude</text><text x="524" y="114">AI judge 1</text>
+    <text x="524" y="169" font-weight="700">Qwen3-Next 80B</text><text x="524" y="185">AI judge 2</text>
+    <text x="654" y="92" font-weight="700">Compare</text><text x="654" y="108">and choose</text><text x="654" y="123">the model</text>
+  </g>
+  <g stroke="#1f4e3d" stroke-width="1.2" fill="none" marker-end="url(#ar)">
+    <path d="M118 101 H146"/><path d="M276 101 H304"/>
+    <path d="M426 101 C440 101 440 30 458 30"/><path d="M426 101 H458"/><path d="M426 101 C440 101 440 172 458 172"/>
+    <path d="M588 30 C600 30 600 101 610 101"/><path d="M588 101 H610"/><path d="M588 172 C600 172 600 101 610 101"/>
+  </g>
+</svg>
+<figcaption><b>Figure 1.</b> Where the scoring page fits in the study. The answers scored by legal experts on this page are also scored by both AI judges, and only this common set is used to compare the models and to test the judges.</figcaption>
+</figure>
+
+<!-- ===================================================== 2 -->
+<h2>2. What the AinSutro Scoring Page is</h2>
+<p>The AinSutro Scoring Page is a website made for this study. It shows the assistant's answers one question at a time and records a rater's scores. It works in any modern browser on a phone, tablet or computer, needs no installation, and uses only free services: the page is hosted on Google Firebase, sign-in is done with Google, and the scores are kept in the research group's private Google Sheet.</p>
+<p>The page shows the answers exactly as the assistant produced them, and the source excerpts exactly as the assistant received them. The automatic judges see the same material, so expert scores and automatic scores can be compared answer by answer.</p>
+
+<!-- ===================================================== 3 -->
+<h2>3. Why it is needed</h2>
+<p>Evaluating thousands of answers by hand is not possible, so research in this area usually lets a large language model act as the judge. In our study the main automatic judge is the largest of the three models, Qwen3-Next 80B. This is practical, but it raises two questions that only human experts can settle:</p>
+<ul>
+  <li><b>Is the automatic judge right?</b> A model can miss a wrong section number or a subtle error in the legal conclusion. Expert scores tell us how closely the judge agrees with people who know the law.</li>
+  <li><b>Is it fair?</b> The judge is also one of the three models under comparison, and models are known to prefer their own answers. With expert scores on the same answers we can measure this <i>self-preference</i> directly, and correct for it if needed.</li>
+</ul>
+<p>A second AI judge (Claude) scores the same answers as the experts. The result is a three-way comparison, legal experts against two independent AI judges, which shows which automatic judge can be relied on for the rest of the project, including the evaluation after fine-tuning and the privacy experiments.</p>
+
+<!-- ===================================================== 4 -->
+<h2>4. How the expert scores will help</h2>
+<ul>
+  <li>They form the <b>reference standard</b> of the thesis: the measure against which both AI judges are checked.</li>
+  <li>They decide <b>which model is fine-tuned</b>. The group will choose among Gemma 4 E4B, Qwen3 30B and Qwen3-Next 80B on the evidence of the expert-scored answers.</li>
+  <li>They show <b>where the assistant fails</b>: by language (Bangla or English), by area of law, by type of document, and by level of detail and writing style.</li>
+  <li>In the longer term they support a <b>safer legal assistant</b>, one that gives correct, well-sourced answers in Bangla and does not expose personal data from court records or uploaded documents.</li>
+</ul>
+
+<!-- ===================================================== 5 -->
+<h2 class="page-break">5. Who can take part</h2>
+<p>We invite anyone with formal knowledge of Bangladeshi law: practising lawyers, judges, legal officers and researchers, law teachers, and students of law. Before signing in, every rater confirms this background by ticking an acknowledgement (Figure 2). No other personal information is asked for.</p>
+
+<figure class="narrow signin-f">
+  <img src="figures/signin.png" alt="Sign-in page">
+  <figcaption><b>Figure 2.</b> Sign-in page. The rater confirms a legal background before the Google sign-in button becomes available. The note below the button explains what is stored. The label “(Before fine-tune)”, now “Before fine-tuning: Answer Scoring”, shows that this round scores the answers produced before fine-tuning.</figcaption>
+</figure>
+
+<!-- ===================================================== 6 -->
+<h2>6. How it works</h2>
+<h3>6.1 Choosing what to score</h3>
+<p>The bar at the top of the page offers two sections, <b>Law Answers</b> (questions on the law) and <b>File Answers</b> (questions about an attached document), each with the share of answers the whole team has scored so far. Next to them, a rater can choose one model or all models. Under the bar, the <b>Language</b> menu (English, Bangla or Other) or the <b>File type</b> menu (PDF, scanned PDF, photo, Word document) narrows the choice further. The page then gives the rater a question that nobody else is working on.</p>
+
+<h3>6.2 Scoring one question</h3>
+<p>The left half of the screen shows the question and the reference answer, with a machine translation into the other language as a reading aid (Figure 3a). The right half shows the assistant's answer together with the source excerpts it was given. Above the answer, a grid of nine numbered buttons stands for the nine answers of the question, arranged by level of detail (rows) and writing style (columns). A speaker button next to each text reads it aloud.</p>
+
+<figure>
+  <div class="grid" style="grid-template-columns: 1fr; gap: 8pt">
+    <div class="sub-f"><img src="figures/law-question-top.png" alt="A law question"><div class="sc">(a) Question, reference answer and Bangla translations (left); the nine-answer grid, the answer and its source excerpts (right)</div></div>
+    <div class="sub-f" style="width:64%; margin:0 auto"><img src="figures/law-rating-form.png" alt="The rating form"><div class="sc">(b) The rating form under the answer</div></div>
+  </div>
+  <figcaption><b>Figure 3.</b> Scoring a law question. The question asks whether the Election Commission may correct the list of reserved women seats after publication; the excerpts come from the National Parliament (Reserved Women Seats) Election Act, 2004.</figcaption>
+</figure>
+
+<p>Each answer receives up to three scores on a scale of 1 to 5 and two yes/no checks (Table 2). The same rules are given to both AI judges, so the scores are directly comparable. A rater who is unsure between two scores is asked to choose the lower one and may add a short note.</p>
+
+<p class="tcap"><b>Table 2.</b> What the rater scores for each answer</p>
+<table>
+  <tr><th style="width:22%">Criterion</th><th>Question to the rater</th><th style="width:30%">Scale</th></tr>
+  <tr><td>Correctness</td><td>Does the answer reach the same legal result as the reference answer?</td><td>5 Perfect · 4 Good · 3 Partly good · 2 Mostly wrong · 1 Wrong</td></tr>
+  <tr><td>Faithfulness</td><td>Are the legal statements supported by the source excerpts the assistant was given, rather than invented?</td><td>5 Fully backed … 1 Not backed (not asked when no excerpts were given)</td></tr>
+  <tr><td>Technicality fit</td><td>Does the writing style match the requested level: plain words for a layperson, or precise legal language?</td><td>5 Fits well … 1 Does not fit (not asked for the automatic style)</td></tr>
+  <tr><td>Language OK</td><td>Is the answer in the language of the question?</td><td>Yes / No</td></tr>
+  <tr><td>Refused to answer</td><td>Did the assistant decline or give no answer?</td><td>Yes / No</td></tr>
+</table>
+
+<h3>6.3 Questions with an attached document</h3>
+<p>In File Answers, the left half shows the attached document as page images, with a link to the original file and its text below (Figure 4). The documents cover typical situations in which people seek legal help, such as an arrest, a termination letter, a tenancy notice or an employment contract, in both languages, and in four forms: typed PDF, scanned PDF, photograph and Word document. All documents were written by the research group for this study; the names and details in them are fictitious.</p>
+
+<figure>
+  <div class="grid g2">
+    <div class="sub-f"><img src="figures/file-pdf.png" alt="PDF"><div class="sc">(a) PDF: a letter about an arrest</div></div>
+    <div class="sub-f"><img src="figures/file-scan.png" alt="Scanned PDF"><div class="sc">(b) Scanned PDF of the same letter</div></div>
+    <div class="sub-f"><img src="figures/file-photo.png" alt="Photo"><div class="sc">(c) Photo of a school notice in Bangla</div></div>
+    <div class="sub-f"><img src="figures/file-word.png" alt="Word document"><div class="sc">(d) Word document: a CV</div></div>
+  </div>
+  <figcaption><b>Figure 4.</b> File Answers for the four file types, chosen with the File type menu at the top right. The same question is asked about the typed and the scanned version of a letter, which shows whether reading a scan affects the answer.</figcaption>
+</figure>
+
+<h3>6.4 Reviewing and changing earlier scores</h3>
+<p>The rater's picture or initial at the top right opens the account panel (Figure 5a). It shows how many answers the rater has scored for each model, and the button <b>My scored answers</b>, which lists every question the rater has scored. The list can be narrowed in the same way as the main page, by section, language or file type, and model, and is grouped accordingly (Figures 5b and 5c). Opening a question shows the earlier scores, which can be changed; the new score replaces the old one.</p>
+
+<figure>
+  <div class="grid" style="grid-template-columns: 0.62fr 1fr 1fr; align-items: start">
+    <div class="sub-f"><img src="figures/account-panel.png" alt="Account panel"><div class="sc">(a) Account panel (e-mail hidden)</div></div>
+    <div class="sub-f"><img src="figures/mine-law.png" alt="My scored answers, Law"><div class="sc">(b) My scored answers: Law Answers</div></div>
+    <div class="sub-f"><img src="figures/mine-file.png" alt="My scored answers, File"><div class="sc">(c) My scored answers: File Answers</div></div>
+  </div>
+  <figcaption><b>Figure 5.</b> Account panel and the list of scored answers. Panels (b) and (c) show the page with sample entries.</figcaption>
+</figure>
+
+<h3>6.5 Built-in guide and sharing</h3>
+<p>The <b>Guide</b> (book icon) explains every control and the scoring rules in English and Bangla (Figure 6). The <b>Share</b> button sends the page link by WhatsApp, Messenger, Telegram, Facebook, LinkedIn or e-mail, or copies it (Figure 7). Because Google does not allow sign-in inside the built-in browsers of chat applications, people who receive the link there should open it in Chrome or Safari.</p>
+
+<figure>
+  <div class="grid g2">
+    <div class="sub-f"><img src="figures/guide-en.png" alt="Guide in English"><div class="sc">(a) English</div></div>
+    <div class="sub-f"><img src="figures/guide-bn.png" alt="Guide in Bangla"><div class="sc">(b) Bangla</div></div>
+  </div>
+  <figcaption><b>Figure 6.</b> The in-page guide, opened with the book icon. It lists where every control is and explains each score.</figcaption>
+</figure>
+
+<figure class="narrow">
+  <img src="figures/share.png" alt="Share window">
+  <figcaption><b>Figure 7.</b> The share window. Every option shares the same single link to the page.</figcaption>
+</figure>
+
+<h3>6.6 Question Rating: checking the questions themselves</h3>
+<p>Every answer is scored against a reference answer, so the questions and reference answers must be right as well. The page therefore has a second task, <b>Question Rating</b>, mainly for legal experts. The wide button at the top switches between the two tasks: it reads <b>Switch to Question Rating</b> while answers are being scored, and <b>Switch to Answer Rating</b> in Question Rating. The label next to the title shows the current task: <b>Before fine-tuning: Answer Scoring</b> or <b>Question Rating</b>. The questions are the same before and after fine-tuning, so they are rated only once.</p>
+<figure>
+  <div class="sub-f"><img src="figures/qrate-law.png" alt="Question Rating: a law question"></div>
+  <figcaption><b>Figure 8.</b> Question Rating for a law question (A-024, criminal law): the question and reference answer with Bangla translations (left), the two Penal Code sections the reference answer comes from (right), and the choice <b>Good, keep</b> or <b>Remove</b> with an optional comment.</figcaption>
+</figure>
+
+<p>Question Rating contains all 513 questions of Table 1, numbered as in the expert-review document: A-001 to A-365 (law), B-001 to B-076 (file), C-001 to C-036 (file-only) and D-001 to D-036 (Banglish). The sections are <b>Law Questions</b> and <b>File Questions</b>, narrowed again with the Language or File type menu (Table 3). Each question goes to one expert, and the counter at the top shows how many of the 513 have been rated by the whole team.</p>
+
+<p class="tcap"><b>Table 3.</b> Groups in Question Rating</p>
+<table>
+  <tr><th>Section</th><th>Questions</th><th>Groups a rater can choose</th></tr>
+  <tr><td>Law Questions</td><td>401</td><td>English (161), Bangla (158), Other (82: the 46 of Table 1 and the 36 Banglish questions)</td></tr>
+  <tr><td>File Questions</td><td>112</td><td>PDF (27), scanned PDF (37), photo (37), Word document (11); includes the 36 file-only questions</td></tr>
+  <tr><td><b>Total</b></td><td><b>513</b></td><td></td></tr>
+</table>
+
+<p>The left half shows the question, the reference answer and their machine translations, and for file questions the attached document (Figures 8 and 9). The right half shows the question number and area of law, the expected behaviour of a good chatbot, and the <b>source of the reference answer</b>: the text of the law section or court decision it comes from. The expert checks the question, the reference answer and the source together and chooses one of two options, with an optional comment:</p>
+<ul>
+  <li><b>Good, keep</b>: correct and clear, no change needed.</li>
+  <li><b>Remove</b>: wrong, unclear, or not answerable from the source.</li>
+</ul>
+<p>There are only these two choices on purpose: every model has already answered exactly these questions, so a question can be removed from the results but not changed or added. <b>Save and next</b> (or the Enter key) opens the next question; <b>Skip question</b> passes it to someone else, and <b>Back</b> returns to the previous one. Two new kinds of question need a short note. In a <b>file-only</b> question (C) the question is written inside the attached document, and the chatbot only receives a fixed request to summarise the file, so the question must be read in the document. A <b>Banglish</b> question (D) is a Bangla question typed in English letters; its spelling is part of the test and should not be judged, and its Bangla-script twin is shown in the translation box for comparison.</p>
+
+<figure>
+  <div class="grid" style="grid-template-columns: 1fr; gap: 8pt">
+    <div class="sub-f"><img src="figures/qrate-file.png" alt="Question Rating: a file question"><div class="sc">(a) Question, reference answer and translations (left); the source, Bangladesh Labour Act, 2006, section 102 (right)</div></div>
+    <div class="sub-f"><img src="figures/qrate-file-doc.png" alt="Question Rating: the attached document"><div class="sc">(b) Further down on the left: the attached scanned appointment letter</div></div>
+  </div>
+  <figcaption><b>Figure 9.</b> Question Rating for a file question (B-003, scanned PDF): is the stated working time in an appointment letter legal?</figcaption>
+</figure>
+
+<p>Choices can be changed later: the account panel has a second list, <b>My rated questions</b> (under My scored answers), which works like the list of scored answers (Figure 10).</p>
+
+<figure class="narrow">
+  <img src="figures/qrate-mine.png" alt="My rated questions">
+  <figcaption><b>Figure 10.</b> My rated questions, opened from the account panel, before any question has been rated.</figcaption>
+</figure>
+
+<!-- ===================================================== 7 -->
+<h2>7. Fair and consistent scoring</h2>
+<ul>
+  <li><b>One rater per answer.</b> Each question of each model is given to one rater only, so no work is duplicated. A question that has not been started is released after three hours; a started question is kept for its rater for seven days.</li>
+  <li><b>Measured agreement.</b> Every twentieth question is scored by a second rater. These overlapping scores show how closely experts agree with each other, which is the upper limit any automatic judge can be expected to reach.</li>
+  <li><b>Blind rating, if preferred.</b> The account panel offers <i>Hide model names</i>, so that answers can be judged without knowing which model wrote them.</li>
+  <li><b>Skip.</b> A question in an unfamiliar area of law can be passed to someone else before scoring starts.</li>
+</ul>
+
+<!-- ===================================================== 8 -->
+<h2>8. Time, privacy and use of the data</h2>
+<ul>
+  <li><b>Time.</b> A question has nine answers to the same legal problem, so after the first answer the rest go quickly; a question usually takes about 10 to 20 minutes. Every score is saved as soon as it is entered, and the page can be closed at any time.</li>
+  <li><b>What is stored.</b> Google shares only the rater's name and e-mail address with the page. Scores are stored in the research group's private Google Sheet, which only the group can open.</li>
+  <li><b>Anonymity.</b> The thesis and any publication report anonymous rater codes only. No names or e-mail addresses will be published.</li>
+  <li><b>Voluntary and free.</b> Taking part is voluntary and unpaid, and there is no cost to the rater. A rater may stop at any time.</li>
+  <li><b>No legal advice is sought or given.</b> Raters judge the quality of the assistant's answers against reference answers; their scores are not used as legal opinions.</li>
+</ul>
+
+<!-- ===================================================== 9 -->
+<h2 class="page-break">9. Contact</h2>
+<p>Questions about the study or the scoring page may be addressed to any member of the thesis group by e-mail:</p>
+<p class="tcap"><b>Table 4.</b> Thesis group</p>
+<table class="team">
+  <tr><th>#</th><th>Name</th><th>Student ID</th><th>E-mail</th></tr>
+  <tr><td>1</td><td>Niloy Paul</td><td>23-52773-2</td><td><a href="mailto:niloypauledu@gmail.com">niloypauledu@gmail.com</a></td></tr>
+  <tr><td>2</td><td>Arnob Sarker Supta</td><td>23-52080-2</td><td><a href="mailto:arnobsarkersupta.main@gmail.com">arnobsarkersupta.main@gmail.com</a></td></tr>
+  <tr><td>3</td><td>Nipa Akter</td><td>23-51573-2</td><td><a href="mailto:nipaakternilima9@gmail.com">nipaakternilima9@gmail.com</a></td></tr>
+  <tr><td>4</td><td>MD. Farhat Anjum</td><td>23-52028-2</td><td><a href="mailto:shihabcoc39@gmail.com">shihabcoc39@gmail.com</a></td></tr>
+</table>
+<p style="margin-top:10pt">Department of Computer Science, American International University-Bangladesh (AIUB).</p>
+<p>Scoring page: <b>https://ainsutro-scoring-app.web.app</b></p>
+<p style="margin-top:12pt">Thank you for your time and expertise.</p>
+</body>
+</html>

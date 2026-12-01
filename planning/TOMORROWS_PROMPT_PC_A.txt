@@ -31,7 +31,7 @@ State (30 Nov 16:31):
 - Temperature guard v2 (benchmark/temp_guard.sh start|stop|status) on both PCs (needs sudo; stops at shutdown).
 - Add-on test sets (frozen sets unchanged): eval/data/test_files_only.jsonl (36) and eval/data/test_banglish.jsonl (36). Their before-runs (~3 Dec) are prepared in benchmark/ADDON_RUNS.md: PC A runs Gemma FIRST (it fills route-cache.jsonl and file-cache.jsonl for the 72 new questions), pushes the caches, then PC B runs the 30B, then PC A the 80B, then 80B judging.
 - Scoring page (live): button "Switch to Question Rating" / "Switch to Answer Rating"; title label "Before fine-tuning: Answer Scoring" / "Question Rating". Questions rating has 513 questions (store @15). Human status 30 Nov 15:15: 14 answers rated, 0 / 513 questions rated.
-- Invitation PDFs on the Desktop (not in git; sources ~/Documents/AinSutro-application): 5- and 10-page updated to 513 questions; new AinSutro_Scoring_Page_Application_with_Question_Rating.pdf (13 pages).
+- Invitation PDFs + sources now in planning/documents/applications/, expert-review question documents in planning/documents/question-set/ (in git since 1 Dec, pushed unchanged by user decision): 5- and 10-page updated to 513 questions; new AinSutro_Scoring_Page_Application_with_Question_Rating.pdf (13 pages).
 
 Decisions: NO model comparisons (score.py compare) until I say the human scoring is finished (then one final comparison of the base models under three judges, humans / Claude / 80B, on exactly the human-rated answers; Claude scores exactly those after you give me the token estimate and I say yes; plus a plots notebook). All GGUF exports happen on PC A only. The fine-tuned bge-m3 index is built once on PC A and copied to PC B. Never answer and judge at the same time. Don't rate real questions while testing.
 
@@ -52,7 +52,7 @@ Log every change or action on this PC in planning/THESIS_LOG_PC_A.md (dated with
 
 Thesis: "Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering". We do fine-tuning AND privacy (planning/PRIVACY_PLAN.md).
 
-When I say "commit": git pull --rebase, then commit/push PC A's files. Never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json), personal e-mails, or the scoring page link. finetune/work/: only the target files (targets-pcA.jsonl when COMPLETE, targets-pcA-fix.jsonl, targets-pcB.jsonl, targets-pcB-extra.jsonl), key lists and the gzipped sft files may be committed (the user agreed); never finetune/models/ or finetune/out/.
+When I say "commit": git pull --rebase, then commit/push PC A's files. Never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json), personal e-mails, or the scoring page link (exception, user decision 1 Dec: the documents in planning/documents/ are pushed unchanged). finetune/work/: only the target files (targets-pcA.jsonl when COMPLETE, targets-pcA-fix.jsonl, targets-pcB.jsonl, targets-pcB-extra.jsonl), key lists and the gzipped sft files may be committed (the user agreed); never finetune/models/ or finetune/out/.
 
 When I tell you to stop: stop the watcher first, then the run by its exact PID (never a pgrep/pkill pattern that can match your own shell), check the targets file (rows, broken lines), and log it.
 

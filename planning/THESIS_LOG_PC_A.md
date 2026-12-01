@@ -24,7 +24,14 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
-### 1 Dec 2026, 10:50 (PC A): one git branch `main`; start prompt moved into the repo (user)
+### 1 Dec 2026, 10:41 (PC A): all project documents moved into `planning/documents/` and pushed (user)
+- **User request:** keep all documents (applications, question documents) in the project under `planning/`, in git.
+- **Moved (not copied):** `~/Documents/AinSutro-application/*` (5 application PDFs incl. the dated old versions, 5 HTML sources, `figures/` 20 PNGs) → **`planning/documents/applications/`** (the folder in `~/Documents` removed; the 3 PDFs on the Desktop were byte-identical (`cmp`) and removed); `~/Desktop/AinSutro_Legal_Question_Set_Expert_Review{,_29Nov}.{docx,pdf}` → **`planning/documents/question-set/`**. 30 MB in total. `planning/documents/README.md` lists what each file is and how it is built. `eval/expert_review/build.sh` now writes to `planning/documents/question-set/` by default (was `~/Desktop`); the benchmark is untouched.
+- **Decision (user, asked twice):** the GitHub repo is **public**; the application PDFs/HTML contain the Scoring Page link and team Gmail addresses, the question documents Gmail addresses. The user was told (1) they stay in the git history even if deleted later and (2) the page has no allow-list, so anyone with the link can sign in and rate. The user chose both times to **push everything unchanged**. Follow-up: watch the human ratings for unknown raters (`human.py status`).
+- Left on the Desktop: `useful code.txt` (user's own), `Questionss/` (raw screenshots; already copied into `figures/qrate-*.png`).
+- Start prompt and memory updated to the new paths.
+
+### 1 Dec 2026, 10:38 (PC A): one git branch `main`; start prompt moved into the repo (user)
 - **Branch (user: "everything in one branch, main"):** `origin/main` (a78e820) was a strict ancestor of `benchmark-setup` (66 commits ahead, nothing only on main), so **no merge commit was needed**: `main` was fast-forwarded to 6d4b3dc without touching any file (`git fetch . benchmark-setup:main`, then `git checkout main` on the same commit, upstream `origin/main`, pushed). The target run (PID 97034) and watcher (97498) kept running (2,260 rows at the switch). Tag `baseline-v1` unchanged; no code reads the branch name (only docs did). GitHub's default branch was already `main`.
 - **Remote `benchmark-setup` kept for now:** it is deleted only after PC B has switched to `main`; until then a PC B push to it would only recreate the split.
 - **Start prompt:** `~/Desktop/Tomorrows promt.txt` moved to **`planning/TOMORROWS_PROMPT_PC_A.txt`** (its end-of-day line now names this file); PC B keeps its own `planning/TOMORROWS_PROMPT_PC_B.txt` (each PC edits only its own file, so no conflicts). Docs updated: `CLAUDE.md` (Git line), `planning/NEXT_STEPS.md` (top), `benchmark/SECOND_PC.md` (checkout `main`).

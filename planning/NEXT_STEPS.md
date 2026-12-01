@@ -11,7 +11,7 @@ Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (moved from the Desktop o
 | **Temperature guard v2** | `benchmark/temp_guard.sh start\|stop\|status` (sudo) on both PCs; restart after every reboot |
 | **Add-on test sets** | before-runs ~3 Dec: exact commands and order in **`benchmark/ADDON_RUNS.md`** (Gemma on PC A first: it fills route/file caches for the 72 new questions; push them; then PC B 30B; then PC A 80B; then 80B judging) |
 | **Scoring page** | live: button **Switch to Question Rating / Switch to Answer Rating**, title label **Before fine-tuning: Answer Scoring** / **Question Rating** (30 Nov). Human status 30 Nov 15:15: 14 answers rated, 0 / 513 questions rated |
-| **Invitation PDFs** (Desktop, not in git) | 5- and 10-page updated to **513 questions** (answers unchanged); new `AinSutro_Scoring_Page_Application_with_Question_Rating.pdf` (13 pages, section 6.6 + screenshots) |
+| **Invitation PDFs** (since 1 Dec in `planning/documents/applications/`, in git; question-set docs in `planning/documents/question-set/`) | 5- and 10-page updated to **513 questions** (answers unchanged); new `AinSutro_Scoring_Page_Application_with_Question_Rating.pdf` (13 pages, section 6.6 + screenshots) |
 | **Decided 30 Nov** | keep the 80B as teacher and the same 3 models (no new model); bias handled by humans + Claude as independent judges |
 | **Next** | finish targets → `build_sft.py` → training (PC A 80B QLoRA; PC B Gemma, then 30B) → exports on PC A + add-on before-runs (~3 Dec) → after-runs → judging → `eval/stats.py` |
 
