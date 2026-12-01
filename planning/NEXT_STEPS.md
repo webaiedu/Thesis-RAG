@@ -1,6 +1,6 @@
 # State at 30 Nov 16:31 (PC A stopped for the day) → resume next session
 
-Start prompt: `~/Desktop/"Tomorrows promt.txt"` (PC A). Details: `planning/THESIS_LOG_PC_A.md`, 30 Nov entries (15:13–16:31).
+Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (moved from the Desktop on 1 Dec; PC B: `planning/TOMORROWS_PROMPT_PC_B.txt`). **Git: one branch `main` since 1 Dec 2026** (`benchmark-setup` fast-forwarded into it; the remote `benchmark-setup` is deleted once PC B has switched). Details: `planning/THESIS_LOG_PC_A.md`, 30 Nov entries (15:13–16:31).
 
 | Item | Status |
 |---|---|

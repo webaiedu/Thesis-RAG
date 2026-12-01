@@ -24,6 +24,19 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 1 Dec 2026, 10:50 (PC A): one git branch `main`; start prompt moved into the repo (user)
+- **Branch (user: "everything in one branch, main"):** `origin/main` (a78e820) was a strict ancestor of `benchmark-setup` (66 commits ahead, nothing only on main), so **no merge commit was needed**: `main` was fast-forwarded to 6d4b3dc without touching any file (`git fetch . benchmark-setup:main`, then `git checkout main` on the same commit, upstream `origin/main`, pushed). The target run (PID 97034) and watcher (97498) kept running (2,260 rows at the switch). Tag `baseline-v1` unchanged; no code reads the branch name (only docs did). GitHub's default branch was already `main`.
+- **Remote `benchmark-setup` kept for now:** it is deleted only after PC B has switched to `main`; until then a PC B push to it would only recreate the split.
+- **Start prompt:** `~/Desktop/Tomorrows promt.txt` moved to **`planning/TOMORROWS_PROMPT_PC_A.txt`** (its end-of-day line now names this file); PC B keeps its own `planning/TOMORROWS_PROMPT_PC_B.txt` (each PC edits only its own file, so no conflicts). Docs updated: `CLAUDE.md` (Git line), `planning/NEXT_STEPS.md` (top), `benchmark/SECOND_PC.md` (checkout `main`).
+- **Documents folder (`planning/documents/`): waiting for the user's choice.** The GitHub repo is **public** (API 200 without login). The invitation PDFs and their HTML sources contain the Scoring Page link and team Gmail addresses; the expert-review PDF/DOCX contain Gmail addresses. The standing rule is to never commit the link or personal e-mails, so these files were not moved into git yet.
+
+### 1 Dec 2026, 10:27 (PC A): teacher targets resumed (shard 0/2) after a reboot
+- **Pulled:** already up to date (6d4b3dc). PC B has pushed nothing since its 16:37 stop (3,168 / 3,532, 364 left); its half is not complete yet.
+- **Checks before the resume:** the PC had rebooted (up 5 min at 10:25); the 80B was loaded at **131072 / Parallel 4** (idle). `targets-pcA.jsonl` intact: 2,190 rows, 0 broken lines (ends with a newline), 2,190 unique keys, 2,089 ok. Temperature guard was not running after the reboot; the user started it with sudo (PID 96238, v2, ceiling 2,400 MHz, GPU 37 C).
+- **Resumed 10:26:** same command as 30 Nov (`make_targets.py … --out finetune/work/targets-pcA.jsonl --shard 0/2 --workers 4`), log `eval/runs/logs/targets-pcA-1dec.log`; first line "1274 targets to write (2190 done)". **Run PID 97034.**
+- **Watcher:** dated copy `eval/runs/logs/targets-watch-pcA-1dec.sh` (only log names changed; keeps the 80B at 131072), log `targets-watch-pcA-1dec.log`. **Watcher PID 97498** ("watcher started (run pid 97034, context 131072)").
+- Expected: ~3 h 25 min alone at ~6.2 / min (ends ~13:50), shorter if PC B takes part of the rest by key list once its own half is complete.
+
 ### 30 Nov 2026, 16:45 (PC A): PC B stopped for the day; its numbers taken over (pulled 4505c28)
 - **PC B `targets-pcB.jsonl` at its 16:37 stop:** **3,168 / 3,532**, 2,995 ok (94.5%), 0 errors, 0 broken lines, 3,168 unique keys, all with `prompt_sha`; first 2,511 lines byte-identical to the 14:17 checkpoint. **364 left** (~50 min at PC B's ~7.3 / min). Not pushed (only when complete); sha256 at the stop is in PC B's log.
 - **Privacy so far (PC B):** pii_ask 69 / 91 ok (75.8%): **19 wrong language** (all "Bangla question, 0.00 Bangla letters" = English refusal) + **3 leaks** caught (`q-451be7a0f01f|mid|low|privacy` = the "refuses, then leaks name/village/DOB" example; `q-b18160995e59|high|low|privacy`; `q-3ba9b197df92|mid|high|privacy`); benign 57 / 58 (1 wrong language). All keys listed in PC B's log (also 69 wrong-language `train` rejections over the whole shard: 22 Bangla answered with too little Bangla, 47 English with too much Bangla).

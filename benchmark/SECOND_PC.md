@@ -19,7 +19,7 @@ Both PCs are DGX Spark (same hardware), each used 09:15–16:30 with nothing ove
    ```bash
    cd ~/Desktop   # or wherever PC B keeps projects
    git clone https://github.com/webaiedu/Thesis-RAG.git "Thesis-RAG PC-B"
-   cd "Thesis-RAG PC-B" && git checkout benchmark-setup
+   cd "Thesis-RAG PC-B" && git checkout main   # one branch only since 1 Dec 2026 (was benchmark-setup)
    ```
    **About the space in the path:** scripts inside a Python venv have a path-based first line (`#!`), and that line breaks when the path contains a space. So always call Python tools as `python -m pip ...` and `python -m uvicorn ...`, never as bare `pip` or `uvicorn`. If anything still fails because of the space, use the folder `Thesis-RAG-PC-B` instead; only the folder name differs, nothing else.
 2. **Copy the files that aren't in Git from PC A.** `git clone` brings the code, test sets, law data (`backend/data`) and all results. It does **not** bring these:
