@@ -24,6 +24,11 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 1 Dec 2026, 14:32 (PC A): add-on before-runs, Gemma COMPLETE (864 answers); caches filled and pushed
+- Chain `addon-gemma.sh` (PID 498587) ended 14:31 "ALL GEMMA ADDON DONE": **B0 (with RAG)** `runs/B0/gemma-fileonly` 324 + `gemma-banglish` 324 (36 questions × 9 settings each, mode auto); **N0 (no RAG)** `runs/N0/gemma-fileonly` 108 + `gemma-banglish` 108 (× 3, mode general). 0 errors, 0 empty, 0 `<think>`, 0 cut; unique keys. ~50 min in total (13:41–14:31).
+- **Caches** (append only, 0 lines changed): `route-cache.jsonl` 441 → **513** (all 72 add-on questions routed), `file-cache.jsonl` 40 → **76** (all 36 file-only files: text layer / OCR / photo + vision by Gemma). PC B no longer runs add-on answers (PC A does the 30B too, if the GGUF sha matches); the caches make the 30B and 80B runs use the same router decisions and file text.
+- Not judged yet (judging after all three models' answers, with the 80B, 2 Dec).
+
 ### 1 Dec 2026, 14:24 (PC A): PC B froze (100% memory) after starting Gemma training; memory watchdog + memory cap
 - **Reported by the user:** after the Gemma training started on PC B, system memory reached 100% (~130 GB) and PC B crashed. PC B's own memory test (13:23–13:47) had a **peak of 39.2 GiB** GPU memory, so one Gemma run alone should not fill the memory.
 - **Likely causes (to be confirmed on PC B from the previous boot's kernel log):** (1) **two training processes at once** (the first full run on the old data was still finishing its step after the STOP when the run on the new data started); (2) **page cache**: on the GB10 the GPU and Linux share the 128 GB and file reads fill the page cache (PC B found at 13:19 that CUDA then sees almost no free memory); PC A had suggested hashing the 18.5 GB 30B GGUF *during* training (PC A's mistake: large file reads only while nothing trains).
