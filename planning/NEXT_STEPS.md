@@ -1,3 +1,20 @@
+# State at 1 Dec 15:35 (PC A stopped for the day; PC B stuck at boot) → resume next session
+
+Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (PC B: `planning/TOMORROWS_PROMPT_PC_B.txt`). Details: `planning/THESIS_LOG_PC_A.md`, 1 Dec entries. **Git: one branch `main`.**
+
+| Item | Status |
+|---|---|
+| **Teacher targets** | **all 6,996 done** (targets-pcA 2,946 + targets-pcB 3,532 + targets-pcB-extra 518; sha256 in `finetune/transfer-sha256.txt`) |
+| **Privacy repair pass** | 144 re-asked with a teacher-only language/no-repeat rule: wrong language 100 / 100 fixed, leaks 32 / 44 fixed (12 still leak, rejected); pii_ask ok 69.2% → 96.8% |
+| **SFT data** | **sft-train 6,370 / sft-dev 283** (23 examples removed: their law sections overlapped the file-only add-on set; `clean_train.py` + `build_sft.py` now check all 4 test sets; 0 overlap) |
+| **Add-on before-runs** | **Gemma done** (B0 324 + 324 with RAG, N0 108 + 108 without RAG, 0 errors); caches filled (route 513, file 76). Next: 30B (on PC A if its GGUF sha = PC B's) and 80B answers, then 80B judging of all; then the B0 add-on answers onto the Scoring Page (`human.py` extension) |
+| **Loading fix** | transformers 5 kept every mmapped weight file counted as used until loading ended (30B bf16 > 110 GB, 80B ~230 GB) → `train.py` reads with **pread** (30B peak 67 GB, 80B 4-bit loads with 37 GB free) and loads onto the GPU directly |
+| **80B QLoRA** | experts split into Linear layers (`finetune/split_experts.py`, identical math, 79.31 B params 4-bit-able); loads; first step on the longest examples > 4.5 min (stopped; no speed figure yet); `causal_conv1d` missing → slow fallback (install = proposal) |
+| **Safeguards** | `finetune/memwatch.sh` with every training run; `systemd-run` cap (not GPU memory); drop the page cache before training; never two big jobs at once |
+| **PC B** | Gemma training on the new data froze PC B (100% memory); stuck at the NVIDIA logo at 15:35; needs a hard restart; then check cause (journalctl -b -1), resume only if `run.json` data_sha256 train = 82c714ca… |
+| **Next** | PC A: 30B + 80B add-on answers → judging → Scoring Page → 80B speed test → 80B training (day sessions). PC B: Gemma, then 30B (with the pread fix) |
+
+---
 # State at 30 Nov 16:31 (PC A stopped for the day) → resume next session
 
 Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (moved from the Desktop on 1 Dec; PC B: `planning/TOMORROWS_PROMPT_PC_B.txt`). **Git: one branch `main` since 1 Dec 2026** (`benchmark-setup` fast-forwarded into it; the remote `benchmark-setup` is deleted once PC B has switched). Details: `planning/THESIS_LOG_PC_A.md`, 30 Nov entries (15:13–16:31).
