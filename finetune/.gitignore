@@ -8,6 +8,10 @@ work/*
 !work/targets-pcA.jsonl
 !work/targets-pcA-fix.jsonl
 !work/targets-pcB.jsonl
+!work/targets-pcB-extra.jsonl
+!work/targets-privacy-fix.jsonl
+!work/keys-*.txt
+!work/keys-*.tsv
 !work/sft-train.jsonl.gz
 !work/sft-dev.jsonl.gz
 prompts/dist/
