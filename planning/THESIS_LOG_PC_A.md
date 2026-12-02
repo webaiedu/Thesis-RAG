@@ -24,6 +24,10 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 2 Dec 2026, 16:36 (PC A): stopped for the day (user: "stop for today, push, update the prompt")
+- Checked: nothing running (no eval, no training, no retrieval server), LM Studio has no model loaded, mem guard running; everything pushed (`d9a046d`, `98f2506`), `main` = `origin/main`. Not committed on purpose: the user's own `README.md` edit, `eval/data/human/question_reviews.jsonl` (untracked, not mine), `eval/runs/logs/` (local logs).
+- Start prompt for 3 Dec written (`planning/TOMORROWS_PROMPT_PC_A.txt`): user runs temp guard + drop_caches first; Claude first asks the user to confirm the order (Scoring Page → Gemma training → add-on judging → 30B training) and when to retry the 30B loop answer; then the Gemma memory test and training day 1.
+
 ### 2 Dec 2026, 16:33 (PC A): 80B add-on COMPLETE (864); all add-on answers done except one 30B loop; stopped for the day
 - **80B add-on answers (PID 500396, 13:13–16:32):** B0 file-only 324, B0 Banglish 324 (1 LM Studio "Content-only format" error at 15:29, saved on try 2), N0 file-only 108, N0 Banglish 108; **864 / 864, 0 errors, 0 cut saved, nothing redone longer**; caches unchanged ("caches unchanged (OK)", chain's own check). User at 16:28: "let it finish" (instead of the 16:30 stop); it ended 16:32.
 - **Run-config git:** the B0 file-only run records `408bf48`, the other three `c5a72dd` (the 30B commit made in between); `git diff 408bf48 c5a72dd -- backend/src retrieval eval/config.json eval/data` is empty, so the code, config and test sets are identical; `dirty: false` everywhere.
