@@ -3,11 +3,18 @@ For: 2 Dec 2026 (or the next session)     Written: 1 Dec 2026, 15:35 (PC A stopp
 =====================================================================================
 
 BEFORE YOU PASTE THE PROMPT (in a normal terminal, NOT the ! prompt: sudo needs your password)
+*** 3 Dec: GEMMA TRAINING STARTS TODAY. Steps 1 AND 2 are REQUIRED before Claude starts it (Claude checks both). ***
+*** Claude: FIRST ask the user to CONFIRM the plan of 2 Dec before doing anything: (a) all add-on answers onto the
+    Scoring Page, (b) Gemma training (day sessions, 2 epochs), (c) THEN the 80B judging of all 12 add-on runs,
+    (d) THEN the 30B training; the 80B is not fine-tuned. Unfinished 80B add-on answers (stopped 16:30 on 2 Dec): ask when.
+    Also open (user 2 Dec: "retry later like PC B"): 30B add-on N0|bl-a0b626e75078|mid|mid|auto|general loops (cut at
+    12,000 three times); load the 30B, retry alone, then in a batch of 2, until saved; same code and caps; ask when. ***
 0. The memory guard starts by itself after every boot (benchmark/mem_guard.sh, autostart on); check: bash benchmark/mem_guard.sh status
 1. Start the temperature guard (it stops on every shutdown):
      cd ~/Desktop/Thesis-RAG && sudo bash benchmark/temp_guard.sh start
    It must print "temp guard: started". Check later: bash benchmark/temp_guard.sh status
-2. Empty the page cache (on the Spark, cached file data looks like used GPU memory):
+2. Empty the page cache (on the Spark, cached file data looks like used GPU memory; without this, training
+   sees almost no free GPU memory, as on PC B on 1 Dec):
      sync; echo 3 | sudo tee /proc/sys/vm/drop_caches        (prints 3)
 3. Then:
      cd ~/Desktop/Thesis-RAG

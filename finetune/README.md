@@ -40,6 +40,7 @@ Per model: E1 (bge-m3 FT + base LLM), E2 (bge-m3 + FT LLM), E3 (both) = 3 × (3,
 
 ## Before/after statistics (`eval/stats.py`)
 Pairs answers by (question, effort, technicality); unit = question (settings averaged first); paired t-test, Wilcoxon, bootstrap 95% CI, Cohen's d_z, Holm across metrics, exact McNemar for yes/no metrics. Comparisons per model: B0→E1, B0→E2, B0→E3, N0→N1, and the {RAG, no RAG} × {base, FT} 2 × 2. Results in `eval/runs/stats/` (committed).
+**80B not fine-tuned (user, 2 Dec):** model-vs-model tests (base 80B vs 30B/Gemma; fine-tuned vs base 80B), metric and margin fixed in advance in **`planning/STATS_PLAN.md`**; run only after the human scoring is finished.
 
 ## Risks
 - **80B QLoRA** on aarch64 + CUDA 13: bitsandbytes and the Qwen3-Next kernels must work here; `train.py --inspect` and `--max-steps 5` show it within ~30 min. If it cannot run, that is reported as a result and the other two continue.
