@@ -54,7 +54,7 @@ Log every change or action on this PC in planning/THESIS_LOG_PC_A.md (dated with
 
 Thesis: "Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering". We do fine-tuning AND privacy (planning/PRIVACY_PLAN.md). Every new test set must be added to finetune/clean_train.py and build_sft.py checks before training.
 
-When I say "commit": git pull --rebase, then commit/push PC A's files. Never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json) or the scoring page link (the repo is public). finetune/work/: only target files, key lists, sft-*.gz and sft-stats.json may be committed; never finetune/models/ or finetune/out/.
+When I say "commit": git pull --rebase, then commit/push PC A's files. Never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json) or the scoring page link (the repo is public). (Exception, user decision 1 Dec: the documents in planning/documents/ are pushed unchanged.) finetune/work/: only target files, key lists, sft-*.gz and sft-stats.json may be committed; never finetune/models/ or finetune/out/.
 
 When I tell you to stop: stop the watcher first, then the run by its exact PID (never a pgrep/pkill pattern that can match your own shell), check the output, and log it.
 
