@@ -24,6 +24,17 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 2 Dec 2026, 16:33 (PC A): 80B add-on COMPLETE (864); all add-on answers done except one 30B loop; stopped for the day
+- **80B add-on answers (PID 500396, 13:13–16:32):** B0 file-only 324, B0 Banglish 324 (1 LM Studio "Content-only format" error at 15:29, saved on try 2), N0 file-only 108, N0 Banglish 108; **864 / 864, 0 errors, 0 cut saved, nothing redone longer**; caches unchanged ("caches unchanged (OK)", chain's own check). User at 16:28: "let it finish" (instead of the 16:30 stop); it ended 16:32.
+- **Run-config git:** the B0 file-only run records `408bf48`, the other three `c5a72dd` (the 30B commit made in between); `git diff 408bf48 c5a72dd -- backend/src retrieval eval/config.json eval/data` is empty, so the code, config and test sets are identical; `dirty: false` everywhere.
+- **Add-on before-runs, all three models:** Gemma 864 / 864, 30B **863 / 864** (`N0|bl-a0b626e75078|mid|mid|auto|general` loops, retry later like PC B, user), 80B 864 / 864. Not judged yet (judging after the Gemma training, user).
+- **Speed (for planning):** the 80B took ~3 h 20 min for 864 (B0 file-only ~70 min incl. pilot, B0 Banglish ~90 min, N0 ~40 min); the 30B ~3 h incl. restarts; Gemma 50 min. The 80B did NOT loop on Banglish without RAG (0 cut), unlike the 30B (28 cut events).
+- **Stopped for the day:** watcher ended with the chain; LM Studio: all models unloaded; retrieval server stopped (PID 106522); mem guard + temp guard still running (temp guard stops at shutdown). Memory 106 GB available.
+
+### 2 Dec 2026, 14:00 (PC A): git push fixed (token instead of VS Code)
+- The push of `c5a72dd` hung 15 min: this PC has no git credentials of its own; pushes used VS Code's askpass, which stopped answering after this morning's reboot (no popup; `Git: Push` in VS Code did nothing). Push stopped by PID (515507, helper 515509); nothing lost.
+- **Fix (user):** GitHub fine-grained personal access token (free; only Thesis-RAG; Contents read/write; Metadata read-only is GitHub's fixed default), `git config --global credential.helper store` (`~/.git-credentials`, mode 600), pushed from a normal terminal: `408bf48..c5a72dd main -> main`. Test from Claude's shell: `git push --dry-run` OK, so later pushes work without VS Code. Token expires after ~90 days.
+
 ### 2 Dec 2026, 13:15 (PC A): 30B add-on 863 / 864 (one repeatable loop); 80B add-on answers started
 - **N0 30B Banglish (after the 12:42 restart):** the 12:42 loop key `bl-28e7aef29827` mid/auto **recovered** when batched (saved complete). Try 1: 92 written, 2 errors (`bl-ab17f36918b8` low/auto cut at 6,000; `bl-a0b626e75078` mid/auto cut at 12,000); try 2: `bl-ab17f36918b8` saved, **`N0|bl-a0b626e75078|mid|mid|auto|general` cut at 12,000 again (3rd time) → repeatable loop, not saved.** Chain: "STOP: N0/qwen3-30b-banglish has 107 / 108".
 - **30B add-on total: 863 / 864** (B0 file-only 324, B0 Banglish 324, N0 file-only 108, N0 Banglish 107); every saved answer complete; `cut.jsonl` of N0 Banglish: 28 cut events. **Finding for the thesis:** the 30B writes very long or looping answers on **Banglish without RAG** (17 + 5 redone longer in this run alone), not seen with RAG or with Gemma.

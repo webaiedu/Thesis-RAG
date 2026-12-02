@@ -1,3 +1,19 @@
+# State at 2 Dec 16:35 (PC A stopped for the day; PC B still down) → resume 3 Dec
+
+Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`**. Details: `planning/THESIS_LOG_PC_A.md`, 2 Dec entries. **Git: one branch `main`; pushes use a saved GitHub token (since 2 Dec).**
+
+| Item | Status |
+|---|---|
+| **PC B** | stuck at boot since 1 Dec (memory + temperature); may be out for days. **Nothing thesis-relevant is only on PC B** (all results, targets, SFT data, base weights in git / on PC A) |
+| **Decisions 2 Dec (user)** | **all fine-tuning on PC A**; **80B NOT fine-tuned** (compute); Gemma + 30B with the same recipe, **2 epochs, day sessions only** (STOP at 16:30, resume next morning). Order: add-on answers onto the Scoring Page → **Gemma training (from 3 Dec)** → 80B judging of all 12 add-on runs → **30B training**. User to **confirm this again on 3 Dec morning** |
+| **Add-on before-runs** | **Gemma 864, 30B 863 (1 loop: N0 `bl-a0b626e75078` mid/auto; retry later like PC B), 80B 864**; 0 errors otherwise; caches unchanged. **Not judged** (after Gemma training) |
+| **Statistics plan** | **`planning/STATS_PLAN.md`** written before any comparison (80B vs 30B/Gemma, fine-tuned vs base 80B; paired t-test + Wilcoxon + bootstrap CI; margin δ = 0.25 proposed); run only after the human scoring |
+| **Estimates** | Gemma ~21–23 h (~3–4 day sessions); 30B ~45–65 h (~7–10 sessions, rough; memory/speed test first); judging 2,592 answers ~2–2.5 h |
+| **Training safety (every start)** | user: temp guard start + drop_caches (sudo); Claude: check both (`torch.cuda.mem_get_info()` ≥ ~110 GiB free), GPU alone, memory test first, memwatch + mem_guard + systemd-run, checkpoints every 20 steps |
+| **Finding** | the 30B writes very long / looping answers on **Banglish without RAG** (28 cut events); Gemma and the 80B did not |
+| **Next** | 3 Dec: confirm order → Gemma memory test → Gemma training (day 1); during training (no GPU): add-on B0 answers onto the Scoring Page |
+
+---
 # State at 1 Dec 15:35 (PC A stopped for the day; PC B stuck at boot) → resume next session
 
 Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (PC B: `planning/TOMORROWS_PROMPT_PC_B.txt`). Details: `planning/THESIS_LOG_PC_A.md`, 1 Dec entries. **Git: one branch `main`.**
