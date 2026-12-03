@@ -375,6 +375,78 @@ def push_qreview_addons(args):
           f"queue +{store_call('admin_qbuild')['added']}")
 
 
+ADDON_TESTS = (("fileonly", HERE / "data" / "test_files_only.jsonl", "-fileonly"),
+               ("banglish", HERE / "data" / "test_banglish.jsonl", "-banglish"))
+
+
+def answer_row(a, model, used):
+    """One Answers row, exactly as export() writes it (same columns, same route text and source labels)."""
+    srcs = []
+    for s in a.get("sources", []):
+        srcs.append({"id": s["id"], "label": source_label(s), "kind": s.get("kind", "act")})
+        used.add(s["id"])
+    route = a.get("route") or {}
+    route_txt = route.get("type", "") + (": " + ", ".join(d.get("label", d.get("id", "")) for d in route.get("domains", []))
+                                         if route.get("domains") else "")
+    e, t = setting(a)
+    return [a["key"], a["id"], model, (a.get("meta") or {}).get("modelLabel", model), e, t,
+            route_txt, cell(a.get("corrected") or ""), cell(a["reply"]), json.dumps(srcs, ensure_ascii=False), a.get("file") or ""]
+
+
+def push_addons(args):
+    """Answer rating, add-on sets (3 Dec 2026): the B0 answers (with RAG, 9 settings) of all 3 models on the file-only
+    (C-001…) and Banglish (D-001…) questions, B0/<model>-fileonly and B0/<model>-banglish = 3 x 648 answers. Their
+    questions are already in the store (push-qreview-addons, ranks 10001+/20001+, so in each group they come after
+    the original questions, as in the Questions rating). Refuses unless every model has all 9 answers of every add-on
+    question. Sends the cited chunks, then the answers (each question x model's 9 rows together, as the queue needs),
+    then builds the queue and checks it grew by exactly 72 questions x 3 models. Rows already in the store are skipped;
+    existing answers, ratings and the queue's old rows are not touched. N0 (no RAG) is judged by the 80B only."""
+    head = ["key", "qid", "model", "model_label", "effort", "technicality", "route", "corrected", "reply", "sources", "file"]
+    rows, used, qids = [], set(), []
+    for name, path, suffix in ADDON_TESTS:
+        test = S.load_test(path)
+        qids += list(test)
+        for model in MODEL_ORDER:
+            p = RUNS / (MODELS[model] + suffix) / "answers.jsonl"
+            ans = {(a["id"], *setting(a)): a for a in S.read_jsonl(p)} if p.exists() else {}
+            missing = [(q, e, t) for q in test for e in EFFORTS for t in TECHS if not (ans.get((q, e, t)) or {}).get("reply")]
+            if missing:
+                sys.exit(f"{model} {name}: {len(missing)} of {len(test) * 9} answers missing (first {missing[0]}); not sending anything")
+            for q in test:
+                for e in EFFORTS:
+                    for t in TECHS:
+                        rows.append(answer_row(ans[(q, e, t)], model, used))
+    if len({r[0] for r in rows}) != len(rows):
+        sys.exit("duplicate answer keys; not sending anything")
+    ch = S.chunks()
+    missing_chunks = sorted(i for i in used if i not in ch)
+    crow = [[i, cell(ch[i].get("text", ""))] for i in sorted(used) if i in ch]
+    want_bundles = len(qids) * len(MODEL_ORDER)
+    print(f"add-on answers: {len(rows)} rows = {len(qids)} questions x {len(MODEL_ORDER)} models x 9 settings "
+          f"({want_bundles} bundles); {len(crow)} cited chunks"
+          + (f"; {len(missing_chunks)} cited ids not in the database: {missing_chunks[:3]}" if missing_chunks else ""))
+    if args.dry:
+        print("dry run: first", rows[0][:7], "\n         last ", rows[-1][:7])
+        return
+    for tab_name, hd, body in (("chunks", ["id", "text"], crow), ("answers", head, rows)):
+        added, part, size = 0, [], 0
+        for r in body + [None]:
+            if r is not None:
+                part.append(r)
+                size += sum(len(str(v).encode()) for v in r) + 20
+            if part and (r is None or size > 1_500_000):
+                res = store_call("admin_import_rows", {"name": tab_name, "rows": [hd] + part})
+                if res.get("left"):
+                    sys.exit(f"{tab_name}: the store stopped early ({res}); run push-addons again (rows already in are skipped)")
+                added += res["added"]
+                part, size = [], 0
+        print(f"{tab_name}: {len(body)} rows, {added} new")
+    q = store_call("admin_build_queue")["added"]
+    print(f"new bundles in the queue: {q} (expected {want_bundles} on the first push)")
+    if q != want_bundles:
+        print("CHECK: the queue did not grow by the expected number (already pushed before? questions missing in the store?)")
+
+
 def pull_qreviews():
     """Every keep/remove choice of the questions rating (rater ids anonymous) -> data/human/question_reviews.jsonl."""
     rows = store_call("admin_qratings")
@@ -675,6 +747,8 @@ def main():
     p = sub.add_parser("push-qreview-addons", help="questions rating: add the add-on sets (C-001… file-only, D-001… Banglish)")
     p.add_argument("--set", choices=["all", "fileonly", "banglish"], default="all")
     p.add_argument("--dry", action="store_true", help="build the rows and print a sample, send nothing")
+    p = sub.add_parser("push-addons", help="answer rating: add the add-on B0 answers (file-only C, Banglish D; 3 models x 648)")
+    p.add_argument("--dry", action="store_true", help="build and check the rows, send nothing")
     sub.add_parser("status")
     p = sub.add_parser("claude-batch")
     p.add_argument("--size", type=int, default=20)
@@ -682,7 +756,7 @@ def main():
     p.add_argument("file")
     sub.add_parser("analyze")
     a = ap.parse_args()
-    {"export": export, "push": push, "push-qreview": push_qreview, "push-qreview-addons": push_qreview_addons, "pull": pull, "status": status, "claude-batch": claude_batch, "claude-add": claude_add,
+    {"export": export, "push": push, "push-qreview": push_qreview, "push-qreview-addons": push_qreview_addons, "push-addons": push_addons, "pull": pull, "status": status, "claude-batch": claude_batch, "claude-add": claude_add,
      "analyze": analyze}[a.cmd](a)
 
 

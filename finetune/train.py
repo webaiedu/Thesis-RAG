@@ -191,10 +191,23 @@ def main():
     ap.add_argument("--config", required=True)
     ap.add_argument("--inspect", action="store_true")
     ap.add_argument("--max-steps", type=int, default=-1)
+    ap.add_argument("--gpu-cap-gib", type=float, default=0,
+                    help="hard cap on this process's GPU memory (PyTorch allocator); 0 = total minus 24 GiB")
     a = ap.parse_args()
     cfg = {**DEFAULTS, **json.loads(Path(a.config).read_text())}
     if a.inspect:
         return inspect(cfg)
+
+    # Hard GPU memory cap (3 Dec, user: training must never take all the memory). On the GB10 the GPU and Linux share
+    # one memory, and the systemd-run MemoryMax does not count CUDA memory, so the cap is set here: an allocation past
+    # it raises torch.OutOfMemoryError in this process only (tested 3 Dec: refused cleanly), instead of starving the
+    # PC. It changes nothing about the training itself (memory test 1 Dec: Gemma peak 39.2 GiB).
+    gpu_cap = None
+    if torch.cuda.is_available():
+        free_b, total_b = torch.cuda.mem_get_info()
+        gpu_cap = a.gpu_cap_gib if a.gpu_cap_gib > 0 else total_b / 2**30 - 24
+        torch.cuda.set_per_process_memory_fraction(min(1.0, gpu_cap * 2**30 / total_b))
+        log(f"GPU memory cap {gpu_cap:.1f} GiB (total {total_b / 2**30:.1f}, free now {free_b / 2**30:.1f})")
 
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from transformers import AutoTokenizer, Trainer, TrainingArguments, TrainerCallback, set_seed
@@ -231,6 +244,7 @@ def main():
         "lora_modules": len(targets), "trainable_params": trainable, "steps_per_epoch": steps_per_epoch,
         "versions": {"torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,
                      "python": platform.python_version()},
+        "gpu_cap_gib": gpu_cap,
     }
     if not smoke and (out / "run.json").exists():      # resumed: keep the first start time
         old = json.loads((out / "run.json").read_text())
@@ -272,6 +286,7 @@ def main():
                 control.should_training_stop = True
 
         def on_save(self, args, state, control, **kw):    # keep epoch ends + the newest resume point only
+            os.sync()                                     # new checkpoint on disk before the old one goes (power cut)
             for c in (out / "checkpoints").glob("checkpoint-*"):
                 s = int(c.name.split("-")[1])
                 if s != state.global_step and s not in epoch_ends:
@@ -298,14 +313,39 @@ def main():
     trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=dev,
                       data_collator=lambda b: collate(b, pad),
                       callbacks=[JsonLog()] if smoke else [JsonLog(), DaySessions()])
+    # resume only from a COMPLETE checkpoint (3 Dec): transformers writes trainer_state.json last, so a power cut
+    # during a save leaves a folder without it. Such folders are moved (never deleted) to out/incomplete-checkpoints/.
+    def complete(c):
+        try:
+            json.loads((c / "trainer_state.json").read_text())
+            return all((c / f).exists() and (c / f).stat().st_size > 0
+                       for f in ("adapter_model.safetensors", "optimizer.pt"))
+        except (OSError, ValueError):
+            return False
     ckpts = sorted((out / "checkpoints").glob("checkpoint-*"), key=lambda p: int(p.name.split("-")[1]))
+    for c in [c for c in ckpts if not complete(c)] if not smoke else []:
+        dest = out / "incomplete-checkpoints" / f"{c.name}-{datetime.now():%Y%m%d-%H%M%S}"
+        dest.parent.mkdir(exist_ok=True)
+        shutil.move(str(c), str(dest))
+        log(f"WARNING: {c.name} is incomplete (power cut or crash during a save?): moved to {dest}")
+        if int(c.name.split("-")[1]) in epoch_ends:
+            log(f"WARNING: it was an epoch end; {c.name} is removed from epoch_ends.json")
+            epoch_ends.remove(int(c.name.split("-")[1])); ends_file.write_text(json.dumps(epoch_ends))
+    ckpts = [c for c in ckpts if c.exists()]
     t0 = time.time()
     if ckpts and not smoke:
         log(f"resuming from {ckpts[-1].name}")
-    trainer.train(resume_from_checkpoint=str(ckpts[-1]) if ckpts and not smoke else None)
+    try:
+        trainer.train(resume_from_checkpoint=str(ckpts[-1]) if ckpts and not smoke else None)
+    except torch.OutOfMemoryError as e:
+        log(f"STOPPED: GPU memory cap {gpu_cap} GiB reached at step {trainer.state.global_step} ({str(e)[:200]}); "
+            f"the PC is fine; the last complete checkpoint is kept (resume with the same command)")
+        return 3
     if smoke:
         peak = torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else 0
-        log(f"memory test done: {a.max_steps} steps, peak GPU memory {peak:.1f} GiB, {(time.time() - t0) / 60:.1f} min; no adapter written")
+        res = torch.cuda.max_memory_reserved() / 2**30 if torch.cuda.is_available() else 0
+        log(f"memory test done: {a.max_steps} steps, peak GPU memory {peak:.1f} GiB (reserved {res:.1f}, cap {gpu_cap:.1f}), "
+            f"{(time.time() - t0) / 60:.1f} min; no adapter written")
         return 0
     if stop["asked"]:
         if stop_file.exists():
