@@ -24,6 +24,14 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 3 Dec 2026, 16:27 (PC A): Gemma training day 1 stopped cleanly at step 189 / 798; stopped for the day; next session 7 Dec (user: "after today we will start our work from 7 december")
+- **Stop:** the timer wrote `finetune/out/gemma-4-e4b-ft/STOP` at 16:25:02; train.py finished the step and logged "16:25:13 stopped at step 189: checkpoint saved; run the same command to continue" (`eval/runs/logs/train-gemma-3dec.log`), exit 0. train.py removed the STOP file. memwatch, monitor and timer ended by themselves; 0 GPU processes after the end; MemAvailable 114 GB.
+- **Checkpoint:** `checkpoints/checkpoint-189` complete (adapter 155 MB, optimizer 310 MB, scheduler, rng, `trainer_state.json` parses, global_step 189); it is the only one kept (newest only).
+- **Day 1 (12:13–16:25, 4 h 11 min):** **189 steps = 23.7%** (epoch 0.47; 399 steps per epoch), ~75 s/step on average (log). Training loss 1.46 (first rows) → **0.63** (step 185); **dev loss 0.661 at step 100** (the only dev evaluation so far, 319 s). The summary row `train_loss 0.7456` is the average over today's steps only.
+- **System:** lowest MemAvailable **50 GB** (during the dev evaluation), training cgroup peak **20 GB** (cap 28G), GPU 60–63 °C at ~94% use (temp guard did not need to step down), **0 WARN lines**. The 64 GiB GPU cap was never reached.
+- **Left:** 609 steps ≈ 12.7 h at ~75 s/step + 6 dev evaluations (~5 min each) ≈ **13–13.5 h ≈ 2 full day sessions** (7 and 8 Dec if each runs ~9:30–16:30). The epoch-1 adapter is saved at step 399.
+- **Next session 7 Dec** (no work 4–6 Dec): user drops the page cache, gives the go; resume with the same command and caps (resumes from checkpoint-189). Then 80B judging of the 12 add-on runs, then 30B training.
+
 ### 3 Dec 2026, 12:47 (PC A): commit (user: "commit")
 - Committed + pushed: this log, `finetune/train.py` (GPU cap, safe resume), `eval/human.py` (`push-addons`), `eval/HUMAN_GUIDE.md`, `benchmark/temp_guard_autostart.sh`, the 30B N0 Banglish run files (saved loop answer). Not committed on purpose: the user's `README.md` edit, `eval/data/human/question_reviews.jsonl`, `eval/runs/logs/` (logs and run scripts). Gemma training keeps running (writes only the gitignored `finetune/out/`).
 

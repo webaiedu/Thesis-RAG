@@ -1,68 +1,67 @@
-START PROMPT FOR PC A (this PC): NEXT SESSION AFTER 2 DEC
-For: 3 Dec 2026 (or the next session)     Written: 2 Dec 2026, 16:35 (PC A stopped for the day; PC B still down)
+START PROMPT FOR PC A (this PC): NEXT SESSION AFTER 3 DEC
+For: 7 Dec 2026 (no work 4-6 Dec)     Written: 3 Dec 2026, 16:27 (PC A stopped for the day; Gemma training paused at step 189 / 798)
 =====================================================================================
 
 BEFORE YOU PASTE THE PROMPT (in a normal terminal, NOT the ! prompt: sudo needs your password)
-*** 3 Dec: GEMMA TRAINING STARTS TODAY. Steps 1 AND 2 are REQUIRED before Claude starts it (Claude checks both). ***
-0. The memory guard starts by itself after every boot (benchmark/mem_guard.sh, autostart on); check: bash benchmark/mem_guard.sh status
-1. Start the temperature guard (it stops on every shutdown):
-     cd ~/Desktop/Thesis-RAG && sudo bash benchmark/temp_guard.sh start
-   It must print "temp guard: started". Check later: bash benchmark/temp_guard.sh status
-2. Empty the page cache (on the Spark, cached file data looks like used GPU memory; without this, training
-   sees almost no free GPU memory, as on PC B on 1 Dec):
+*** 7 Dec: GEMMA TRAINING CONTINUES (day 2). Step 1 is REQUIRED before Claude resumes it (Claude checks it). ***
+0. Both guards start by themselves after every boot (nothing to do). Check if you like:
+     bash benchmark/mem_guard.sh status
+     bash benchmark/temp_guard_autostart.sh status        (service: enabled / active)
+1. Empty the page cache (on the Spark, cached file data looks like used GPU memory; without this, training
+   sees too little free GPU memory):
      sync; echo 3 | sudo tee /proc/sys/vm/drop_caches        (prints 3)
-3. Then:
+2. Then:
      cd ~/Desktop/Thesis-RAG
      git pull --rebase --autostash
      claude
-4. Paste everything between the two lines below. (No model needs to be loaded; nothing else may use the GPU during training.)
+3. Paste everything between the two lines below. (No model needs to be loaded; nothing else may use the GPU during training.)
    Git pushes use the GitHub token saved on 2 Dec (credential.helper store). If a push ever hangs: tell Claude.
 
 -------------------------------------------------------------------------------------
-This is PC A (~/Desktop/Thesis-RAG, branch main). Read CLAUDE.md, planning/NEXT_STEPS.md (top section "State at 2 Dec 16:35"), the 2 Dec entries of planning/THESIS_LOG_PC_A.md (newest first), finetune/README.md, planning/STATS_PLAN.md and benchmark/ADDON_RUNS.md, then git pull --rebase --autostash (frontend/tsconfig.tsbuildinfo is a build file that is often modified; README.md has an uncommitted edit of mine, leave it). Use only free, local tools; no paid APIs.
+This is PC A (~/Desktop/Thesis-RAG, branch main). Read CLAUDE.md, planning/NEXT_STEPS.md (top section "State at 3 Dec 16:27"), the 3 Dec entries of planning/THESIS_LOG_PC_A.md (newest first), finetune/README.md and planning/STATS_PLAN.md, then git pull --rebase --autostash (frontend/tsconfig.tsbuildinfo is a build file that is often modified; README.md has an uncommitted edit of mine, leave it). Use only free, local tools; no paid APIs.
 
 The project and chatbot are called AinSutro (formerly Ainkhoj). The name inside the system prompt stays "Ainkhoj" until the whole benchmark is finished: never change backend/src/bot.config.ts, eval/make_questions.py or anything else that affects the benchmark.
 
-FIRST, before doing anything else: ask me to CONFIRM the plan of 2 Dec (I want to confirm it again):
-  (a) add the add-on B0 answers (3 models x 648) to the AinSutro Scoring Page (no GPU; can run during training),
-  (b) Gemma training (day sessions, 2 epochs),
-  (c) THEN the 80B judging of all 12 add-on runs (~2-2.5 h, GPU),
-  (d) THEN the 30B training (memory/speed test first); the 80B is NOT fine-tuned.
-  Also ask WHEN to retry the one looping 30B add-on answer (N0|bl-a0b626e75078|mid|mid|auto|general, cut at 12,000 three
-  times; my decision 2 Dec: "retry later like PC B": load the 30B, retry alone, then in a batch of 2, until saved; same code
-  and caps; ~10-20 min GPU). It must not run at the same time as training.
+FIRST: tell me in short what was done on 3 Dec and what today's plan is. Then check the training safety list below and ask me for the GO. NEVER start or resume any training or memory test without my explicit go in this session.
 
-State (2 Dec 16:35):
-- PC B stuck at boot since 1 Dec; nothing thesis-relevant is only on PC B. All training now on PC A.
-- Add-on before-runs: Gemma 864, 30B 863 (the one loop above), 80B 864; 0 other errors; route/file caches unchanged. NOT judged yet.
-- SFT data: sft-train 6,370 / sft-dev 283 (finetune/work, checked by transfer-sha256.txt). Base weights on PC A.
-- Statistics plan planning/STATS_PLAN.md (written before any comparison; margin 0.25 proposed). Run only after the human scoring.
-- Finding: the 30B writes very long / looping answers on Banglish without RAG (28 cut events); Gemma and the 80B did not.
+Plan (confirmed by me on 3 Dec):
+  (a) add-on B0 answers on the AinSutro Scoring Page: DONE 3 Dec.
+  (b) Gemma training (day sessions, 2 epochs): RUNNING, 189 / 798 steps done (checkpoint-189); ~13-13.5 h left = ~2 full day sessions (7 + 8 Dec).
+  (c) THEN the 80B judging of all 12 add-on runs (~2-2.5 h, GPU).
+  (d) THEN the 30B training (memory/speed test first). The 80B is NOT fine-tuned.
 
-Decisions (user, 2 Dec): all fine-tuning on PC A; 80B not fine-tuned; keep 2 epochs; day sessions only (stop 16:30 with the STOP file, resume next morning with the same command); judging after the Gemma training; NO model comparisons (score.py compare / stats.py between models) until I say the human scoring is finished. All GGUF exports on PC A. Never answer and judge at the same time; never anything else on the GPU while training.
+State (3 Dec 16:27):
+- Gemma day 1 (12:13-16:25): stopped cleanly by the STOP file at step 189 ("checkpoint saved"); checkpoint-189 complete. Loss 1.46 -> 0.63; dev loss 0.661 at step 100; ~75 s/step. Lowest MemAvailable 50 GB, training cgroup peak 20 GB (cap 28G), GPU <= 63 C, 0 warnings.
+- Add-on before-runs all done (Gemma 864, 30B 864 incl. the loop answer saved 3 Dec in a batch of 2, 80B 864). NOT judged yet.
+- Scoring Page: 13,851 answers (+1,944 add-on B0, +216 bundles). Later: extend human.py pull/analyze (all_answers()) to the add-on runs before analysing add-on ratings.
+- Known small bug (fix only when no training runs): benchmark/mem_guard.sh "act stop" fails for a config with an absolute out path (all real configs use relative ones).
+- SFT data: sft-train 6,370 / sft-dev 283 (run.json data_sha256 train 82c714ca...). PC B still down; all training on PC A.
 
-Gemma training, every start (also every morning when resuming):
-1. Check: temp guard RUNNING; mem guard RUNNING; finetune/.venv python: torch.cuda.mem_get_info() shows >= ~110 GiB free (if low: ask me to drop the page cache again). LM Studio: no model loaded (lms ps); retrieval server not running.
-2. First day only: memory test: train.py --config configs/gemma-4-e4b.json --max-steps 5 (80 longest examples, no adapter); report peak memory and s/step (PC B measured 39.2 GiB, ~202 s/step on the longest). Then move its rows out of train_log.jsonl like PC B did, so the real run starts clean (any old PC-B-style leftovers in finetune/out/gemma-4-e4b-ft: check, ask me before deleting).
-3. Full run: same command without --max-steps, inside systemd-run --user --scope -p MemoryMax=110G -p MemorySwapMax=0, log eval/runs/logs/train-gemma-<date>.log; then finetune/memwatch.sh <train_pid> finetune/out/gemma-4-e4b-ft eval/runs/logs/memwatch-gemma-<date>.log.
-4. Watcher: loss, s/step, steps done, memory, temperature; report problems at once. Time estimate: ~800 steps, ~90 s/step average, ~21-23 h total = ~3-4 day sessions.
-5. 16:30: touch finetune/out/gemma-4-e4b-ft/STOP (finishes the step, saves a checkpoint, exits); check it exited, log steps done.
+Gemma training, every start (resume = the same command; it continues from the newest complete checkpoint):
+1. Check: mem guard RUNNING; temp guard service active (bash benchmark/temp_guard_autostart.sh status); finetune/.venv python: torch.cuda.mem_get_info() shows >= ~110 GiB free (if low: ask me to drop the page cache again). LM Studio server stopped / no model loaded; retrieval server not running; 0 GPU processes; no other train.py; checkpoint-189 complete.
+2. After my go: PYTHONUNBUFFERED=1 systemd-run --user --scope --unit=gemma-train-<date> -p MemoryMax=28G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/gemma-4-e4b.json --gpu-cap-gib 64 > eval/runs/logs/train-gemma-<date>.log 2>&1 (background). Check the log says it resumed from checkpoint-189.
+3. Watchers: finetune/memwatch.sh <train_pid> finetune/out/gemma-4-e4b-ft eval/runs/logs/memwatch-gemma-<date>.log; bash eval/runs/logs/train-monitor.sh <train_pid> gemma-train-<date> eval/runs/logs/train-gemma-<date>.log finetune/out/gemma-4-e4b-ft eval/runs/logs/train-monitor-gemma-<date>.log; plus a background alert on WARN lines or the process ending. Report problems at once.
+4. STOP at 16:25-16:30: a small timer script (like eval/runs/logs/stop-at-1625-3dec.sh, with the new PID) writes finetune/out/gemma-4-e4b-ft/STOP (finishes the step, saves a checkpoint, exits). Check it exited cleanly, the checkpoint is complete, log the steps done.
+5. When Gemma reaches 798/798: check the epoch-1 (step 399) and final adapters, then ask me before the next step (judging).
 
-Run everything in the background with a log, so I can ask "how much is done?". Give me a time estimate before each long step. Don't stop runs by yourself (except to protect the PC from running out of memory or overheating); I tell you when to stop. Never git pull with autostash while a run writes tracked files.
+Run everything in the background with a log, so I can ask "how much is done?". Give me a time estimate before each long step. Don't stop runs by yourself (except to protect the PC from running out of memory or overheating); I tell you when to stop. Never git pull with autostash while a run writes tracked files (training writes only the gitignored finetune/out/, so a pull during Gemma training is fine).
+
+Decisions (user): all fine-tuning on PC A; 80B not fine-tuned; 2 epochs; day sessions only; judging after the Gemma training; NO model comparisons (score.py compare / stats.py between models) until I say the human scoring is finished. All GGUF exports on PC A. Never answer and judge at the same time; never anything else on the GPU while training.
 
 Log every change or action on this PC in planning/THESIS_LOG_PC_A.md (dated with the PC clock, `date`, newest first, append only); never edit PC B's log (THESIS_LOG_PC_B.md) or PC B's start prompt.
 
 Thesis: "Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering". We do fine-tuning AND privacy (planning/PRIVACY_PLAN.md). Every new test set must be added to finetune/clean_train.py and build_sft.py checks before training.
 
-When I say "commit": git pull --rebase, then commit/push PC A's files. Never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json) or the scoring page link (the repo is public). (Exception, user decision 1 Dec: the documents in planning/documents/ are pushed unchanged.) finetune/work/: only target files, key lists, sft-*.gz and sft-stats.json may be committed; never finetune/models/ or finetune/out/.
+When I say "commit": git pull --rebase, then commit/push PC A's files. Never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json) or the scoring page link (the repo is public). (Exception, user decision 1 Dec: the documents in planning/documents/ are pushed unchanged.) finetune/work/: only target files, key lists, sft-*.gz and sft-stats.json may be committed; never finetune/models/ or finetune/out/. Don't commit eval/runs/logs/ or eval/data/human/question_reviews.jsonl.
 
 When I tell you to stop: stop the watcher first, then the run by its exact PID (never a pgrep/pkill pattern that can match your own shell), check the output, and log it.
 
 At the end of the day, update planning/TOMORROWS_PROMPT_PC_A.txt with the prompt for the next day.
 -------------------------------------------------------------------------------------
 
-STATE AT 2 DEC 16:35 (PC A stopped for the day)
-- Done today: checked nothing is only on PC B; 30B add-on (863/864) and 80B add-on (864/864) answers on PC A; decisions (all
-  training on PC A, 80B not fine-tuned, order, 2 epochs, day sessions); STATS_PLAN.md; git push fixed with a GitHub token.
-- PC A: nothing running; no model loaded; retrieval server stopped; mem guard running; temp guard stops at shutdown.
-- Next: confirm the order -> Gemma memory test -> Gemma training day 1; Scoring Page add-on answers during training.
+STATE AT 3 DEC 16:27 (PC A stopped for the day)
+- Done 3 Dec: plan confirmed; 30B loop answer saved (add-on 864/864); train.py hard GPU cap + safe resume; temp guard
+  autostart (systemd service); every guard tested; add-on B0 answers on the Scoring Page; Gemma memory test passed;
+  Gemma training day 1: 189 / 798 steps, stopped cleanly at 16:25.
+- PC A: nothing running; no model loaded; LM Studio + retrieval server stopped; mem guard + temp guard start at boot.
+- Next (7 Dec): drop cache -> confirm checks -> my go -> Gemma day 2.

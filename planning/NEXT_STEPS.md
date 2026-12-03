@@ -1,3 +1,20 @@
+# State at 3 Dec 16:27 (PC A stopped for the day; no work 4–6 Dec) → resume 7 Dec
+
+Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (for 7 Dec). Details: `planning/THESIS_LOG_PC_A.md`, 3 Dec entries. **Git: one branch `main`.**
+
+| Item | Status |
+|---|---|
+| **Plan (confirmed by the user 3 Dec)** | (a) add-on B0 answers on the Scoring Page **done** → (b) **Gemma training (running in day sessions)** → (c) 80B judging of all 12 add-on runs → (d) 30B training (memory/speed test first). 80B not fine-tuned |
+| **Gemma training** | day 1 (3 Dec 12:13–16:25): **189 / 798 steps (23.7%)**, stopped cleanly by the STOP file, `checkpoints/checkpoint-189` complete. Loss 1.46 → 0.63, dev loss 0.661 at step 100. ~75 s/step. **Left ~13–13.5 h ≈ 2 full day sessions (7 + 8 Dec)**. Resume = the same command (picks up checkpoint-189) |
+| **Run command (resume)** | `PYTHONUNBUFFERED=1 systemd-run --user --scope --unit=gemma-train-<date> -p MemoryMax=28G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/gemma-4-e4b.json --gpu-cap-gib 64`; + `finetune/memwatch.sh`, `eval/runs/logs/train-monitor.sh`, a STOP timer (scripts in `eval/runs/logs/`, local, not in git) |
+| **Measured on day 1** | lowest MemAvailable 50 GB, training cgroup peak 20 GB, GPU ≤ 63 °C, 0 warnings; memory test: peak 39.2 GiB (reserved 54.5) |
+| **Guards** | mem guard (crontab @reboot), **temp guard now a systemd service (starts at boot by itself)**, hard GPU cap in `train.py --gpu-cap-gib`, resume only from complete checkpoints. **User before every start: drop the page cache** (`sync; echo 3 \| sudo tee /proc/sys/vm/drop_caches`) and give the go (Claude never starts training on its own) |
+| **Add-on before-runs** | all done: Gemma 864, **30B 864 (loop answer saved 3 Dec in a batch of 2)**, 80B 864. **Not judged yet** (after Gemma) |
+| **Scoring Page** | 13,851 answers (+1,944 add-on B0 answers, +216 bundles), 15 ratings. Before analysing add-on ratings: extend `human.py pull/analyze` (`all_answers()`) to the add-on runs |
+| **Known small bug** | `benchmark/mem_guard.sh` `act stop` fails for a config with an absolute `out` path (every real config uses a relative one); fix when no training runs |
+| **Next** | 7 Dec: drop cache + go → resume Gemma (day 2); 8 Dec: Gemma day 3 → finish (epoch-2 adapter) → GGUF export later; then 80B judging (~2–2.5 h) → 30B memory/speed test → 30B training |
+
+---
 # State at 2 Dec 16:35 (PC A stopped for the day; PC B still down) → resume 3 Dec
 
 Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`**. Details: `planning/THESIS_LOG_PC_A.md`, 2 Dec entries. **Git: one branch `main`; pushes use a saved GitHub token (since 2 Dec).**
