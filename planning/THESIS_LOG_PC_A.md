@@ -24,6 +24,39 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 7 Dec 2026, 15:47 (PC A): plans updated for PC C (user: "guards are running on pc c. now update the plan")
+- PC C: guards running (user). `planning/NEXT_STEPS.md`: new top section "State at 7 Dec 15:45" (split PC A / PC C, decisions, PC C setup status). `CLAUDE.md` (Current work): PC C, its log and start prompt files, no system updates. `benchmark/SECOND_PC.md`: new section "PC C".
+- **Decisions (user, 7 Dec):** all judging on PC A; day sessions on PC C too; exports unchanged (all on PC A, rule of 29 Nov: adapter to PC A, GGUF back, sha256); no system updates on PC A/PC C until the benchmark is finished.
+- PC C creates its own `planning/THESIS_LOG_PC_C.md` and `planning/TOMORROWS_PROMPT_PC_C.txt` (each PC writes only its own files). Not committed yet (waiting for the user's "commit").
+
+### 7 Dec 2026, 15:xx (PC A): decision: no system updates on PC A or PC C until the benchmark is finished
+- PC C (`spark-2aaa`) installed the DGX update: now kernel `7.0.0-1027-nvidia`, driver `580.196.07` (was 6.17.0-1029 / 580.173.02); PC A stays at `7.0.0-1025-nvidia` / `580.178.04` (the update channel had moved on). PC C's three LM Studio GGUFs (Qwen3 30B, Gemma, mmproj): sha256 match PC A.
+- **User decision:** keep both PCs as they are; no further system updates on either until all after-runs and judging are done. Reason: all judging and Gemma's whole line stay on one unchanged PC A system; the 30B line spans several PCs anyway, and the small patch difference is recorded (threats to validity). Optional later: ~50 questions of the 30B before-run on PC C vs PC A to measure it.
+
+### 7 Dec 2026, 14:2x (PC A): system update offered on PC A, not installed (user decision)
+- DGX "System Update Available" (7.0 kernel, GPU driver 580.178.04, platform firmware, dashboard, OOBE). PC A already runs kernel `7.0.0-1025-nvidia` and driver 580.178.04, so it would only change firmware/dashboard and needs a restart (would end the Gemma training). User: not installed; PC A stays as it is. If ever installed: only on a day without training, then recheck both guards.
+- Also decided (user): copy the 30B base weights (57 GB) to PC C over the LAN tomorrow (SSH on PC A); PC C's internet is ~1.5 MB/s.
+
+### 7 Dec 2026, 14:0x (PC A): PC C setup help; LM Studio engine version question; brief LM Studio daemon wake-up during training
+- **New PC C** (same DGX Spark, user `aiub`, repo at `~/Desktop/Thesis-RAG`): user installed Claude Code and cloned the repo; private files (Claude memory, `retrieval/.env`, `backend/.env`) moved by private Google Drive with a sha256 check; the PC A copy was deleted. Plans not changed yet (user: set up PC C first).
+- **Engine version on PC A:** LM Studio 0.4.28-2 arm64 (AppImage sha256 `8a998063…cd3`). Installed engines `llama.cpp-linux-arm64-nvidia-cuda13` **2.23.1** (since 6 Jul) and **2.67.0** (since 17 Nov, with LM Studio 0.4.28). `backend-preferences-v1.json` (written 3 Dec 10:57) selects 2.23.1, but the only log lines that name a library path (crash backtrace, `server-logs/2026-11/2026-11-19.1.log`) show **2.67.0 in use on 19 Nov**. Which one ran the benchmark (22 Nov–3 Dec) is not recorded in the repo: **open question**, check in LM Studio (Settings → Runtime) at the next LM Studio session on PC A (not during training). PC C offers only cuda13 2.67.0 and 2.86.1.
+- **Incident (no effect):** `lms runtime ls` (to read the selected engine) woke the LM Studio service (`llmster`, ~440 MB RAM, no model, no GPU memory) at ~14:00 during training; stopped at once with `lms daemon down`. Training PID 114024 kept running (MemAvailable 53 GB). Lesson: don't call `lms` while training runs.
+
+### 7 Dec 2026, 10:23 (PC A): Gemma training day 2 started (user: "go, start the training")
+- **Command:** `PYTHONUNBUFFERED=1 systemd-run --user --scope --unit=gemma-train-7dec -p MemoryMax=28G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/gemma-4-e4b.json --gpu-cap-gib 64`, PID **114024**, started 10:20:57, log `eval/runs/logs/train-gemma-7dec.log`.
+- Log: "GPU memory cap 64.0 GiB (total 121.7, free now 113.0)"; "10:21:49 resuming from checkpoint-189"; **step 190 at 10:23:16**.
+- **Watchers:** `finetune/memwatch.sh` → `memwatch-gemma-7dec.log`; `train-monitor.sh` → `train-monitor-gemma-7dec.log`; STOP timer `eval/runs/logs/stop-at-1625-7dec.sh` (writes the STOP file at 16:25 if PID 114024 still runs); a background alert on WARN / STOPPED / Traceback / Error lines or the process ending. mem guard + temp guard running.
+- **First readings:** MemAvailable 62 GB, training cgroup 19 GB (peak 22, cap 28G), GPU 54–55 °C at 94%: like day 1.
+- **Estimate:** ~75 s/step → about step 465 / 798 by 16:25 (end of epoch 1 = step 399 today; dev evaluations at steps 200, 300, 400 add ~5 min each).
+
+### 7 Dec 2026, 10:15 (PC A): session start; pre-training checks for Gemma day 2 (no training started; waiting for the user's go)
+- `git pull --rebase --autostash`: already up to date. PC up 17 min (booted ~09:58).
+- **mem guard:** RUNNING (pid 45972), 5% used, 115 GB available. **temp guard:** systemd service enabled / active (pid 2576), GPU 35 °C, idle.
+- **GPU:** 0 compute processes; no train.py, LM Studio (port 1234 not answering) or retrieval server (port 8000 not answering) running.
+- **Free GPU memory (torch `mem_get_info`):** 106.1 / 121.7 GiB, below the ~110 GiB rule; buff/cache 9 GB: page cache not yet dropped. Asked the user to run `drop_caches`.
+- **Checkpoint:** `checkpoint-189` complete by train.py's rule (`trainer_state.json` parses, global_step 189 / max 798, epoch 0.475; adapter 155 MB, optimizer 310 MB). No leftover STOP file.
+- **10:2x, after the user dropped the page cache:** buff/cache 1 GB, torch free **113.4 / 121.7 GiB** (rule ≥ ~110 met). Hard limits checked (user asked): `train.py` sets `torch.cuda.set_per_process_memory_fraction` from `--gpu-cap-gib` (64 GiB in the run command; an allocation past it raises OutOfMemoryError, caught: clean stop, checkpoint kept); mem guard live with STOP 85% / TERM 92% / KILL 96%, interval 5 s, **dry=0** (started 09:58 by the `@reboot` crontab); `systemd-run` scope MemoryMax=28G / MemorySwapMax=0 is part of the run command; Gemma config `out` is relative, so mem guard's STOP action works for it.
+
 ### 3 Dec 2026, 16:27 (PC A): Gemma training day 1 stopped cleanly at step 189 / 798; stopped for the day; next session 7 Dec (user: "after today we will start our work from 7 december")
 - **Stop:** the timer wrote `finetune/out/gemma-4-e4b-ft/STOP` at 16:25:02; train.py finished the step and logged "16:25:13 stopped at step 189: checkpoint saved; run the same command to continue" (`eval/runs/logs/train-gemma-3dec.log`), exit 0. train.py removed the STOP file. memwatch, monitor and timer ended by themselves; 0 GPU processes after the end; MemAvailable 114 GB.
 - **Checkpoint:** `checkpoints/checkpoint-189` complete (adapter 155 MB, optimizer 310 MB, scheduler, rng, `trainer_state.json` parses, global_step 189); it is the only one kept (newest only).

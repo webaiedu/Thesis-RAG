@@ -103,3 +103,10 @@ So the "before fine-tuning" part ends on **25 Nov**, instead of about 4 days on 
 
 ## Working with Claude Code on PC B
 Open Claude Code in the `Thesis-RAG PC-B` folder. It reads `CLAUDE.md` and `planning/NEXT_STEPS.md`, which hold the full state, so it needs no memory from PC A. The ready-made start prompt for each PC is in `planning/NEXT_STEPS.md` → "Start prompts".
+
+## PC C (third DGX Spark, from 7 Dec 2026)
+`spark-2aaa`, user `aiub`, folder **`~/Desktop/Thesis-RAG`** (no space, unlike PC B), on Wi-Fi. Job: **Qwen3 30B training + its after-runs** (split and decisions: `planning/NEXT_STEPS.md`, "State at 7 Dec"). Log `planning/THESIS_LOG_PC_C.md`, start prompt `planning/TOMORROWS_PROMPT_PC_C.txt`.
+- **Versions (frozen until the benchmark is finished):** kernel `7.0.0-1027-nvidia`, driver `580.196.07` (PC A: `7.0.0-1025-nvidia`, `580.178.04`). LM Studio 0.4.28-2 arm64, engine `llama.cpp-linux-arm64-nvidia-cuda13` 2.67.0 (pending: confirm PC A's selected engine). Fine-tuning venv: `bash finetune/setup_env.sh`, then `python finetune/env_check.py --compare finetune/env-reference.json` must print SAME.
+- **Files not in git:** private ones (Claude memory folder `~/.claude/projects/-home-aiub-Desktop-Thesis-RAG/memory`, `retrieval/.env`, `backend/.env`) by the user's private Google Drive with a sha256 check, then deleted from Drive. Big ones over the LAN from PC A (Option B above, PC A now `172.16.38.121`, check with `hostname -I`): 30B base weights `finetune/models/Qwen3-30B-A3B-Instruct-2507` (57 GB), later `retrieval/chroma_db` (904 MB) and `retrieval/chroma_db_ft`. If PC C cannot reach PC A over Wi-Fi: Tailscale on PC C with the same account as PC A, or `finetune/download_bases.sh 30b` (pinned revision) + sha256 against PC A.
+- **Guards:** `bash benchmark/mem_guard.sh start && bash benchmark/mem_guard.sh autostart on`; `sudo bash benchmark/temp_guard_autostart.sh install`.
+- **Exports stay on PC A** (rule of 29 Nov): PC C copies its adapter folder to PC A; the GGUF comes back (sha256). **All judging on PC A**; PC C pushes its answer runs by git.

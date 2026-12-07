@@ -1,3 +1,42 @@
+# State at 7 Dec 15:45 (PC A: Gemma day 2 running; new PC C being set up)
+
+Start prompts: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (PC A) and **`planning/TOMORROWS_PROMPT_PC_C.txt`** (PC C, written by PC C). Logs: `planning/THESIS_LOG_PC_A.md`, `planning/THESIS_LOG_PC_C.md` (each PC writes only its own). **Git: one branch `main`.**
+
+## New: PC C (7 Dec)
+A third DGX Spark, **PC C** (`spark-2aaa`, user `aiub`, repo `~/Desktop/Thesis-RAG`, Wi-Fi). Not the old PC B (still down). **Split (agreed by the user 7 Dec):**
+
+| PC | Work, in order |
+|---|---|
+| **PC A** | finish **Gemma training** (8 Dec) → **80B judging** of the 12 add-on runs (~2–2.5 h) → Gemma export + GPU check → fine-tuned bge-m3 + index `retrieval/chroma_db_ft` (copied to PC C) → **Gemma after-runs** (~11.6 h) → **all judging** (Gemma's and the 30B's after-runs) → privacy work between GPU jobs |
+| **PC C** | setup → copy 30B base weights from PC A (LAN) → **30B memory/speed test** → **30B training** (day sessions) → adapter to PC A for export → GGUF back → **30B after-runs** (~30 h; answers to PC A by git for judging) |
+
+**Decisions (user, 7 Dec):**
+- **All judging on PC A** (one judge, one unchanged system for every score).
+- **Day sessions on PC C too** (STOP 16:25, resume next morning), at least until its first full session has run cleanly.
+- **Exports unchanged (rule of 29 Nov):** every GGUF export on PC A with its llama.cpp v1.1.0; PC C copies its adapter folder to PC A; the GGUF goes back to PC C (sha256 checked). PC C does not install llama.cpp.
+- **No system updates on PC A or PC C until the benchmark is finished.** PC A: kernel `7.0.0-1025-nvidia`, driver `580.178.04`. PC C: `7.0.0-1027-nvidia`, `580.196.07` (updated 7 Dec; the channel had moved past PC A's version). Difference accepted and recorded (threats to validity). Optional before the 30B after-runs: ~50 questions of the 30B before-run on PC C vs PC A (speed + answers).
+- Large files PC A → PC C over the **LAN** (SSH on PC A, `rsync`); private files (keys, Claude memory) only by the user's private Google Drive, never git (repo is public).
+- Never two big GPU jobs on one PC; never answer and judge at the same time on one PC; Claude never starts training without the user's go in that session (both PCs).
+
+**PC C setup status (7 Dec):**
+
+| Step | Status |
+|---|---|
+| Claude Code, repo clone, git config, Claude memory + `retrieval/.env` + `backend/.env` (Drive, sha256 ok) | done |
+| DGX system update | done (1027 / 580.196.07) |
+| mem guard (crontab autostart) + temp guard (systemd service) | running |
+| LM Studio 0.4.28-2 arm64; engine `llama.cpp-linux-arm64-nvidia-cuda13` **2.67.0**; Qwen3 30B + Gemma + mmproj GGUFs | done, sha256 = PC A |
+| **Open: which engine PC A used for the benchmark** (settings file says 2.23.1, 19 Nov log shows 2.67.0) | user checks PC A Settings → Runtime when no training runs; if 2.23.1: copy that engine folder (222 MB) to PC C |
+| `finetune/.venv` (`setup_env.sh`), then `python finetune/env_check.py --compare finetune/env-reference.json` must print SAME | to do |
+| LAN test (`ping 172.16.38.121` from PC C), SSH on PC A, `rsync` 30B base weights (57 GB) + sha256 / env_check | to do (8 Dec) |
+| Later, for the after-runs: retrieval venv, Node 22 + `backend npm install`, `retrieval/chroma_db` (904 MB, LAN), search check (`benchmark/SECOND_PC.md` step 5) | later |
+
+| Item | Status |
+|---|---|
+| **Gemma training** | day 2 since 10:21 (PID 114024, resumed from checkpoint-189); step **428 / 798** at 15:40 (epoch 1 done at 399); STOP at 16:25; ~68–76 s/step; lowest MemAvailable 47 GB, cgroup peak 22 GB, 0 warnings. Day 3 (8 Dec) should finish it |
+| **Next** | 8 Dec: PC A Gemma day 3 (finish) + engine check; PC C: LAN copy → venv check → 30B memory/speed test (after the user's go) → 30B training. 9 Dec: PC A 80B judging |
+
+---
 # State at 3 Dec 16:27 (PC A stopped for the day; no work 4–6 Dec) → resume 7 Dec
 
 Start prompt: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (for 7 Dec). Details: `planning/THESIS_LOG_PC_A.md`, 3 Dec entries. **Git: one branch `main`.**
