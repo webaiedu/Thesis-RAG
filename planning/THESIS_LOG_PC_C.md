@@ -12,6 +12,9 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 7 Dec 2026, ~16:20 (PC C): PC C hours = PC A hours; download in day sessions
+- User: PC C, like PC A, is available only **09:30–16:30 every day, never overnight**. So the 30B download (~57 GB, ~10–11 h) also runs in day sessions: start 8 Dec morning, stop ~16:25, resume 9 Dec with the same command (finished files are skipped). Expected end ~13:00 on 9 Dec, then env_check. The 30B memory/speed test moves to 9 Dec afternoon at the earliest, more likely 10 Dec (after the user's go). `planning/TOMORROWS_PROMPT_PC_C.txt` updated.
+
 ### 7 Dec 2026, ~16:10 (PC C): decision: download the 30B base weights on PC C (8 Dec morning); stopped for the day
 - **User decision:** the LAN copy is not possible (ping test above), so PC C downloads the 30B base weights itself, first thing on 8 Dec. No other transfer route.
 - How: the same pinned download as `finetune/download_bases.sh 30b` (`Qwen/Qwen3-30B-A3B-Instruct-2507` at revision `0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe`, `--exclude "*.gguf"`, into `finetune/models/Qwen3-30B-A3B-Instruct-2507`). The script itself calls `retrieval/.venv/bin/hf`, which PC C doesn't have yet, so tomorrow the same command runs with `finetune/.venv/bin/hf`. ~57 GB at ~1.5 MB/s ≈ **10–11 h** (resumable: rerun the command). Check afterwards: `env_check.py --compare` must print SAME **including** the 30B model fingerprint (commit + sha256 etags of every file, compared with PC A's reference).
