@@ -12,6 +12,16 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 7 Dec 2026, ~16:10 (PC C): decision: download the 30B base weights on PC C (8 Dec morning); stopped for the day
+- **User decision:** the LAN copy is not possible (ping test above), so PC C downloads the 30B base weights itself, first thing on 8 Dec. No other transfer route.
+- How: the same pinned download as `finetune/download_bases.sh 30b` (`Qwen/Qwen3-30B-A3B-Instruct-2507` at revision `0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe`, `--exclude "*.gguf"`, into `finetune/models/Qwen3-30B-A3B-Instruct-2507`). The script itself calls `retrieval/.venv/bin/hf`, which PC C doesn't have yet, so tomorrow the same command runs with `finetune/.venv/bin/hf`. ~57 GB at ~1.5 MB/s ≈ **10–11 h** (resumable: rerun the command). Check afterwards: `env_check.py --compare` must print SAME **including** the 30B model fingerprint (commit + sha256 etags of every file, compared with PC A's reference).
+- Consequence: the 30B memory/speed test moves from 8 Dec to 9 Dec at the earliest (after the download and env_check), and only after the user's go.
+- Start prompt for 8 Dec: `planning/TOMORROWS_PROMPT_PC_C.txt`.
+
+### 7 Dec 2026, ~16:00 (PC C): LAN test to PC A failed
+- PC C: `10.29.215.206` on Wi-Fi `wlP9s9` (route to PC A via gateway `10.128.128.128`). `ping -c 5 172.16.38.121`: 5/5 lost with errors; TCP to port 22: "No route to host". The two PCs are on different networks (Wi-Fi vs PC A's wired subnet); the Wi-Fi side refuses traffic to it.
+- Not checked yet: PC A's current address (`hostname -I` on PC A). Options: Ethernet for PC C on PC A's network, a direct cable between the two Sparks, Tailscale on both (`benchmark/SECOND_PC.md`), or `finetune/download_bases.sh 30b` (57 GB at ~1.5 MB/s ≈ 10–11 h) + sha256 against PC A.
+
 ### 7 Dec 2026, 15:52 (PC C): fine-tuning venv ready; env_check SAME (after pinning 9 drifted packages)
 - `bash finetune/setup_env.sh`: exit 0. torch 2.14.1+cu130, CUDA available, GPU "NVIDIA GB10"; transformers 5.23.0, peft 0.22.0, accelerate 1.16.0, bitsandbytes 0.50.2.
 - First `env_check.py --compare finetune/env-reference.json`: **DIFFERENT**. Configs (3/3) and the pinned key packages matched. 9 packages that `finetune/requirements.txt` leaves unpinned had moved to newer releases since PC A's install (29 Nov): fla-core / flash-linear-attention 0.6.1 (ref 0.6.0), httpcore2 / httpx2 2.18.0 (2.16.2), huggingface_hub 2.6.0 (2.5.0), idna 3.21 (3.20), narwhals 2.30.0 (2.29.0), pandas 3.1.2 (3.1.1), regex 2026.12.6 (2026.11.25).

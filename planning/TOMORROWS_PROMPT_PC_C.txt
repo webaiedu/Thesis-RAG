@@ -1,0 +1,35 @@
+START PROMPT FOR PC C (this PC, spark-2aaa): NEXT SESSION AFTER 7 DEC
+For: 8 Dec 2026     Written: 7 Dec 2026, ~16:10 (PC C setup day 1 done; fine-tuning venv SAME; LAN to PC A impossible)
+=====================================================================================
+
+BEFORE YOU PASTE THE PROMPT (in a normal terminal)
+0. Both guards start by themselves after every boot. Check if you like:
+     bash benchmark/mem_guard.sh status
+     bash benchmark/temp_guard_autostart.sh status        (service: enabled / active)
+1. Then:
+     cd ~/Desktop/Thesis-RAG
+     git pull --rebase --autostash
+     claude
+2. Paste everything between the two lines below.
+
+-------------------------------------------------------------------------------------
+This is PC C (spark-2aaa, ~/Desktop/Thesis-RAG, branch main). Read CLAUDE.md, planning/NEXT_STEPS.md (top section, "State at 7 Dec" or newer), the 7 Dec entries of planning/THESIS_LOG_PC_C.md (newest first), finetune/README.md and benchmark/SECOND_PC.md (section "PC C"), then git pull --rebase --autostash. Use only free, local tools; no paid APIs. No system updates on this PC until the benchmark is finished.
+
+Rules for PC C: my log is planning/THESIS_LOG_PC_C.md (dated entry for every change or action, append only, newest first); my start prompt is planning/TOMORROWS_PROMPT_PC_C.txt (write it at the end of the day). Never edit PC A's files (THESIS_LOG_PC_A.md, TOMORROWS_PROMPT_PC_A.txt). Commit/push ONLY these two files (plus setup results), and only when I say "commit". The repo is public: no e-mails, links or secrets in git. Never start any training or memory test without my explicit go in this session. Never change anything that affects the benchmark (backend/src/bot.config.ts keeps "Ainkhoj", eval/make_questions.py, prompts, test sets).
+
+FIRST: tell me in short what was done on 7 Dec and today's plan. Then start step 1 right away (I decided it on 7 Dec).
+
+State at end of 7 Dec:
+  - finetune/.venv created by setup_env.sh; env_check.py --compare finetune/env-reference.json printed SAME after pinning 9 unpinned packages back to PC A's reference versions (see log). Base models: none on PC C yet.
+  - LAN test failed: PC C is on Wi-Fi (10.29.215.206), PC A (172.16.38.121) gives "No route to host". My decision: download the 30B weights on PC C; there is no other option.
+  - Open (not PC C's job): PC A checks which LM Studio engine it used for the benchmark (2.23.1 vs 2.67.0; PC C has 2.67.0).
+
+Today's plan (8 Dec):
+  1. Download the 30B base weights (~57 GB, ~10-11 h at ~1.5 MB/s), in the background, logged to a file:
+       cd ~/Desktop/Thesis-RAG/finetune && ./.venv/bin/hf download Qwen/Qwen3-30B-A3B-Instruct-2507 --revision 0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe --local-dir models/Qwen3-30B-A3B-Instruct-2507 --exclude "*.gguf"
+     (= download_bases.sh 30b, but with finetune/.venv/bin/hf because PC C has no retrieval/.venv yet). Resumable: if it stops, rerun the same command. Check disk space first (needs ~60 GB; 3.4 TB free on 7 Dec). Tell me the speed and an ETA.
+  2. While it downloads (no GPU use): nothing heavy. Optional, ask me first: retrieval venv / Node 22 for the later after-runs (benchmark/SECOND_PC.md step 5); this also downloads, so it would slow step 1.
+  3. When the download is done: finetune/.venv/bin/python finetune/env_check.py --compare finetune/env-reference.json must print SAME, now with the model Qwen3-30B-A3B-Instruct-2507 compared (no "not downloaded" note for it). If DIFFERENT: report, do not fix the weights by hand.
+  4. Next (9 Dec at the earliest, only after my go): drop the page cache (sync; echo 3 | sudo tee /proc/sys/vm/drop_caches), then the 30B memory/speed test (finetune/README.md; config finetune/configs/qwen3-30b.json), then 30B training in day sessions (STOP 16:25), like PC A's Gemma runs (memwatch, temp guard, --gpu-cap-gib).
+  5. End of day: log entry + write this file for the next day; commit when I say "commit".
+-------------------------------------------------------------------------------------
