@@ -1,4 +1,4 @@
-# State at 7 Dec 15:45 (PC A: Gemma day 2 running; new PC C being set up)
+# State at 7 Dec 16:30 (PC A stopped for the day; new PC C set up, 30B download 8 Dec)
 
 Start prompts: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (PC A) and **`planning/TOMORROWS_PROMPT_PC_C.txt`** (PC C, written by PC C). Logs: `planning/THESIS_LOG_PC_A.md`, `planning/THESIS_LOG_PC_C.md` (each PC writes only its own). **Git: one branch `main`.**
 
@@ -15,7 +15,7 @@ A third DGX Spark, **PC C** (`spark-2aaa`, user `aiub`, repo `~/Desktop/Thesis-R
 - **Day sessions on PC C too** (STOP 16:25, resume next morning), at least until its first full session has run cleanly.
 - **Exports unchanged (rule of 29 Nov):** every GGUF export on PC A with its llama.cpp v1.1.0; PC C copies its adapter folder to PC A; the GGUF goes back to PC C (sha256 checked). PC C does not install llama.cpp.
 - **No system updates on PC A or PC C until the benchmark is finished.** PC A: kernel `7.0.0-1025-nvidia`, driver `580.178.04`. PC C: `7.0.0-1027-nvidia`, `580.196.07` (updated 7 Dec; the channel had moved past PC A's version). Difference accepted and recorded (threats to validity). Optional before the 30B after-runs: ~50 questions of the 30B before-run on PC C vs PC A (speed + answers).
-- Large files PC A → PC C over the **LAN** (SSH on PC A, `rsync`); private files (keys, Claude memory) only by the user's private Google Drive, never git (repo is public).
+- Large files: no LAN route between PC A and PC C (7 Dec test); public files (base weights, GGUFs) are downloaded on PC C at the pinned revision and checked by sha256 against PC A; private files (keys, Claude memory) only by the user's private Google Drive, never git (repo is public).
 - Never two big GPU jobs on one PC; never answer and judge at the same time on one PC; Claude never starts training without the user's go in that session (both PCs).
 
 **PC C setup status (7 Dec):**
@@ -26,15 +26,15 @@ A third DGX Spark, **PC C** (`spark-2aaa`, user `aiub`, repo `~/Desktop/Thesis-R
 | DGX system update | done (1027 / 580.196.07) |
 | mem guard (crontab autostart) + temp guard (systemd service) | running |
 | LM Studio 0.4.28-2 arm64; engine `llama.cpp-linux-arm64-nvidia-cuda13` **2.67.0**; Qwen3 30B + Gemma + mmproj GGUFs | done, sha256 = PC A |
-| **Open: which engine PC A used for the benchmark** (settings file says 2.23.1, 19 Nov log shows 2.67.0) | user checks PC A Settings → Runtime when no training runs; if 2.23.1: copy that engine folder (222 MB) to PC C |
+| Engine check: PC A's LM Studio uses **cuda13 2.67.0** (user, 7 Dec 16:4x) = PC C | done |
 | `finetune/.venv` (`setup_env.sh`), then `python finetune/env_check.py --compare finetune/env-reference.json` must print SAME | to do |
-| LAN test (`ping 172.16.38.121` from PC C), SSH on PC A, `rsync` 30B base weights (57 GB) + sha256 / env_check | to do (8 Dec) |
+| LAN test from PC C: **failed** (Wi-Fi 10.29.x cannot reach PC A's wired subnet). **User decision:** PC C downloads the 30B base weights itself from Hugging Face (pinned revision), in day sessions from 8 Dec; then `env_check.py --compare` (model fingerprints = PC A) | 8 Dec |
 | Later, for the after-runs: retrieval venv, Node 22 + `backend npm install`, `retrieval/chroma_db` (904 MB, LAN), search check (`benchmark/SECOND_PC.md` step 5) | later |
 
 | Item | Status |
 |---|---|
-| **Gemma training** | day 2 since 10:21 (PID 114024, resumed from checkpoint-189); step **428 / 798** at 15:40 (epoch 1 done at 399); STOP at 16:25; ~68–76 s/step; lowest MemAvailable 47 GB, cgroup peak 22 GB, 0 warnings. Day 3 (8 Dec) should finish it |
-| **Next** | 8 Dec: PC A Gemma day 3 (finish) + engine check; PC C: LAN copy → venv check → 30B memory/speed test (after the user's go) → 30B training. 9 Dec: PC A 80B judging |
+| **Gemma training** | day 2 (7 Dec 10:21–16:25) stopped cleanly at **step 465 / 798 (58%)**; `checkpoint-399` (end of epoch 1) + `checkpoint-465` complete. Dev loss 0.661 → 0.626 → 0.609 → **0.598** (step 400). Lowest MemAvailable 47 GB, cgroup peak 22 GB, GPU max 71 °C, 0 warnings. **Left ≈ 7.3 h = one full day (8 Dec)** |
+| **Next** | 8 Dec: PC A drop cache + go → Gemma day 3 (finish). PC C: 30B download (day sessions) → env_check → 30B memory/speed test (after the user's go) → 30B training. Then PC A: 80B judging of the 12 add-on runs |
 
 ---
 # State at 3 Dec 16:27 (PC A stopped for the day; no work 4–6 Dec) → resume 7 Dec

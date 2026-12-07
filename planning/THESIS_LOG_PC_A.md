@@ -24,6 +24,16 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 7 Dec 2026, 16:4x (PC A): LM Studio engine question resolved: 2.67.0 (PC C matches)
+- User opened LM Studio on PC A (no model loaded; training had stopped): Settings → Runtime shows **`llama.cpp-linux-arm64-nvidia-cuda13` 2.67.0** selected. This agrees with the 19 Nov server log (2.67.0 in use, two days after LM Studio 0.4.28 brought it on 17 Nov, before every benchmark run from 22 Nov); the 2.23.1 entry in `~/.lmstudio/.internal/backend-preferences-v1.json` is not what the app uses. **Benchmark engine (PC A): LM Studio 0.4.28-2 arm64 + llama.cpp cuda13 2.67.0.** PC C has the same (2.67.0): no engine copy needed. Reminder closed.
+
+### 7 Dec 2026, 16:27 (PC A): Gemma training day 2 stopped cleanly at step 465 / 798 (epoch 1 complete)
+- **Stop:** timer wrote the STOP file at 16:25:11; train.py: "16:25:22 stopped at step 465: checkpoint saved; run the same command to continue" (`eval/runs/logs/train-gemma-7dec.log`), process ended 16:25:49, STOP file removed by train.py. memwatch, monitor and timer ended by themselves; 0 GPU processes after; MemAvailable 113 GB.
+- **Checkpoints:** `checkpoint-399` (= end of epoch 1, `epoch_ends.json` [399]) and `checkpoint-465` (epoch 1.166), both complete (trainer_state parses; adapter 147 MiB, optimizer 295 MiB).
+- **Day 2 (10:21–16:25, 6 h 4 min):** steps 190–465 = **276 steps** (~76 s/step incl. 3 dev evaluations of ~5 min). Total **465 / 798 = 58.3%**. Training loss ~0.47–0.49 at the end (day 1 end 0.63). **Dev loss: 0.661 (step 100) → 0.626 (200) → 0.609 (300) → 0.598 (400)**, still falling. Summary row `train_loss 0.5972` = average over today's steps.
+- **System:** lowest MemAvailable **47 GB** (during a dev evaluation; day 1: 50), training cgroup peak **22 GB** (cap 28G), GPU max **71 °C** (day 1: 63; temp guard did not need to act), **0 WARN lines**, 64 GiB GPU cap not reached.
+- **Left:** 333 steps ≈ 7 h + 3 dev evaluations (steps 500, 600, 700) + the final one ≈ **7.3 h**: one full day session (8 Dec, start by ~09:30 to finish before 16:25; otherwise a short session 9 Dec).
+
 ### 7 Dec 2026, 15:47 (PC A): plans updated for PC C (user: "guards are running on pc c. now update the plan")
 - PC C: guards running (user). `planning/NEXT_STEPS.md`: new top section "State at 7 Dec 15:45" (split PC A / PC C, decisions, PC C setup status). `CLAUDE.md` (Current work): PC C, its log and start prompt files, no system updates. `benchmark/SECOND_PC.md`: new section "PC C".
 - **Decisions (user, 7 Dec):** all judging on PC A; day sessions on PC C too; exports unchanged (all on PC A, rule of 29 Nov: adapter to PC A, GGUF back, sha256); no system updates on PC A/PC C until the benchmark is finished.
