@@ -91,6 +91,27 @@ def drop_weight_cache(base):
     log(f"weight files dropped from the page cache ({n} files): before {before}; after {state()}")
 
 
+def answer_only_loss(model, inputs, num_items_in_batch=None):
+    """8 Dec (PC C, 30B memory test 2: the step needed >= 97 GiB, 8.88 GiB of it the fp32 logits of the whole longest
+    sequence). The same loss as transformers' ForCausalLMLoss, but the vocabulary logits are computed only at the
+    positions whose next-token label is not -100 (the answer). Prompt positions have label -100, so they add nothing
+    to the loss or the gradients in either version: identical math, far less memory. Same float upcast, same
+    reduction (sum / num_items_in_batch over the accumulated batch, else mean)."""
+    labels = inputs["labels"]
+    shift = torch.nn.functional.pad(labels, (0, 1), value=-100)[..., 1:]
+    keep = (shift != -100).any(dim=0).nonzero().squeeze(-1)
+    fwd = {k: v for k, v in inputs.items() if k != "labels"}
+    out = model(**fwd, logits_to_keep=keep)
+    logits = out.logits.float()
+    target = shift[:, keep].to(logits.device)
+    reduction = "sum" if num_items_in_batch is not None else "mean"
+    loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), target.reshape(-1),
+                                             ignore_index=-100, reduction=reduction)
+    if num_items_in_batch is not None:
+        loss = loss / (num_items_in_batch.to(loss.device) if torch.is_tensor(num_items_in_batch) else num_items_in_batch)
+    return loss, out
+
+
 def load_model(cfg, device_map=None):
     from transformers import AutoConfig, AutoModelForCausalLM
     read_weights_with_pread()
@@ -213,6 +234,8 @@ def main():
     ap.add_argument("--max-steps", type=int, default=-1)
     ap.add_argument("--gpu-cap-gib", type=float, default=0,
                     help="hard cap on this process's GPU memory (PyTorch allocator); 0 = total minus 24 GiB")
+    ap.add_argument("--answer-only-logits", action="store_true",
+                    help="compute vocabulary logits only at answer positions (same loss; less memory; 30B, 8 Dec)")
     a = ap.parse_args()
     cfg = {**DEFAULTS, **json.loads(Path(a.config).read_text())}
     if a.inspect:
@@ -265,7 +288,7 @@ def main():
         "lora_modules": len(targets), "trainable_params": trainable, "steps_per_epoch": steps_per_epoch,
         "versions": {"torch": torch.__version__, "transformers": transformers.__version__, "peft": peft.__version__,
                      "python": platform.python_version()},
-        "gpu_cap_gib": gpu_cap,
+        "gpu_cap_gib": gpu_cap, "answer_only_logits": a.answer_only_logits,
     }
     if not smoke and (out / "run.json").exists():      # resumed: keep the first start time
         old = json.loads((out / "run.json").read_text())
@@ -331,7 +354,17 @@ def main():
         load_best_model_at_end=False, logging_steps=5, report_to=[], seed=cfg["seed"],
         remove_unused_columns=False, dataloader_num_workers=2,
     )
-    trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=dev,
+    TrainerClass = Trainer
+    if a.answer_only_logits:
+        class AnswerOnlyTrainer(Trainer):
+            # loss_is_scaled_for_ga stays None: the Trainer decides the gradient-accumulation scaling exactly as for
+            # the default path (the model accepts loss kwargs, so a loss divided by num_items_in_batch is not divided again)
+            def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+                loss, out = answer_only_loss(model, inputs, num_items_in_batch if self.model_accepts_loss_kwargs else None)
+                return (loss, out) if return_outputs else loss
+        TrainerClass = AnswerOnlyTrainer
+        log("loss: vocabulary logits only at answer positions (--answer-only-logits; same loss and gradients)")
+    trainer = TrainerClass(model=model, args=args, train_dataset=train, eval_dataset=dev,
                       data_collator=lambda b: collate(b, pad),
                       callbacks=[JsonLog()] if smoke else [JsonLog(), DaySessions()])
     # resume only from a COMPLETE checkpoint (3 Dec): transformers writes trainer_state.json last, so a power cut
