@@ -12,6 +12,19 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 8 Dec 2026, 13:27 (PC C): 30B training: first 10 steps, real speed and new estimate
+- `train-30b-8dec.log`: loading 13:04:32–13:06:33 (cache drop: CUDA free 1.2 → 51.8 GiB), training from 13:06:33. `train_log.jsonl`: step 5 loss **0.402** (grad_norm 0.45, 13:17:15), step 10 loss **0.371** (grad_norm 0.48, 13:27:27). Progress bar: 10/796 in 20:53.
+- **Real speed: ~122 s/step** (steps 5→10: 612 s / 5; average incl. first step 125 s), vs 387 s/step on the longest examples in the memory test (ratio 0.32; Gemma ~0.375).
+- **System:** MemAvailable steady **28.4 GB**, cgroup 4.1 GiB (peak 55.7 during loading), GPU 62–66 °C at 93 %, 2372 MHz; no WARN, no guard action.
+- **New estimate:** 796 × ~122 s ≈ **27 h** + 7 dev evaluations × ~9 min ≈ 1 h + ~2 min loading per session ≈ **28 h**. Today (13:06–16:25) ≈ 95–97 steps (the first dev evaluation, at step 100, falls in the next session). Then ~700 steps ≈ 24–25 h ≈ **3.5–4 more day sessions** (~6.8 h each from 09:30): end expected on **12 Dec** (9, 10, 11 full + part of 12 Dec), if every day is a full session. (Before: ~33 h, 5 sessions.)
+- New background alert (Claude) until the process ends: WARN / Traceback / Error / STOPPED / nan / "stopped at step", guard actions.
+
+### 8 Dec 2026, 13:04 (PC C): full 30B training started (day 1) (user's go)
+- **User go** with the proposed command; PC A checked the answer lengths: the longest answer outside the memory test (5,452 tokens) adds only ~0.6 GB, within the headroom.
+- **Checks (13:04):** `git pull` up to date; CUDA free **113.7 GiB** (page cache 1.7 GB: dropped), MemAvailable 120.6 GB; mem guard RUNNING, temp guard active; GPU: only gnome-remote-desktop-daemon (176 MiB); no LM Studio/retrieval (:1234/:8000), no other train.py. `finetune/out/qwen3-30b-a3b-ft/checkpoints/` empty (fresh start); memory test 3's `train_log.jsonl` moved (not deleted) to `train_log-memtest3-8dec.jsonl`.
+- **Run (13:04:32):** `systemd-run --user --scope --unit=qwen30b-train-8dec -p MemoryMax=64G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/qwen3-30b.json --gpu-cap-gib 90 --answer-only-logits`, **PID 443510**, log `train-30b-8dec.log` ("free now 113.5"). 796 steps (2 epochs × 398), checkpoint every 20 steps, dev evaluation every 100.
+- **Watchers:** `finetune/memwatch.sh` (`memwatch-30b-8dec.log`); monitor every 60 s (`train-monitor-30b-8dec.log`: step/loss, MemAvailable + lowest, cgroup current/peak, GPU temp/util/clock; WARN lines for < 20 GB available, GPU ≥ 80 °C, loss NaN/inf or > 2× the first loss); **STOP timer** writes `finetune/out/qwen3-30b-a3b-ft/STOP` at 16:25 if PID 443510 still runs (`train-30b-8dec-stop.log`); background alert (Claude) on WARN / Traceback / Error / STOPPED / nan lines, guard actions, or the process ending. mem guard + temp guard running. (Monitor and timer scripts in Claude's session scratchpad, PID-based; no pkill.)
+
 ### 8 Dec 2026, 12:50 (PC C): 30B memory test 3 PASSED (options 1 + 2)
 - `train-30b-smoke-8dec-c.log`: "**memory test done: 5 steps, peak GPU memory 68.4 GiB (reserved 84.5, cap 90.0), 41.1 min; no adapter written**". Cache drop after loading: CUDA free 1.1 → 52.1 GiB. **387 s/step** on the 80 longest examples (16,364 … 13,598 tokens), 5 steps = 32.3 min; then one dev evaluation (283 examples) **526 s (8.8 min)**, eval_loss 0.5394; train_loss 0.2718 (5 steps on the longest examples only: not a quality figure).
 - **System:** lowest MemAvailable **26.3 GB** (of 121.7 GiB MemTotal; used ≈ 78 %, mem guard STOP at 85 %), training cgroup peak **55.3 GiB** (during loading; 2.7–3.2 GiB during the steps; data workers 2.3 GB each at the end), GPU max **74 °C** (1-min average max 68 °C; temp guard ceiling stayed 2400 MHz: no step-down), no LEVEL/LOW/CRITICAL lines; after the end 115 GB available, 0 training GPU processes.
