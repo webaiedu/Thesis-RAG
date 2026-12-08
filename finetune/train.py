@@ -71,6 +71,26 @@ def read_weights_with_pread():
     mu.safe_open = safe_open_pread
 
 
+def drop_weight_cache(base):
+    """8 Dec (PC C, 30B memory test): after loading, the weight files stayed in the page cache (~24 GiB in the training
+    cgroup) and CUDA reported only 1 GiB free although MemAvailable was 23.6 GB, so the first step ran out of memory.
+    POSIX_FADV_DONTNEED tells Linux to drop these files' cached pages (no sudo, nothing else touched). The weights are
+    already on the GPU; this changes nothing about the training itself."""
+    def state():
+        avail = next(int(l.split()[1]) for l in open("/proc/meminfo") if l.startswith("MemAvailable")) / 2**20
+        gpu = torch.cuda.mem_get_info()[0] / 2**30 if torch.cuda.is_available() else 0
+        return f"MemAvailable {avail:.1f} GB, GPU free {gpu:.1f} GiB"
+    before = state()
+    n = 0
+    for f in sorted(Path(base).glob("*.safetensors")):
+        fd = os.open(f, os.O_RDONLY)
+        try:
+            os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED); n += 1
+        finally:
+            os.close(fd)
+    log(f"weight files dropped from the page cache ({n} files): before {before}; after {state()}")
+
+
 def load_model(cfg, device_map=None):
     from transformers import AutoConfig, AutoModelForCausalLM
     read_weights_with_pread()
@@ -227,6 +247,7 @@ def main():
         log(f"memory test: {len(train)} longest examples, {len(train.items[0][0])}..{len(train.items[-1][0])} tokens")
 
     model = load_model(cfg)
+    drop_weight_cache(cfg["base"])
     if cfg["load_4bit"]:
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=cfg["gradient_checkpointing"])
     targets = lora_targets(model)
@@ -338,6 +359,10 @@ def main():
     try:
         trainer.train(resume_from_checkpoint=str(ckpts[-1]) if ckpts and not smoke else None)
     except torch.OutOfMemoryError as e:
+        # 8 Dec: also the PyTorch figures (the 200-character cut hid them in the first 30B memory test)
+        log(f"OOM detail: allocated now {torch.cuda.memory_allocated() / 2**30:.1f} GiB, peak allocated "
+            f"{torch.cuda.max_memory_allocated() / 2**30:.1f}, reserved now {torch.cuda.memory_reserved() / 2**30:.1f}, "
+            f"peak reserved {torch.cuda.max_memory_reserved() / 2**30:.1f}, GPU free {torch.cuda.mem_get_info()[0] / 2**30:.1f}")
         log(f"STOPPED: GPU memory cap {gpu_cap} GiB reached at step {trainer.state.global_step} ({str(e)[:200]}); "
             f"the PC is fine; the last complete checkpoint is kept (resume with the same command)")
         return 3
