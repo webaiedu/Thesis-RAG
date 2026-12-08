@@ -12,6 +12,16 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 8 Dec 2026, 16:26 (PC C): 30B training day 1 stopped cleanly at step 94/796
+- **Stop:** timer wrote `finetune/out/qwen3-30b-a3b-ft/STOP` at 16:25:00 (`train-30b-8dec-stop.log`); train.py: "**16:26:34 stopped at step 94: checkpoint saved; run the same command to continue**" (`train-30b-8dec.log`). `checkpoints/checkpoint-94` complete (adapter, optimizer, scheduler, rng, `trainer_state.json` global_step 94; 154 MB; checkpoint-80 replaced as designed); STOP file removed by train.py. memwatch, monitor, timer and alert ended by themselves; 0 training GPU processes after; MemAvailable 114–120 GB. **No retry was needed** (no unplanned stop all afternoon).
+- **Day 1 (13:06–16:26, 3 h 20 min training):** **94 steps = 11.8 %** (epoch 0.237), **~118 s/step** on average (progress bar). Training loss 0.402 (step 5) → 0.295 (75) → 0.280 (80) → 0.262 (85) → 0.318 (90; single 5-step rows vary with the examples); summary `train_loss 0.3084` = average over today's steps. No dev evaluation yet (first at step 100).
+- **System:** lowest MemAvailable **22.9 GB** (steady ~28–35 GB; the dip, ~5 GB below the morning level, possibly the checkpoint save at step 80: not checked), training cgroup peak **55.7 GiB** (loading; ~4.4 GiB during the steps), GPU max **71 °C** (temp guard: no step-down), **0 WARN lines**, no memwatch/mem-guard action, 90 GiB GPU cap not reached.
+- **Left:** 702 steps ≈ 23 h at ~118 s/step + 7 dev evaluations (~9 min each) + ~2 min loading per session ≈ **24 h ≈ 3.5 day sessions** (9, 10, 11 Dec full + part of 12 Dec). Epoch 1 ends at step 398 (adapter kept).
+- Watcher scripts copied from Claude's session scratchpad to `finetune/out/qwen3-30b-a3b-ft-watchers/` (`train-monitor.sh`, `stop-at-1625.sh`; gitignored), so tomorrow's session can reuse them.
+
+### 8 Dec 2026, ~13:35 (PC C): user away; standing instruction for today
+- Training keeps running. **User instruction:** if it stops before 16:25 for another reason (GPU cap, a guard), Claude retries **once** with the same command (resume from the last complete checkpoint, watchers and 16:25 STOP timer restarted); if the retry also stops, wait for the user. The 16:25 STOP itself is the planned end of the day, not a reason to retry.
+
 ### 8 Dec 2026, 13:27 (PC C): 30B training: first 10 steps, real speed and new estimate
 - `train-30b-8dec.log`: loading 13:04:32–13:06:33 (cache drop: CUDA free 1.2 → 51.8 GiB), training from 13:06:33. `train_log.jsonl`: step 5 loss **0.402** (grad_norm 0.45, 13:17:15), step 10 loss **0.371** (grad_norm 0.48, 13:27:27). Progress bar: 10/796 in 20:53.
 - **Real speed: ~122 s/step** (steps 5→10: 612 s / 5; average incl. first step 125 s), vs 387 s/step on the longest examples in the memory test (ratio 0.32; Gemma ~0.375).
