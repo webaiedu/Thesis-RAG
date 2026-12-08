@@ -1,3 +1,15 @@
+# State at 8 Dec 16:40 (both PCs stopped for the day; Gemma 762 / 798, 30B 94 / 796)
+
+Start prompts: `planning/TOMORROWS_PROMPT_PC_A.txt` / `planning/TOMORROWS_PROMPT_PC_C.txt`. Logs: `THESIS_LOG_PC_A.md` / `THESIS_LOG_PC_C.md`.
+
+| Item | Status |
+|---|---|
+| **Gemma training (PC A)** | day 3 (8 Dec 09:50–16:25) stopped cleanly at **step 762 / 798**; `checkpoint-399` (epoch 1) + `checkpoint-762` complete. Dev loss 0.598 (400) → 0.600 (500) → 0.593 (600) → **0.591 (700)**. ~77 s/step; lowest MemAvailable 45 GB, GPU ≤ 70 °C, 0 warnings. **Left: 36 steps ≈ 45–50 min (9 Dec)**, then epoch-1 vs final adapter by dev loss |
+| **30B (PC C)** | weights downloaded 8 Dec (46 min, not 2 days) + `env_check` SAME. Memory tests 1 + 2 failed (page cache of the weight files; then step 0 needed ≥ 97 GiB > 90 cap). Fixes in `train.py` (training math unchanged): `drop_weight_cache()` after loading (always) and **`--answer-only-logits`** (vocabulary logits only at answer positions; tested identical loss/gradients; off by default, **30B only**). Memory test 3 **passed** (peak 68.4 GiB allocated / 84.5 reserved, cap 90). PC A checked the answer lengths: the longest answer outside the test (5,452 tokens) fits the headroom. **Training day 1: 13:04–16:26, step 94 / 796**, ~118 s/step, loss 0.40 → ~0.26–0.32; lowest MemAvailable 22.9 GB (mem guard level 1 at ~18 GB: watch). **~24 h left → end ~12 Dec** |
+| **Decision (user, 8 Dec)** | one shared `finetune/train.py` (no per-model copies); model differences only via config / opt-in flags |
+| **Next** | 9 Dec: PC A drop cache + go → Gemma last 36 steps → adapter check → (go) 80B judging of the 12 add-on runs (~2–2.5 h). PC C: drop cache + go → 30B day 2 (~steps 95–300) |
+
+---
 # State at 7 Dec 16:30 (PC A stopped for the day; new PC C set up, 30B download 8 Dec)
 
 Start prompts: **`planning/TOMORROWS_PROMPT_PC_A.txt`** (PC A) and **`planning/TOMORROWS_PROMPT_PC_C.txt`** (PC C, written by PC C). Logs: `planning/THESIS_LOG_PC_A.md`, `planning/THESIS_LOG_PC_C.md` (each PC writes only its own). **Git: one branch `main`.**

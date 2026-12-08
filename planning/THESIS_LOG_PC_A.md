@@ -24,6 +24,56 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 8 Dec 2026, 16:4x (PC A): end of day: start prompt for 9 Dec, NEXT_STEPS "State at 8 Dec 16:40", commit
+- `planning/TOMORROWS_PROMPT_PC_A.txt` for 9 Dec: drop cache → go → Gemma's last 36 steps (no STOP timer needed) → epoch-1 vs final adapter by dev loss → ask before the 80B judging of the 12 add-on runs. Records the shared-train.py decision and that Gemma resumes without `--answer-only-logits`.
+- `planning/NEXT_STEPS.md`: new top section "State at 8 Dec 16:40" (Gemma 762/798, 30B 94/796 with the PC C fixes, decision one shared train.py, next steps). PC A: nothing running, no model loaded.
+
+### 8 Dec 2026, 16:3x (PC A): PC C's 30B day 1 reviewed
+- Fetched 4997a16: 30B stopped cleanly at step 94 / 796 (16:26:34, checkpoint-94 complete), ~118 s/step, loss 0.40 → ~0.26–0.32, GPU ≤ 71 °C, 0 warnings, no guard action; ~24 h ≈ 3.5 sessions left → end ~12 Dec. PC C's start prompt for 9 Dec reviewed: fine (same command, PID from the scope cgroup, watchers saved in the gitignored `finetune/out/qwen3-30b-a3b-ft-watchers/`).
+- Watch point: lowest MemAvailable 22.9 GB (≈ 81 % used); the mem guard's level 1 (STOP file, clean stop with checkpoint) acts at 85 % ≈ 18 GB available, so only ~5 GB margin. Cause of the dip not checked (PC C guesses the step-80 checkpoint save). If it reaches level 1 the run only stops cleanly (no damage); PC C should find out from its monitor log when the dip happened.
+
+### 8 Dec 2026, 16:25 (PC A): Gemma training day 3 stopped cleanly at step 762 / 798
+- 16:25:10 the timer wrote the STOP file (PID 98385); 16:25:16 "stopped at step 762: checkpoint saved". `checkpoint-762` complete (trainer_state global_step 762, adapter 155 MB, optimizer 310 MB); checkpoint-399 (epoch 1) kept; STOP file consumed. memwatch and the monitor ended by themselves; 0 GPU processes; 114 GB available.
+- Day 3: 297 steps (465 → 762) in 6 h 35 min (09:50–16:25), ~77 s/step incl. 3 dev evals. Dev loss 0.598 (400) → 0.600 (500) → 0.593 (600) → **0.591 (700)**. Last logged training loss 0.547 (step 760); session train_loss 0.527. Lowest MemAvailable 45 GB, cgroup peak 20 GB (cap 28G), GPU ≤ 70 °C, 0 warnings, no guard action.
+- Left: 36 steps (~45–50 min) on 9 Dec, then pick epoch-1 vs final adapter by dev loss.
+
+### 8 Dec 2026, 13:3x (PC A): PC C's first 30B training steps reviewed
+- Fetched ed6e23c: 30B training started 13:04 on PC C (PID 443510); ~122 s/step, loss 0.402 (step 5) → 0.371 (step 10), MemAvailable steady 28.4 GB (≈ 77 % used; mem guard STOP at 85 %), GPU ≤ 66 °C, no warnings. PC C's estimate ~28 h → end ~12 Dec if every day is a full session. Looks healthy.
+- Note for PC C: its monitor and STOP-timer scripts live in Claude's session scratchpad (PC A keeps them in `eval/runs/logs/`). Keep PC C's Claude session open until the 16:25 stop is confirmed.
+- Gemma at 13:32: step 632 / 798, ~75.5 s/step, min 45 GB available, GPU 62 °C, 0 warnings.
+
+### 8 Dec 2026, ~13:1x (PC A): user decision: 30B full training starts on PC C today
+- User: starts the full 30B training on PC C today (day 1, until the 16:25 STOP), with PC C's proposed command (`--gpu-cap-gib 90`, `MemoryMax=64G`, `--answer-only-logits`). Gemma on PC A continues unchanged in parallel (separate machines).
+
+### 8 Dec 2026, 13:0x (PC A): PC C's 30B memory test 3 reviewed (PASSED); answer-length check; Gemma progress
+- Fetched 32c3658 (PC C): `--answer-only-logits` in `train.py` (off by default; PC A's Gemma path unchanged; the running Gemma process keeps the code it loaded). Code reviewed: loss = cross-entropy at positions whose next-token label ≠ −100, same fp32 upcast and `num_items_in_batch` reduction; Trainer's gradient-accumulation scaling unchanged; dev eval uses loss only (no logits kept, Trainer.evaluate sets prediction_loss_only without compute_metrics). PC C's equivalence test: loss diff 0, LoRA-gradient diff 0 in bf16. Memory test 3: peak 68.4 GiB allocated / 84.5 reserved (cap 90), 387 s/step on the longest examples, lowest MemAvailable 26.3 GB, GPU max 74 °C, no guard acted.
+- **Answer-length check (PC A, CPU only, Qwen3 tokenizer, `SFTData` of train.py):** with answer-only logits, memory also grows with the answer length, and the memory test picked the 80 longest examples by *total* length (13,598–16,364 tokens; answers up to 5,044, mean 2,192). Longest answers in all 6,358 examples: 5,452 (total 13,358), 5,266 (12,774), 5,044 (14,201, in the test). No example has total ≥ 13,598 and an answer longer than 5,044. The worst case outside the test (+408 answer tokens ≈ +0.6 GB of logits, −240 total tokens) is within the 5.5 GiB reserved headroom → the 90 GiB cap is safe for the full run.
+- Gemma at 12:55: step 603 / 798; dev loss 0.598 (400) → 0.600 (500) → 0.593 (600); ~76 s/step + 5 min per dev eval → ~step 765 at the 16:25 STOP, ~35 steps (~45 min) left for 9 Dec (the 11:53 "may finish today" was optimistic). Lowest MemAvailable 46 GB, GPU ≤ 64 °C, 0 warnings.
+
+### 8 Dec 2026, ~12:0x (PC A): user decision: one shared train.py, no change
+- User asked whether to split `finetune/train.py` into a Gemma copy (PC A) and a 30B copy (PC C). Claude advised against it (one recipe for all models, shared fixes, differences only via config / opt-in flags) and offered to record the train.py version in run.json. **User: keep it as it is**: one `train.py`, no split, no extra run.json field.
+
+### 8 Dec 2026, 11:55 (PC A): PC C's 30B memory tests reviewed; recommendation (user decides)
+- Pulled PC C's commits (08ec2bd, deb580b, b8f64c5) during the Gemma run (training writes only gitignored files; the running process keeps the code it loaded). PC C's `train.py` change (`drop_weight_cache()` after loading + "OOM detail" line) does not touch the training math; Gemma's resume on 9 Dec will run it too (it only frees cached weight-file pages).
+- PC C findings: 30B bf16 LoRA step 0 needs ≥ ~97 GiB (reserved 88 + 8.88 GiB fp32 logits for ~15.7k tokens × 151,936 vocab) > 90 GiB cap; above ~94 GiB the mem guard would stop it anyway.
+- Checked on PC A (code only, no GPU): batch_size 1, prompt tokens masked (-100) and the answer is a contiguous suffix; `Qwen3MoeForCausalLM.forward` supports `logits_to_keep`, and `ForCausalLMLoss` shifts labels inside. So `logits_to_keep = answer_len + 1` with `labels[:, -K:]` gives the same loss terms and the same `num_items_in_batch` → PC C's option 2 is exact (same math, fewer computed logits). Recommendation: option 2 as an opt-in train.py flag (Gemma path unchanged), first an equivalence test on PC C (loss + LoRA grads, both paths, short examples), then memory test 3 at the same 90 GiB cap; 4-bit only if that still fails (team decision).
+- Gemma at 11:53: step 559 / 798, ~67 s/step, min 52 GB available, GPU 60 °C, no warnings.
+
+### 8 Dec 2026, 09:50 (PC A): Gemma training day 3 started (user go, option A = usual 16:25 stop)
+- User decision: option A (keep the day-session rule; stop at 16:25; the ~25 remaining steps finish on 9 Dec morning) instead of running to ~16:55.
+- 09:49:11 started with the standard command (`systemd-run --user --scope --unit=gemma-train-8dec`, MemoryMax 28G, swap 0, `--gpu-cap-gib 64`), train PID **98385**, log `eval/runs/logs/train-gemma-8dec.log`. 09:50:04 "resuming from checkpoint-465"; data train 6370 / dev 283 (0 dropped); LoRA 342 modules, 38.7 M trainable.
+- Watchers: memwatch (PID 99776, `memwatch-gemma-8dec.log`), train-monitor (PID 99775, `train-monitor-gemma-8dec.log`), 16:25 STOP timer `eval/runs/logs/stop-at-1625-8dec.sh` (PID 99774), plus a background alert on WARN / memwatch / mem-guard levels / Traceback / process end. Mem guard + temp guard running.
+- At start: 95 GB available, cgroup 18 GB (peak 20), GPU 36 °C.
+
+### 8 Dec 2026, 09:48 (PC A): Gemma day 3 pre-start safety check passed (waiting for the user's go)
+- User dropped the page cache (Cached 1.4 GB, MemAvailable 121 GB). `torch.cuda.mem_get_info()`: 113.8 GiB free of 121.7 GiB. No LM Studio / llmster, retrieval server or train.py process; 0 GPU compute processes; GPU 33 °C. Git up to date with origin (d541c3a).
+- `checkpoints/checkpoint-465` complete by train.py's rule (trainer_state.json parses, global_step 465 / max_steps 798; adapter 155 MB, optimizer 310 MB); checkpoint-399 = epoch 1 end (`epoch_ends.json` [399]); no leftover STOP file.
+- Estimate: 333 steps × ~76 s ≈ 7.0 h, so a ~09:55 start ends ~16:55, about 25 steps past the usual 16:25 stop.
+
+### 8 Dec 2026, 09:45 (PC A): guards checked after boot (both running)
+- Boot 09:42:19. **Mem guard** (crontab `@reboot`): RUNNING, pid 50823, started 09:43:28 with STOP 85 % / TERM 92 % / KILL 96 %, interval 5 s, dry=0; logging every minute (5 % used, 115 GB available). **Temp guard** (systemd service): enabled / active, pid 2633, logging every minute (GPU 32 °C).
+- The Gemma config's `out` is relative (`finetune/out/gemma-4-e4b-ft`), so the mem guard's level-1 STOP-file action works for it (the known absolute-path bug does not apply).
+
 ### 7 Dec 2026, 16:4x (PC A): LM Studio engine question resolved: 2.67.0 (PC C matches)
 - User opened LM Studio on PC A (no model loaded; training had stopped): Settings → Runtime shows **`llama.cpp-linux-arm64-nvidia-cuda13` 2.67.0** selected. This agrees with the 19 Nov server log (2.67.0 in use, two days after LM Studio 0.4.28 brought it on 17 Nov, before every benchmark run from 22 Nov); the 2.23.1 entry in `~/.lmstudio/.internal/backend-preferences-v1.json` is not what the app uses. **Benchmark engine (PC A): LM Studio 0.4.28-2 arm64 + llama.cpp cuda13 2.67.0.** PC C has the same (2.67.0): no engine copy needed. Reminder closed.
 
