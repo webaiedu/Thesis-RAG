@@ -12,6 +12,13 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 8 Dec 2026, ~10:5x (PC C): env_check with the 30B: SAME
+- `finetune/.venv/bin/python finetune/env_check.py --compare finetune/env-reference.json` (user's go) → **"SAME: software, base models and configs match the reference"**. Model `Qwen3-30B-A3B-Instruct-2507`: fingerprint `7c7146dc168814d7`, 27 files; packages as on 7 Dec (torch 2.14.1+cu130, transformers 5.23.0, peft 0.22.0, ...), freeze `8e60c3bea2b13f86`, CUDA 13.0 available; configs gemma/qwen3-30b/qwen3-next-80b match. Notes only for Gemma and 80B ("not downloaded here", expected: PC C trains only the 30B).
+- What the fingerprint covers (`env_check.py` lines 6–8, 46–49): the hf download metadata (commit + etag = published sha256 per file), so it proves the same pinned files as PC A; it does not re-hash the 57 GB on disk (run took 9 s). A full local sha256 pass is optional.
+
+### 8 Dec 2026, ~10:4x (PC C): 16:25 stopper cancelled (user's OK)
+- Download already finished at 10:35, so the stopper was no longer needed (and its target PID could be reused). Killed the stopper shell and both leftover `sleep` timers (also the one from the first stopper version, replaced at 09:51). No stopper or timer left. env_check `--compare` still waits for the user's go.
+
 ### 8 Dec 2026, 10:35 (PC C): 30B base weights download finished
 - `hf download` exited cleanly at **10:35:46** (~46 min in total, so the average was slower than the 98 MB/s measured at the start); `finetune/models/Qwen3-30B-A3B-Instruct-2507` = **57 GB**, all 16 `model-000NN-of-00016.safetensors` + index, config, tokenizer files; **0** `.incomplete` files left. Not checked yet: env_check `--compare` (waits for the user's go). The 16:25 stopper is still armed (waits for the user's OK to cancel).
 
