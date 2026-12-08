@@ -12,6 +12,16 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 8 Dec 2026, 10:35 (PC C): 30B base weights download finished
+- `hf download` exited cleanly at **10:35:46** (~46 min in total, so the average was slower than the 98 MB/s measured at the start); `finetune/models/Qwen3-30B-A3B-Instruct-2507` = **57 GB**, all 16 `model-000NN-of-00016.safetensors` + index, config, tokenizer files; **0** `.incomplete` files left. Not checked yet: env_check `--compare` (waits for the user's go). The 16:25 stopper is still armed (waits for the user's OK to cancel).
+
+### 8 Dec 2026, ~09:55 (PC C): 30B base weights download started; much faster than planned
+- 09:50: started the pinned download (`finetune/.venv/bin/hf download Qwen/Qwen3-30B-A3B-Instruct-2507 --revision 0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe --local-dir models/Qwen3-30B-A3B-Instruct-2507 --exclude "*.gguf"`, detached, log `eval/runs/logs/dl-30b-08Dec.log`); disk 3.4 TB free. A stopper (kills the hf PID at 16:25) runs in case it is not finished by then.
+- Measured speed **~98 MB/s** (Wi-Fi rx ~26 MB/s in the first minute, then file growth 98 MB/s), not the ~1.5 MB/s assumed on 7 Dec: ~57 GB should finish by ~10:05 instead of in two day sessions. User away until ~11:20; next step (env_check) only after the user's go.
+
+### 8 Dec 2026, 09:48 (PC C): guards checked after boot: both active
+- Boot ~09:42. **mem guard** RUNNING (pid 50728, started 09:43:19 by crontab `@reboot`; STOP/TERM/KILL 85/92/96 %, 5 s, `dry=0`); now 4 % used, 115 GB available. **temp guard** systemd service `ainsutro-temp-guard.service` enabled / active (pid 2719; HIGH 74 / LOW 70 °C); GPU 33–35 °C, ceiling 2400 MHz. Both log every minute (`eval/runs/logs/mem-guard-spark-2aaa-08Dec.log`). Nothing changed.
+
 ### 7 Dec 2026, ~16:20 (PC C): PC C hours = PC A hours; download in day sessions
 - User: PC C, like PC A, is available only **09:30–16:30 every day, never overnight**. So the 30B download (~57 GB, ~10–11 h) also runs in day sessions: start 8 Dec morning, stop ~16:25, resume 9 Dec with the same command (finished files are skipped). Expected end ~13:00 on 9 Dec, then env_check. The 30B memory/speed test moves to 9 Dec afternoon at the earliest, more likely 10 Dec (after the user's go). `planning/TOMORROWS_PROMPT_PC_C.txt` updated.
 
