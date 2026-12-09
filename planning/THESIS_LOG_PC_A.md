@@ -24,6 +24,51 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 9 Dec 2026, 15:03 (PC A): 80B judging of all 12 add-on runs DONE (2,592 / 2,592, 0 errors)
+- `addon-judge-9dec.log`: "15:03:01 ALL ADD-ON JUDGING DONE (12 runs; reports only, no compare)". Every run "done: N judged, 0 errors" on try 1 (no retry needed); `score.py report` written for each (`scores.jsonl`, `summary.json`, `summary.md` in each run folder). Judge hash aebea71088b8 (= main runs). **No compare run.**
+- Times: B0 runs ~32–35 min each (~10/min), N0 ~5–6 min each (~20/min); total 11:13–15:03 = 3 h 50 min (estimate at the start 2.5–3 h; file-only/Banglish judging slower than the 26 Nov file runs).
+- 80B context 131072 the whole time (watcher, 0 WARN lines; the chain never had to reload). Lowest MemAvailable ~53 GB; GPU ≤ 74 °C during judging (temp guard held the 2300 MHz ceiling), 41 °C after.
+- The watcher `judge-watch-9dec.sh` did not end by itself (its `pgrep -f addon-judge-9dec.sh` also matched the alert loop's command line): stopped by its exact PID 226937 at 15:17. The 80B is still loaded in LM Studio (server running).
+- Judging wrote tracked files under `eval/runs/` (12 × judgments/scores/summary): to commit on the user's "commit".
+
+### 9 Dec 2026, 12:2x (PC A): judging progress; temp guard checked (user: "pc seems really hot today")
+- Judging 12:17: B0/gemma-fileonly 324/324 (0 errors, report done 11:46, 33 min ≈ 9.8/min), B0/gemma-banglish 291/324. Rate ~9–10/min (slower than the 15/min of the 26 Nov file judging) → B0 runs ~33 min each, N0 ~10 min each → **end ~15:15–15:30**. Context 131072 all the time, 53 GB available.
+- **Temp guard works as designed** (service active, pid 2575, sensor=gpu, HIGH 74 / LOW 70): 11:19:42 GPU avg 74 °C → ceiling 2400 → 2300 MHz; 11:26 cool → 2400; 11:28 hot again → 2300 + 30-min block ("too hot after the last step up"); 11:58 block over, but the average stays 71–73 °C (> LOW 70), so it stays at 2300. Since then **GPU 69–74 °C** (max 74), clock 2,275 MHz, no hardware throttling (`clocks_event_reasons` 0). **Board hottest zone up to 82 °C** (07/08 Dec max 79/76): warmer than the last days (room warmer and/or the 80B judge running longer at full load); the guard controls only the GPU sensor.
+- Today's temp-guard log has NUL bytes between a 09:13:44 start and the 09:57:59 start: `last -x` shows a boot at 09:13 without a clean shutdown and the next boot at 09:57 (PC was powered off hard before the session started; nothing was running then). Asked the user. **User: ignore the 09:13 start; the work started at 09:57; logging it is enough.**
+
+### 9 Dec 2026, 11:16 (PC A): 80B judging of the 12 add-on runs started (user: "yes begin")
+- New chain `eval/runs/logs/addon-judge-9dec.sh` (local, not in git; the judge part of `addon-rest-2dec.sh`, which was replaced on 2 Dec before it judged anything): refuses if a train.py runs; `lms server start`; unload all; load only the 80B at **131072 / Parallel 4** (`lms ps` checked: 131072, 4, 48.49 GB); then ADDON_RUNS.md section 4 order (gemma → 30B → 80B; B0 then N0; fileonly with `data/test_files_only.jsonl`, banglish with `data/test_banglish.jsonl`), each `score.py judge` retried once, then `score.py report`. Before every run it checks the context is still 131072 (reloads + WARNING line if not). **Reports only, no compare.** Chain PID 225702, log `eval/runs/logs/addon-judge-9dec.log`.
+- 12 runs, **2,592 answers** (B0 324 each ×6, N0 108 each ×6), none judged before. Judge hash **aebea71088b8 = the main runs'** (same config j1, temperature 0, max_tokens 500).
+- Watcher `judge-watch-9dec.sh` (PID 226937, read-only, `judge-watch-9dec.log`: context, MemAvailable, GPU temp, progress every 60 s) + background alert on STOP / WARNING / Traceback / chain end.
+- First readings: 20 judged in ~2.3 min, 60 GB available, GPU 70 °C. Earlier rates: file runs ~15/min, law ~20/min, N0 ~30–40/min → estimate **~2.5–3 h** (end ~13:45–14:15). No git pull while it runs (writes tracked `eval/runs/` files).
+
+### 9 Dec 2026, 11:07 (PC A): Gemma training FINISHED 798 / 798; final adapter = epoch 2 (checkpoint-798)
+- Last step 798 ~10:51; then dev evals: step-798 eval 10:56 (0.5912), selection: **checkpoint-399 (epoch 1) dev loss 0.5982**, **checkpoint-798 (epoch 2) dev loss 0.5912** → "11:06:50 done: adapter finetune/out/gemma-4-e4b-ft/adapter from checkpoint-798 (dev loss 0.5912)". Process exited by itself 11:07 (PID 97176); `epoch_ends.json` [399, 798].
+- `finetune/out/gemma-4-e4b-ft/adapter/`: adapter_model.safetensors 154.8 MB + adapter_config, tokenizer, chat template. run.json: finished 2026-12-09T11:06:50, best_checkpoint checkpoint-798, best_dev_loss 0.5912, dev_loss_per_epoch {399: 0.5982, 798: 0.5912}, data_sha256 train 82c714ca… / dev e544785e…; this session 1.03 h.
+- Whole run (3 Dec + 7 + 8 + 9 Dec, 4 day sessions): dev loss 0.661 (100) → 0.626 → 0.609 → 0.598 (400) → 0.600 → 0.593 → 0.591 (700) → 0.591 (798): epoch 2 still slightly better, the gain levelled off (no sign of overfitting on dev). Last training losses 0.524 (790), 0.496 (795).
+- Session 9 Dec: lowest MemAvailable 51 GB, cgroup peak 22 GB (cap 28G), GPU max 73 °C, 0 WARN lines, no guard action. Watchers ended by themselves; 0 GPU processes; 115 GB available.
+- Next: ask the user before the 80B judging of the 12 add-on runs (~2–2.5 h). Gemma export + GPU check later (plan (d)).
+
+### 9 Dec 2026, 10:5x (PC A): user question: 80B QLoRA test on a new (4th) DGX Spark? memory estimate (no action; plan unchanged)
+- User: a fresh Spark (same model) is available; could it test whether the 80B (4-bit) can be trained there, with all guards? How much system memory would it need? Plan NOT changed (user: "dont change the plan yet").
+- Answer based on the 1 Dec PC A test (c) (split experts, 4-bit NF4, pread loading): fully loaded = 84 GB used / 37 GB available; step 1 on the 32 longest examples (14,952–16,364 tokens) = 97 GB used / 23 GB available, unfinished after 4.5 min (stopped). Not yet used then: PC C's `drop_weight_cache()` and `--answer-only-logits` (16k × 151,936 vocab fp32 logits ≈ 10 GB, plus their gradient). Estimate: peak ~95–110 GB used without answer-only logits, ~85–100 GB with it, out of 121.7 GiB; mem guard level 1 at 85 % ≈ 103 GB used, so tight but plausible. Speed is the bigger risk (4-bit dequantisation, 512 split experts per layer, causal_conv1d fallback): rough guess 3–6 min per step → ~40–80 h ≈ 6–12 day sessions.
+- Points raised: the 80B wrote the training targets itself (self-distillation, likely small gain); export (merging needs the 152 GB bf16 base; runtime LoRA in LM Studio unchecked); 80B after-runs ~34 h answering + ~10 h judging; STATS_PLAN changes need a dated note; new PC's OS/driver version to record; 152 GB download.
+- Gemma at 10:52: step 795 / 798 (dev eval running), lowest MemAvailable 51 GB, GPU 64 °C, 0 warnings.
+
+### 9 Dec 2026, 10:06 (PC A): Gemma final session started (user: "yes resume")
+- 10:04 started with the standard command (`systemd-run --user --scope --unit=gemma-train-9dec`, MemoryMax 28G, swap 0, `--gpu-cap-gib 64`, no `--answer-only-logits`), train PID **97176**, log `eval/runs/logs/train-gemma-9dec.log`: "GPU memory cap 64.0 GiB (total 121.7, free now 113.0)", "10:04:53 resuming from checkpoint-762"; **step 763 at 10:06**.
+- Watchers: memwatch (PID 97796, `memwatch-gemma-9dec.log`), train-monitor (PID 97797, `train-monitor-gemma-9dec.log`), background alert on WARN / Traceback / OOM / STOPPED / mem-guard levels / process end. No STOP timer (ends ~11:00). Mem guard + temp guard running.
+- The first alert fired on transformers' two `FutureWarning` lines (`gradient_checkpointing` deprecated; also in the 8 Dec log, harmless): false alarm, alert restarted ignoring them.
+- First readings: 66 GB available, cgroup peak 22 GB, GPU 54 °C at 95 %. Expected: last step ~10:51, then 2 dev evals (checkpoint-399, checkpoint-798) → done ~11:00–11:05.
+
+### 9 Dec 2026, 10:0x (PC A): session start; Gemma final-session pre-start check passed (waiting for the user's go)
+- Boot 09:57:49. `git pull --rebase --autostash`: pulled PC C's 7ea355d (its 22.9 GB MemAvailable dip was at 13:48–13:56, right after the step-20 checkpoint save; its monitor now logs the training process's GPU memory). README.md edit of the user kept (autostash applied).
+- LM Studio fully closed: no `llmster` / LM Studio process, port 1234 not answering; retrieval server not running (8000 not answering); no train.py; 0 GPU compute processes; GPU 35 °C.
+- **Mem guard** RUNNING (pid 38117, 5 % used, 115 GB available). **Temp guard** service enabled / active (pid 2575). buff/cache 1 GB right after boot; `torch.cuda.mem_get_info()`: **113.5 / 121.7 GiB free** (rule ≥ ~110 met; no cache drop needed).
+- `checkpoint-762` complete (trainer_state global_step 762 / max 798, epoch 1.912; adapter 148 MB, optimizer 296 MB); `checkpoint-399` kept; `epoch_ends.json` [399]; no leftover STOP file.
+- Read in `train.py`: after the last step it evaluates every **epoch-end** checkpoint (399 and 798) on sft-dev, keeps the lower dev loss as `finetune/out/gemma-4-e4b-ft/adapter` and writes `best_checkpoint` / `dev_loss_per_epoch` into run.json. So the epoch-1 vs final comparison is done by the run itself (2 dev evals, ~5 min each).
+- Estimate: ~1–2 min loading + 36 steps × ~76 s ≈ 46 min + 2 dev evals ≈ 10 min → **~1 h** in total.
+
 ### 8 Dec 2026, 16:4x (PC A): end of day: start prompt for 9 Dec, NEXT_STEPS "State at 8 Dec 16:40", commit
 - `planning/TOMORROWS_PROMPT_PC_A.txt` for 9 Dec: drop cache → go → Gemma's last 36 steps (no STOP timer needed) → epoch-1 vs final adapter by dev loss → ask before the 80B judging of the 12 add-on runs. Records the shared-train.py decision and that Gemma resumes without `--answer-only-logits`.
 - `planning/NEXT_STEPS.md`: new top section "State at 8 Dec 16:40" (Gemma 762/798, 30B 94/796 with the PC C fixes, decision one shared train.py, next steps). PC A: nothing running, no model loaded.
