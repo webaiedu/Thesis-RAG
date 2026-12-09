@@ -12,6 +12,19 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 9 Dec 2026, 16:16 (PC C): 30B training day 2 stopped cleanly at step 256/796 (early stop, user's request)
+- **Stop:** user asked at ~16:14 for a clean stop for today; STOP file written by hand at 16:14:55 (noted in `train-30b-9dec-stop.log`); train.py: "**16:16:26 stopped at step 256: checkpoint saved; run the same command to continue**". `checkpoints/checkpoint-256` complete (adapter, optimizer, scheduler, rng, `trainer_state.json` global_step 256; 154 MB); STOP file removed by train.py. memwatch and monitor ended by themselves (memwatch: 114 GB available after); the 16:25 timer was ended by hand (not needed). 0 training GPU processes after (only gnome-remote-desktop-daemon).
+- **Day 2 (10:10-16:16):** steps 94 -> **256** (162 steps; **32.2 %**, epoch 0.644), resumed from checkpoint-94 at 10:12:02. Speed ~120-140 s/step, average **~128 s/step** without the 2 dev evaluations (a bit slower than day 1's ~118).
+- **Dev loss:** **0.3213 (step 100)** -> **0.3086 (step 200)**; each evaluation 521-523 s (~8.7 min). Training loss (5-step rows) 0.281 (95), 0.236 (100), 0.292 (120), 0.240 (175), 0.265 (200), 0.226 (250), 0.273 (255); summary `train_loss 0.2636` = average over today's steps.
+- **System:** lowest MemAvailable **24.5 GB**, only during the step-100 evaluation right after loading; otherwise steady **~39-40 GB** all day, including the step-200 evaluation and every checkpoint save (step 120 checked: no dip). Training process GPU memory 71.2 GiB while training, **peak 86.2 GiB** (step-100 evaluation). Cgroup peak 56.0 GiB (loading), ~4.6 GiB during the steps. GPU max **73 C**, **0 WARN lines**, no memwatch LOW/CRITICAL, no mem-guard LEVEL line, 90 GiB cap not reached. So yesterday's dip (after the step-20 save) and today's (first evaluation) both look like PyTorch's GPU cache growing once early in a session, not a trend.
+- **Left:** 540 steps x ~128 s ≈ 19.2 h + 5 dev evaluations (300-700) x ~9 min + ~2 min loading per session ≈ **20 h ≈ 3 day sessions (10, 11, 12 Dec)**. Epoch 1 ends at step 398 (10 Dec; adapter kept).
+- Note: an attempt to end the 16:25 timer with `pkill -f` also killed Claude's own shell command (exit 144), as the start prompt warns; the timer was ended all the same; no effect on training (already stopped).
+
+### 9 Dec 2026, 10:10 (PC C): 30B training day 2 resumed (user's go)
+- **Checks (10:0x):** `git pull` up to date (7ea355d); CUDA free **113.8 GiB** (page cache ~1 GB), MemAvailable 115 GB; mem guard RUNNING (pid 50624), temp guard service active; GPU: only gnome-remote-desktop-daemon (176 MiB); nothing on :1234/:8000, no other train.py; `checkpoint-94` present, no STOP file.
+- **Run (10:10:04):** same command as 8 Dec under scope `qwen30b-train-9dec` (MemoryMax=64G, MemorySwapMax=0, `--gpu-cap-gib 90 --answer-only-logits`), detached (setsid nohup), **PID 86533** (from the scope's cgroup.procs), log `train-30b-9dec.log`; resumes from checkpoint-94 by itself.
+- **Watchers:** `memwatch-30b-9dec.log`, `train-monitor-30b-9dec.log` (now with the process's GPU memory + peak), STOP timer 16:25 (`train-30b-9dec-stop.log`), background alert (Claude) on Traceback / Error / STOPPED / nan / "stopped at step", monitor WARN, memwatch/mem-guard actions, eval_loss lines and the process end.
+
 ### 8 Dec 2026, ~16:4x (PC C): monitor now logs the training process's GPU memory (user's OK)
 - `finetune/out/qwen3-30b-a3b-ft-watchers/train-monitor.sh` (watcher only; training untouched): each 60 s line adds `proc GPU <x> GiB (peak <y>)` = the training PID's `used_memory` from `nvidia-smi --query-compute-apps`; the END line adds the peak. Tested on the running gnome-remote-desktop-daemon (176 MiB → "proc GPU 0.2 GiB"). Start prompt for 9 Dec updated (watch it around the checkpoint saves).
 
