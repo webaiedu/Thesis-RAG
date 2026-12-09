@@ -1,3 +1,18 @@
+# State at 9 Dec 16:15 (PC A stopped for the day; Gemma training + export done, add-on judging done)
+
+Start prompt: `planning/TOMORROWS_PROMPT_PC_A.txt` (for 10 Dec). Details: `planning/THESIS_LOG_PC_A.md`, 9 Dec entries.
+
+| Item | Status |
+|---|---|
+| **Gemma training (PC A)** | **finished** 9 Dec 11:07, 798 / 798. Final adapter = **epoch 2** (`checkpoint-798`, dev loss **0.5912**; epoch 1 `checkpoint-399` 0.5982); ~18 h over 4 day sessions, 0 warnings |
+| **Gemma export** | merge (342 modules) → GGUF Q4_K_M 5.33 GB, sha256 `23b2b02c…bb7432fd78`, LM Studio `ainsutro/gemma-4-e4b-ft-GGUF`; **GPU CHECK PASSED** (5,438 MiB on the GPU, 48.7 tok/s) after a 1-line fix in `finetune/check_gpu.sh` (LM Studio's GPU worker now shows as `…/.lmstudio/.internal/utils/node`) |
+| **Add-on judging** | **done**: 80B judged all 12 add-on runs, 2,592 / 2,592, 0 errors, judge hash = main runs, context 131072 throughout; reports only, **no compare** |
+| **bge-m3** | first run stopped by the mem guard at step 23 / 186 (~95 GB GPU memory; PC fine, nothing written). `finetune/train_embed.py` fixed (GradCache loss = same math, mini-batch 8; `--gpu-cap-gib 40`; `--max-steps` memory test); **not run yet** |
+| **Temperature** | temp guard works (GPU ≤ 74–77 °C, clock held at 2300 MHz); board hottest zone up to 82 °C on 9 Dec |
+| **80B fine-tuning** | still not planned; user considering a QLoRA memory/speed test on a new 4th Spark (estimate in the PC A log, 9 Dec 10:5x) |
+| **Next** | 10 Dec: drop cache + go → bge-m3 memory test → full bge-m3 → index `retrieval/chroma_db_ft` + checks → ask. Then Gemma after-runs (vision/router stay base Gemma: confirm), all judging, copy bge-m3-ft + index to PC C. PC C: 30B training continues (end ~12 Dec) |
+
+---
 # State at 8 Dec 16:40 (both PCs stopped for the day; Gemma 762 / 798, 30B 94 / 796)
 
 Start prompts: `planning/TOMORROWS_PROMPT_PC_A.txt` / `planning/TOMORROWS_PROMPT_PC_C.txt`. Logs: `THESIS_LOG_PC_A.md` / `THESIS_LOG_PC_C.md`.

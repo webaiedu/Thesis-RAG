@@ -17,7 +17,8 @@ NAME="$($PY -c "import json; print(json.load(open('$CFG'))['name'])")"
 DEST="finetune/out/$NAME"
 GGUF="$($PY -c "import json; print(json.load(open('$DEST/export.json'))['gguf'])")"
 ID="ainsutro-$NAME"
-apps() { nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits | grep llama-server || true; }
+# 9 Dec: LM Studio's GPU worker may also show up as ~/.lmstudio/.internal/utils/node (not llama-server): count both
+apps() { nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits | grep -E 'llama-server|/\.lmstudio/' || true; }
 BEFORE="$(apps | cut -d, -f1 | tr -d ' ' | sort)"
 # LM Studio's model key is not the folder name (it lists e.g. "gemma-4-e4b-requant"): look it up by the folder
 KEY="$(lms ls --json | $PY -c "import json,sys; ks=[m['modelKey'] for m in json.load(sys.stdin) if str(m.get('path','')).startswith('ainsutro/$NAME-GGUF/')]; print(ks[0] if len(ks)==1 else '')")"
