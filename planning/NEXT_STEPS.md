@@ -1,3 +1,35 @@
+# State at 10 Dec 11:4x (PC A stopped early for the day; bge-m3 fine-tuned + index chroma_db_ft done)
+
+Start prompt: `planning/TOMORROWS_PROMPT_PC_A.txt` (for 11 Dec). Details: `planning/THESIS_LOG_PC_A.md`, 10 Dec entries.
+
+| Item | Status |
+|---|---|
+| **bge-m3 (PC A)** | **done**: memory test 16.0 GiB (cap 40); full run 186 steps in 20.5 min; val Hit@5 **0.660 → 0.835**, MRR@10 0.541 → 0.700, nDCG@10 0.589 → 0.748 (val, not test). `finetune/out/bge-m3-ft`, file list `finetune/out/bge-m3-ft.sha256` |
+| **Index `retrieval/chroma_db_ft`** | **done**: 57,132 chunks (same 9 law files), ~9 min; 40 val searches: gold in top 5 **33 / 40** (baseline 28 / 40). `chroma_db` untouched by the build. File list `finetune/out/chroma_db_ft.sha256` (compare on PC C right after copying, before any server start). `retrieval/.gitignore` ignores `chroma_db_ft/` |
+| **Temperature** | bge-m3 training: board hottest zone 89 °C for ~1 min (GPU 78 °C), temp guard lowered 2400 → 1900 MHz, cooled to GPU 55–61 °C. Index build: GPU ≤ 73 °C |
+| **Gemma** | trained + exported 9 Dec; **after-runs not started** (~11.6 h) |
+| **30B (PC C)** | not used 10 Dec; step 256 / 796, ~20 h / 3 sessions left |
+| **80B** | **user wants to fine-tune it too, on PC A (decision on 11 Dec)**; plan + estimate below |
+| **Documents** | sample edition of the expert-review question document (16 questions, 13 pages, supervisor on the cover) |
+
+## Plan with the 80B (given to the user 10 Dec; times = machine hours, day session ≈ 6.5 h)
+| Step | Where | Estimate |
+|---|---|---|
+| STATS_PLAN dated note (80B fine-tuned after all; before any comparison) + 80B `--inspect` + **memory test** (`--max-steps 2 --answer-only-logits --gpu-cap-gib 95`) | PC A | ~1 h |
+| Gemma after-runs (E1/E2/E3 × 9 settings + N1 × 3) | PC A | ~11.6 h (2 sessions) |
+| Gemma judging | PC A | ~10 h (1.5 sessions) |
+| 30B training (rest) → export on PC A → 30B after-runs | PC C / PC A / PC C | ~20 h (3 sessions) / ~1–2 h / ~30 h (5 sessions) |
+| **80B training** (797 steps, QLoRA) | PC A | **~40–80 h = 6–12 sessions** (rough; the memory test measures it) |
+| 80B export (merge 152 GB bf16, GGUF Q4_K_M ~45 GB) + `--base` control + GPU check | PC A | ~3–5 h |
+| 80B after-runs | PC A | ~34 h (5–6 sessions) |
+| Judging 30B + 80B after-runs | PC A | ~20 h (3 sessions) |
+| Statistics (all comparisons at once) | PC A | ~1 day; only after all judging + the human scoring is finished |
+
+**Work split (user, 10 Dec):** PC C does only the 30B (training + 30B after-runs); PC A everything else. Hand-overs only: 30B adapter → PC A export → GGUF back; bge-m3-ft + chroma_db_ft → PC C (sha256); PC C's answers → PC A by git for judging (one judge on one PC).
+
+PC A total ≈ 125–165 machine-hours ≈ 19–25 day sessions. Without the 80B: PC A ≈ 35 h ≈ 5–6 sessions. Night runs for the 80B training (guards are automatic) would shorten its 6–12 sessions to ~2–4 calendar days: user decision (day sessions only so far).
+
+---
 # State at 9 Dec 16:15 (PC A stopped for the day; Gemma training + export done, add-on judging done)
 
 Start prompt: `planning/TOMORROWS_PROMPT_PC_A.txt` (for 10 Dec). Details: `planning/THESIS_LOG_PC_A.md`, 9 Dec entries.
