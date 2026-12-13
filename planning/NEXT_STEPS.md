@@ -1,3 +1,18 @@
+# State at 13 Dec 13:4x (PC A; restart for the model split, then Gemma after-runs)
+
+**Update 13 Dec 16:2x (PC A):** Gemma after-runs: E3 (law 3,285 + files 684) DONE; E2 law 258/3,285; chain stopped 16:16 (rerun `eval/runs/logs/echain.sh` to resume, ~8 h left: E2, E1, N1). Finding: with the fine-tuned search a few questions end as the 'unsupported' refusal (FALLBACK_MIN_SCORE calibrated on the base bge-m3). Frozen-code check uses `baseline-v1` (tag `baseline-v1.1` does not exist).
+
+Start prompt: `planning/TOMORROWS_PROMPT_PC_A.txt` (restart prompt for 13 Dec). Details: `planning/THESIS_LOG_PC_A.md`, 13 Dec entries.
+
+| Item | Status |
+|---|---|
+| **80B decision (user, 13 Dec)** | fine-tune the 80B; dated note in `planning/STATS_PLAN.md` §5 (before any 80B step / comparison) + `finetune/README.md` |
+| **80B inspect + memory test** | **passed**: 348 LoRA targets (24.6 M); peak 55.0 GiB allocated / 76.5 reserved (cap 95), lowest MemAvailable 31 GB, **29.9 min/step** on the longest batch, dev eval 34.5 min, GPU ≤ 67 °C |
+| **80B full-run estimate** | ~100–165 h = 15–25 day sessions (~4–7 days day + night). **User decides after the Gemma after-runs** (day only / day + night / skip) |
+| **Next** | restart Claude Code (Sonnet + Opus advisor) → Gemma after-runs E3 → E2 → E1 (9 settings) → N1 (3), ~11.6 h; router + vision = base Gemma (user-confirmed) |
+| **11–12 Dec** | no work on PC A or PC C (30B still at step 256 / 796) |
+
+---
 # State at 10 Dec 11:4x (PC A stopped early for the day; bge-m3 fine-tuned + index chroma_db_ft done)
 
 Start prompt: `planning/TOMORROWS_PROMPT_PC_A.txt` (for 11 Dec). Details: `planning/THESIS_LOG_PC_A.md`, 10 Dec entries.

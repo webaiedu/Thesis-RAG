@@ -24,6 +24,51 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 13 Dec 2026, 16:2x (PC A): stopped for the day (user); E3 complete, E2 law 258/3,285
+- Stopped at 16:16: chain script (PID 538026) first, then node run-eval.js (PID 629741), both by exact PID. Output valid (E3/gemma 3,285, E3/gemma-files 684, E2/gemma 258; every line parses). LM Studio models unloaded, server stopped, retrieval servers 8000/8001 stopped; GPU: only gnome-remote-desktop.
+- E3 files finished ~16:10 (684, 0 errors). Done ~4,230 of 13,230 answers (32%); left ~9,000 = ~8 h (E2 rest, E1, N1). Rerun `eval/runs/logs/echain.sh` next session (skips finished answers).
+- Start prompt for 14 Dec rewritten (planning/TOMORROWS_PROMPT_PC_A.txt). Committed and pushed (README.md left out on purpose).
+
+### 13 Dec 2026, 15:44 (PC A): E3 law DONE (3,285); chain check fixed; threshold finding
+- E3/gemma finished 15:27: 3,285 answers, 0 errors, all by gemma-4-e4b-ft, 3 cut answers redone longer (cut.jsonl), none saved cut.
+- The chain stopped at 15:27 because my check counted 9 answers as bad: they are the fixed "unsupported" refusal (route unsupported, no model call, finishReason unknown). Check fixed in echain.sh (such answers are OK); old alert kept as echain-ALERT-15h27-old.txt; chain restarted 15:44 (E3 files next). Lost ~16 min.
+- **Finding (threats to validity):** question h-6f1fbb4425a0 (9 settings) was a law answer in B0 but a refusal in E3. Router decision cached and identical; with the fine-tuned search the fallback search found no hit above FALLBACK_MIN_SCORE (calibrated for the base bge-m3), so the fixed refusal was returned. Score scale of the fine-tuned embeddings differs; thresholds (FALLBACK_MIN_SCORE, CASES_MIN_SCORE) were not recalibrated (frozen code). Count such refusals per variant in the report.
+
+### 13 Dec 2026, 13:46 (PC A): Gemma after-runs STARTED (E3 → E2 → E1 → N1), advisor works
+- **Advisor (Opus) works** in the new session (one call, before the plan). Its points were applied: the git tag `baseline-v1.1` does not exist (only `baseline-v1`); the frozen-code check was done instead as `git diff baseline-v1 -- backend/src retrieval/*.py` = only the approved 24 Nov cut-off change (answer.config caps 1500/3000/6000, chat.service `maxTokens` option, llm.service finishReason, run-eval.ts) + a comment-only edit in bot.config.ts (BOT_NAME still 'Ainkhoj'); retrieval/*.py unchanged. Commits touching it: 7a3ac94, fdaa982, b0e3c31.
+- Guards: mem guard + temp guard running; GPU free 102.4 GiB, only gnome-remote-desktop on the GPU; GGUF sha256 23b2b02c… matches.
+- LM Studio (server started with `lms server start`): google/gemma-4-e4b (router, vision, E1) and gemma-4-e4b-ft (answer model), both context 131072, Parallel 4, GPU max. backend/.env NOT changed (LMSTUDIO_MODEL_LOW passed per run).
+- Retrieval: base on 8000, fine-tuned (bge-m3-ft + chroma_db_ft) on 8001. Prompt check (60 test questions × 9 settings = 540, cached router decisions): port 8000 = 540/540 identical sources to B0; port 8001 = 0/540 identical (as expected: new index), so the port switch (RETRIEVAL_URL) works.
+- Chain script `eval/runs/logs/echain.sh` (log `echain-13dec.log`, alerts `echain-ALERT.txt`): E3 (8001, ft) law 3,285 + files 684; E2 (8000, ft); E1 (8001, base Gemma); N1 (no RAG, ft, 3 settings: 1,095 + 228). 9 settings, workers 4, EVAL_TEMPERATURE=0. Checks after each part: count, empty/`<think>`, finishReason, meta.model, N1 has no sources.
+- Pilot E3 (5 questions × 9 settings): 45 answers, 0 errors, model gemma-4-e4b-ft, all finishReason stop. Router decisions came from the cache (365 cached).
+- Not run (scope as in the start prompt): banglish and file-only sets (B0/N0 have them); can be added later.
+- Estimate ~11.6 h total; day sessions, stop ~16:20, rerun the same script next session.
+
+### 13 Dec 2026, 13:4x (PC A): restart prompt written; Gemma after-runs next (user: "START THE Gemma after-runs now … i want to restart the session so update the tommorows prompt")
+- User: start the Gemma after-runs (router + vision stay base Gemma; only "low" = FT GGUF); 80B training decision **after** the after-runs. First a Claude Code restart for the model split.
+- `planning/TOMORROWS_PROMPT_PC_A.txt` rewritten as the restart prompt (guards check, E3 → E2 → E1 at 9 settings, N1 at 3; current paths finetune/out/bge-m3-ft + retrieval/chroma_db_ft, ports 8001/8000; 80B memory-test result and pending decision). NEXT_STEPS new top section "State at 13 Dec 13:4x". Nothing running; GPU free; guards on.
+
+### 13 Dec 2026, 13:34 (PC A): 80B memory test PASSED
+- Ended 13:33:47, exit 0: 2 steps on the 32 longest examples (16,364..14,952 tokens), **peak GPU memory 55.0 GiB allocated / 76.5 reserved (cap 95)**; process ~78.5 GB in nvidia-smi; no adapter written, checkpoints/ empty. Loading ~5 min (page-cache drop worked: GPU free 0.9 → 33.3 GiB).
+- **Speed: 1,791 s ≈ 29.9 min per step** (both steps alike) on the longest batch. A dev evaluation (283 examples) ran at the end: 2,072 s ≈ 34.5 min (~7.3 s/example forward only); eval_loss 0.4152 (after 2 steps; not a result).
+- Lowest MemAvailable 31 GB; mem guard 0 levels; memwatch no action; GPU ≤ 67 °C, board ≤ 77 °C, temp guard no throttling needed. Log `eval/runs/logs/train-80b-memtest-13dec.log`. `causal_conv1d` not installed → reference PyTorch conv (slower; not installed: environment frozen).
+- Full-run estimate: ~7–12 min/step (Gemma ratio 0.4 × long step = 12; from the eval speed ≈ 7) × 797 steps + 8 dev evals × ~35 min ≈ **100–165 h ≈ 15–25 day sessions** (≈ 4–7 days if run day and night). Asked the user how to proceed.
+
+### 13 Dec 2026, 12:3x (PC A): Claude Code model split (user)
+- `.claude/settings.local.json` (local, not committed): model sonnet, advisorModel opus, subagents haiku; same on PC C (user pastes it there). Memory rule saved; user wants fewer tokens. Takes effect after a Claude Code restart. The 80B memory test (PID 102244, detached scope) and memwatch keep running through a restart.
+
+### 13 Dec 2026, 11:5x (PC A): user decision: the 80B IS fine-tuned (user: "yes fine tune the 80b, go"); STATS_PLAN note; inspect; memory test started
+- **Decision (user, 13 Dec):** fine-tune the Qwen3-Next 80B on PC A with the same recipe (QLoRA 4-bit, `--answer-only-logits`); the 30B stays on PC C.
+- `planning/STATS_PLAN.md`: pointer at the top + dated §5 entry, written before any 80B training step and before any comparison of the main runs (checked: no `eval/runs/stats/`; only the 24 Nov pilot compare reports exist, older than the plan). Content: why the 2 Dec compute reason no longer holds (PC C trains the 30B; Gemma + bge-m3 done on PC A); H5 now for all 3 models; H3/H4 kept vs base 80B plus a fine-tuned-vs-fine-tuned reading with the same test, δ = 0.25 and rule; judge stays the base 80B (self-judging check via human/Claude subset); if the 80B cannot be trained, the 2 Dec plan applies again. `finetune/README.md`: dated line above the 2 Dec "80B not fine-tuned" line (kept as history).
+- `train.py --config finetune/configs/qwen3-next-80b.json --inspect` (16 s): Qwen3NextForCausalLM 79.67 B parameters, 348 LoRA targets, 24.6 M LoRA parameters at r 16 (linear_attn in_proj_ba/in_proj_qkvz/out_proj × 36, shared_expert down/gate/up + shared_expert_gate × 48, self_attn q/k/v/o × 12); not adapted: lm_head and the 3 × 24,576 routed expert projections. `finetune/out/qwen3-next-80b-a3b-ft/checkpoints/` empty (1 Dec test wrote nothing).
+- Pre-run check: torch free GPU memory 108.3 GiB; mem guard RUNNING; temp guard service active; only the remote-desktop daemon on the GPU; no LM Studio / retrieval server / other training.
+- **80B memory test started 11:53:4x**: `systemd-run --user --scope --unit=qwen80b-test-13dec -p MemoryMax=60G -p MemorySwapMax=0 … train.py --config finetune/configs/qwen3-next-80b.json --max-steps 2 --answer-only-logits --gpu-cap-gib 95` (nohup setsid, log `eval/runs/logs/train-80b-memtest-13dec.log`), **PID 102244** (from the scope's cgroup.procs); memwatch PID 102647 (`eval/runs/logs/memwatch-80b-memtest-13dec.log`); background alert on Traceback / OOM / STOPPED / mem-guard LEVEL / process end.
+
+### 13 Dec 2026, 11:5x (PC A): session start (user: "today is 13 dec. make sure every guard is on and start working"); safety checks
+- No work on PC A on 11–12 Dec, and no new commits from PC C (git fetch: nothing incoming). State is still "State at 10 Dec 11:4x"; the 11 Dec start prompt is used today.
+- Checks: mem guard RUNNING (5 % used, 115 GB available); temp guard service enabled / active (GPU 36 °C, board max 38 °C, clock 2385 MHz); torch free GPU memory 109.2 GiB of 121.7 (buff/cache 5 GB); 0 GPU processes except gnome-remote-desktop-daemon (176 MiB); no LM Studio / llmster, no retrieval server, no backend/frontend, no train.py / train_embed.py; ports 1234/8000/4000/3000 free; disk 2.9 TB free.
+- Asked the user: (a) fine-tune the 80B or not, (b) go for the first step. Nothing started.
+
 ### 10 Dec 2026, 11:5x (PC A): work split confirmed (user: "can we not do 30b training in pc c and the other work on pc a so the work will separate"); commit
 - **Decision:** PC C does only the 30B (training + 30B after-runs); PC A does everything else (Gemma after-runs, 80B training + after-runs, all exports incl. the 30B's, all judging). Unavoidable hand-overs: 30B adapter → PC A export (one llama.cpp build for every model) → GGUF back to PC C; bge-m3-ft + chroma_db_ft → PC C (needed for the 30B's E1/E3); PC C's answers → PC A by git for judging (one judge, one PC: rule of 7 Dec). The 10 Dec idea of running the 80B after-runs on PC C is dropped. Start prompt and NEXT_STEPS updated.
 - User: "pull and push" → `git pull --rebase` + commit of PC A's files (README.md's own uncommitted edit left out; eval/runs/logs/ and question_reviews.jsonl not committed).
