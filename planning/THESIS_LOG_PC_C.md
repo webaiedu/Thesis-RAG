@@ -12,6 +12,27 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 13 Dec 2026, 16:23 (PC C): 30B training day 3 stopped cleanly at step 380/796 (user's request)
+- STOP file written by hand 16:20:58 (user: "stop for today"); `train.py` "16:23:41 stopped at step 380: checkpoint saved". **`checkpoint-380` complete** (checkpoint-360 rotated out). 47.7 % done.
+- Day 3: steps 256 → 380 (124 steps) in 4 h 23 min including loading and one 523 s evaluation, ≈ 127 s/step. Training loss ~0.24–0.33 (run average since resume 0.259). **Dev loss 0.3033 at step 300** (no evaluation at 400 today).
+- Memory (`train-monitor-30b-13dec.log`): **lowest MemAvailable 21.4 GB at 14:46 (step ~330, not during an evaluation)**; at the same time **process GPU memory peak 88.8 GiB** (cap 90; 9 Dec peak 86.2). Likely a batch of long examples. Mem guard: no action (only its 11:46 start line); its level 1 is 85 % used (~18 GB available): ~3 GB headroom at the worst point. Watch in the next sessions. cgroup peak 52.3 GiB (loading). GPU max 72 °C, temp guard no throttling. 0 warnings (apart from the known FutureWarning).
+- Watchers stopped by PID after the end. GPU free (only gnome-remote-desktop-daemon 176 MiB).
+- **Left: 416 steps ≈ 15 h + 4 evaluations (400, 500, 600, 700, ~9 min each) ≈ 15.6 h ≈ 2.5 day sessions.** Epoch 1 ends at step 398 (its checkpoint is kept).
+
+### 13 Dec 2026, 13:37 (PC C): step-300 dev evaluation
+- **Dev loss 0.3033 at step 300** (0.3213 at 100, 0.3086 at 200; `train_log.jsonl`), evaluation 523 s. Training loss ~0.25–0.33. First steps today ~130 s/step (257–260 by 12:09).
+- Memory (`train-monitor-30b-13dec.log`): lowest MemAvailable **30.2 GB** during this first evaluation after loading (9 Dec: 24.5 GB); process GPU memory 80.2 GiB (cap 90); cgroup peak 52.3 GiB (loading); GPU max 72 °C. No warnings, no guard action.
+
+### 13 Dec 2026, ~12:2x (PC C): Claude Code model split (local setting only, user's request)
+- `.claude/settings.local.json` (new, PC C only, not in git; listed in `.git/info/exclude`): model `sonnet`, advisor `opus`, subagents `haiku` (`CLAUDE_CODE_SUBAGENT_MODEL`). Takes effect after a Claude Code restart. Tooling only: no effect on the benchmark or the training (30B run PID 85909 keeps running; nothing started or stopped).
+
+### 13 Dec 2026, 11:58 (PC C): 30B training day 3 resumed (user's go)
+- PC C was not used 10–12 Dec. Pulled PC A's 10 Dec commit `15cd46f` (bge-m3 fine-tuned, index `chroma_db_ft`, work split: PC C only the 30B). Nothing in it changes PC C's plan.
+- **Checks (11:56):** mem guard RUNNING, temp guard service enabled/active (GPU 38 °C); only `gnome-remote-desktop-daemon` (176 MiB) on the GPU; no LM Studio/llmster/retrieval server/other train.py; no STOP file; `checkpoint-256` present; MemAvailable 115 GB, CUDA free 109.2 GiB of 121.7 (buff/cache 6 GB; drop_caches not possible without the sudo password; `train.py` drops the weight-file cache itself after loading).
+- First launch attempt was blocked by Claude Code's auto-mode check (no explicit training go yet); the user then said "go, start the training".
+- **Run (11:58:04):** same command as 9 Dec under scope `qwen30b-train-13dec` (MemoryMax=64G, MemorySwapMax=0, `--gpu-cap-gib 90 --answer-only-logits`), detached (setsid nohup), **PID 85909** (from the scope's cgroup.procs), log `eval/runs/logs/train-30b-13dec.log` ("free now 108.9"). Resumes from checkpoint-256.
+- Watchers: `memwatch-30b-13dec.log`, `train-monitor-30b-13dec.log`, STOP timer 16:25 (`train-30b-13dec-stop.log`), background alert.
+
 ### 9 Dec 2026, 16:16 (PC C): 30B training day 2 stopped cleanly at step 256/796 (early stop, user's request)
 - **Stop:** user asked at ~16:14 for a clean stop for today; STOP file written by hand at 16:14:55 (noted in `train-30b-9dec-stop.log`); train.py: "**16:16:26 stopped at step 256: checkpoint saved; run the same command to continue**". `checkpoints/checkpoint-256` complete (adapter, optimizer, scheduler, rng, `trainer_state.json` global_step 256; 154 MB); STOP file removed by train.py. memwatch and monitor ended by themselves (memwatch: 114 GB available after); the 16:25 timer was ended by hand (not needed). 0 training GPU processes after (only gnome-remote-desktop-daemon).
 - **Day 2 (10:10-16:16):** steps 94 -> **256** (162 steps; **32.2 %**, epoch 0.644), resumed from checkpoint-94 at 10:12:02. Speed ~120-140 s/step, average **~128 s/step** without the 2 dev evaluations (a bit slower than day 1's ~118).
