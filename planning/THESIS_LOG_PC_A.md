@@ -24,6 +24,21 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 14 Dec 2026, 16:3x (PC A): stopped for the day (user); E3 + E2 complete, E1 law 3,171/3,285
+- **Progress:** chain 12:04-16:2x. E2 law (3,027 left) and E2 files done; E1 law 3,171/3,285 (stopped with ~4 min left; resumes exactly). Left: E1 law 114, E1 files 684, N1 1,323 (~2 h).
+- **Results so far (answers only, not judged):** all runs 0 errors, 0 bad, 0 duplicate keys, 0 saved cut answers. Cut answers redone longer: E3 law 2, E2 law 2, E2 files 1, E1 0. Fixed "unsupported" refusals: E3 law 9, E2 law 0, E1 law 8, files 0. So refusals appear only with the fine-tuned search (E3, E1), not with base search (E2): consistent with FALLBACK_MIN_SCORE calibrated on the base bge-m3 (frozen code, not changed).
+- **Stop:** chain script PID 97059 + its subshell 383951 first, then node run-eval 383983, each by exact PID; models unloaded, LM Studio server and both retrieval servers (95811, 95813) stopped; GPU clean (desktop daemon only, 54 C); mem guard + temp guard still running.
+- **Plan discussion (no change made):** the 80B judged all before-answers (B0, N0, add-ons). User's plan: humans rate H (before); after fine-tuning the 80B judges all after-answers, humans re-score only the H slots, Claude scores H. Open points (to settle 15 Dec): blind shuffled list, which after-variant humans rate (E3 vs B0), sample size, same raters, refusals reported separately; scoring page needs after-answers. STATS_PLAN/NEXT_STEPS deliberately unchanged until the user says.
+- **Pulled** 32927fa (PC C) at 12:0x before the run. Start prompt for 15 Dec written.
+
+### 14 Dec 2026, 12:05 (PC A): Gemma after-runs RESUMED (E2 law first)
+- **Checks:** mem guard running (115 GB avail), temp guard running (GPU 35 C), free GPU 109.7 GiB, only gnome-remote-desktop on the GPU, no train.py. Frozen code: `git diff baseline-v1` = only the approved 24 Nov cut-off change (answer.config, chat.service, llm.service, run-eval.ts) + comment-only bot.config.ts; retrieval/*.py unchanged.
+- **Pull:** 32927fa (PC C only: its log + start prompt), done before any run started; no further pull while runs write eval/runs/.
+- **Partial E2/gemma checked:** 258 lines, valid JSON, 0 duplicate keys.
+- **Set-up:** LM Studio server; google/gemma-4-e4b + gemma-4-e4b-ft both ctx 131072, Parallel 4; retrieval 8000 (base) + 8001 (fine-tuned), no embed-model warning. backend/.env unchanged.
+- **Start 12:04:** `eval/runs/logs/echain.sh`, main PID 97059 (stdout echain-stdout-14dec.log, log echain-14dec.log). E2 law 3,027 left, first ETA ~75 min. Order E2 -> E1 -> N1; ~9,000 answers left, est. ~8 h at yesterday's pace.
+- **Stop plan:** ~16:15-16:25: stop chain by PID 97059 first, then node run-eval by its exact PID, check output, unload models, stop servers.
+
 ### 13 Dec 2026, 16:2x (PC A): stopped for the day (user); E3 complete, E2 law 258/3,285
 - Stopped at 16:16: chain script (PID 538026) first, then node run-eval.js (PID 629741), both by exact PID. Output valid (E3/gemma 3,285, E3/gemma-files 684, E2/gemma 258; every line parses). LM Studio models unloaded, server stopped, retrieval servers 8000/8001 stopped; GPU: only gnome-remote-desktop.
 - E3 files finished ~16:10 (684, 0 errors). Done ~4,230 of 13,230 answers (32%); left ~9,000 = ~8 h (E2 rest, E1, N1). Rerun `eval/runs/logs/echain.sh` next session (skips finished answers).

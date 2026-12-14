@@ -1,5 +1,5 @@
-START PROMPT FOR PC A (this PC): 14 DEC (continue the Gemma after-runs; Sonnet works, Opus advisor)
-For: next session (14 Dec 2026)     Written: 13 Dec 2026, ~16:3x (E3 done; E2 law at 258/3,285; chain stopped 16:16)
+START PROMPT FOR PC A (this PC): 15 DEC (finish the Gemma after-runs: E1 law rest, E1 files, N1; plan update; Sonnet works, Opus advisor)
+For: next session (15 Dec 2026)     Written: 14 Dec 2026, ~16:3x (E3 + E2 done; E1 law 3,171/3,285; chain stopped 16:2x)
 =====================================================================================
  
 BEFORE YOU PASTE THE PROMPT
@@ -11,7 +11,7 @@ BEFORE YOU PASTE THE PROMPT
 -------------------------------------------------------------------------------------
 This is PC A (~/Desktop/Thesis-RAG, branch main). Use few tokens: short replies, targeted reads (grep / sed -n), no broad file dumps. Model split: Sonnet works, Opus only advises (before committing to a plan, on a stubborn error, final check); Haiku subagents only for big searches.
 
-Read CLAUDE.md, the top section of planning/NEXT_STEPS.md, the 13 Dec entries of planning/THESIS_LOG_PC_A.md (newest first), finetune/README.md steps 8-9. Use only free, local tools. Do NOT git pull with autostash while answer runs write tracked eval/runs/ files (check git status/fetch first, before any run starts). README.md has an uncommitted edit of mine: leave it.
+Read CLAUDE.md, the top section of planning/NEXT_STEPS.md, the 14 Dec entries of planning/THESIS_LOG_PC_A.md (newest first), finetune/README.md steps 8-9. Use only free, local tools. Do NOT git pull with autostash while answer runs write tracked eval/runs/ files (check git status/fetch first, before any run starts). README.md has an uncommitted edit of mine: leave it.
 
 The chatbot is AinSutro; the name inside the system prompt stays "Ainkhoj" until the whole benchmark is finished: never change backend/src/bot.config.ts, eval/make_questions.py, prompts, answer.config.ts, router or retrieval code (baseline-v1.1 frozen; `git diff baseline-v1.1 -- backend/src retrieval/*.py` must be empty).
 
@@ -21,7 +21,7 @@ FIRST (short): check guards and safety, report, then resume step 1 (the GO for t
   - Frozen-code check: the tag baseline-v1.1 does NOT exist. Use `git diff baseline-v1 -- backend/src retrieval/*.py`: it must show ONLY the approved 24 Nov cut-off change (answer.config caps, chat.service maxTokens option, llm.service finishReason, run-eval.ts) + a comment-only bot.config.ts edit; retrieval/*.py must be unchanged.
 
 STEP 1 (resume): GEMMA AFTER-RUNS with the chain script eval/runs/logs/echain.sh (untracked logs folder; it exists on this PC). Order E3 -> E2 -> E1 -> N1; finished answers are skipped, so just rerun it.
-  - DONE 13 Dec: E3/gemma 3,285 + E3/gemma-files 684 (0 errors, 3 cut answers redone longer, 9 refusals, see finding below). E2/gemma 258/3,285. LEFT: ~9,000 answers = ~8 h (E2 law rest, E2 files 684, E1 3,969, N1 1,323).
+  - DONE: E3 (law 3,285 + files 684), E2 (law 3,285 + files 684), E1 law 3,171/3,285 (all 0 errors, 0 bad). LEFT: E1 law 114, E1 files 684, N1 1,323 = ~2,100 answers = ~2 h (pace ~1,200/h). OLD LINE FOLLOWS (ignore its numbers): ~9,000 answers = ~8 h (E2 law rest, E2 files 684, E1 3,969, N1 1,323).
   - Set-up (as 13 Dec): `~/.lmstudio/bin/lms server start`; `lms load google/gemma-4-e4b -c 131072 --parallel 4 --gpu max -y`; `lms load gemma-4-e4b-ft -c 131072 --parallel 4 --gpu max --identifier gemma-4-e4b-ft -y` (the ft GGUF sha256 23b2b02c... ok). Retrieval servers (nohup setsid, logs in eval/runs/logs/): base `cd retrieval && source .venv/bin/activate && python -m uvicorn server:app --port 8000`; fine-tuned `EMBED_MODEL=../finetune/out/bge-m3-ft CHROMA_DIR=./chroma_db_ft python -m uvicorn server:app --port 8001`. backend/.env is NOT changed (the script passes LMSTUDIO_MODEL_LOW per run). Never ingest.py into chroma_db / chroma_db_ft.
   - Start: `cd ~/Desktop/Thesis-RAG && nohup setsid bash eval/runs/logs/echain.sh > eval/runs/logs/echain-stdout-<date>.log 2>&1 &`. Log eval/runs/logs/echain-<ddmon>.log, alerts eval/runs/logs/echain-ALERT.txt (empty = fine). Prompt check already done 13 Dec (port 8000 = 540/540 identical to B0, port 8001 = 0/540 as expected); no need to repeat.
   - FINDING to count in the report (not a bug): with the fine-tuned search a few questions (13 Dec: h-6f1fbb4425a0, 9 settings) end as the fixed 'unsupported' refusal where B0 answered, because FALLBACK_MIN_SCORE was calibrated on the base bge-m3 (frozen code, not changed). Count refusals per variant (E1/E2/E3).
@@ -38,7 +38,13 @@ Later (order): Gemma after-runs -> Gemma judging (80B judge, ~10 h) -> 80B decis
 Rules: give a time estimate before each long step; run everything in the background with a log; don't stop runs yourself except to protect the PC (memory/heat); when I say stop: stop the watcher first, then the run by its exact PID (never pgrep/pkill patterns), check output, log it. Log every change/action in planning/THESIS_LOG_PC_A.md (dated with `date`, newest first, append only); never edit PC B's/PC C's files. When I say "commit": git pull --rebase (not while runs write eval/runs/), commit/push PC A's files; never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json), the scoring page link, .claude/, eval/runs/logs/, eval/data/human/question_reviews.jsonl, finetune/models/, finetune/out/, retrieval/chroma_db_ft. Thesis: "Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering" (fine-tuning AND privacy; planning/PRIVACY_PLAN.md). At the end of the day, update planning/TOMORROWS_PROMPT_PC_A.txt for the next session.
 -------------------------------------------------------------------------------------
 
-STATE AT 13 DEC ~16:3x
+STATE AT 14 DEC ~16:3x (newer; read first)
+- 14 Dec: chain ran 12:04-16:2x. E2 law + files DONE; E1 law 3,171/3,285 (stopped at my request with ~4 min left; resumes exactly). Counts so far (unsupported refusals / cut answers redone longer): E3 law 9 / 2, E3 files 0 / 0, E2 law 0 / 2, E2 files 0 / 1, E1 law 8 / 0. 0 saved cut answers, 0 bad, 0 duplicates.
+- Everything stopped by exact PID (chain 97059 + subshell, node run-eval), LM Studio models unloaded + server stopped, both retrieval servers stopped, GPU clean (desktop daemon only). Mem guard + temp guard still on.
+- PLAN TALK 14 Dec (NOT recorded in STATS_PLAN yet, "update the plan tomorrow"): H = answers the humans rate before fine-tuning (by question + setting). After fine-tuning: 80B judges ALL after-answers (as planned), humans re-score ONLY the H slots, Claude scores H too. Proposed (not decided): blind shuffled before/after list, humans rate E3 vs B0 only, maybe a sample, same raters, report refusals separately. User will update the plan on 15 Dec: ask him first; change NOTHING in STATS_PLAN/NEXT_STEPS until he says.
+- 80B training decision still pending (decide after the Gemma after-runs; PC C 30B at step 380/796).
+
+STATE AT 13 DEC ~16:3x (older)
 - E3 (law + files) finished; E2 law 258/3,285; chain stopped 16:16 at my request. Nothing running; GPU free; LM Studio models unloaded and server stopped; both retrieval servers stopped; mem guard + temp guard on.
 - 13 Dec decisions: 80B IS fine-tuned (STATS_PLAN §5); memory test PASSED (peak 55 GiB, ~30 min/step, est. 100-165 h); I decide after the Gemma after-runs whether/how to train.
 - Committed and pushed 13 Dec evening (README.md edit of mine left uncommitted).
