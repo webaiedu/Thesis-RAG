@@ -12,6 +12,19 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 14 Dec 2026, 16:19 (PC C): 30B training day 4 stopped cleanly at step 493/796 (user's request)
+- STOP file by hand 16:18:19; `train.py` "16:19:28 stopped at step 493: checkpoint saved". **`checkpoint-493` complete** (checkpoint-398, epoch-1 end, kept). 61.9 % done.
+- Day 4: steps 380 -> 493 (113 steps) 12:10-16:19, ~127 s/step, one 524 s evaluation. Dev loss 0.2996 at 400 (series 0.3213 / 0.3086 / 0.3033 / 0.2996). Training loss day-4 average 0.243.
+- Memory: lowest MemAvailable 21.9 GB, process GPU peak 88.7 GiB (cap 90); mem guard no action; my alert (< 22 GB) fired once at 21 GB (12:4x), later set to 19 GB. GPU max 67 C, no warnings.
+- Watchers (train-monitor, stop timer, alert) stopped by PID; STOP file removed; GPU free (only gnome-remote-desktop-daemon 176 MiB).
+- **Left: 303 steps ~= 10.7 h + evaluations (500, 600, 700, final) ~= 11.3 h ~= 1.8 day sessions** (15 and part of 16 Dec). Start prompt for 15 Dec written (`planning/TOMORROWS_PROMPT_PC_C.txt`).
+
+### 14 Dec 2026, 13:03 (PC C): 30B training day 4 resumed; step-400 dev evaluation
+- Resumed 12:10 from `checkpoint-380` (user's go; same command as 9/13 Dec, scope `qwen30b-train-14dec`, PID 86963, GPU cap 90 GiB, `--answer-only-logits`). Page cache could not be dropped (sudo asks for a password); cache was only 1 GB, CUDA free 114 GiB. Guards: mem guard + temp guard running, memwatch, train-monitor, stop timer 16:25, alert (MemAvailable < 19 GB or process GPU >= 89 GiB). Training steps began 12:12:24.
+- **Dev loss 0.2996 at step 400** (0.3033 at 300; evaluation 523.6 s; epoch 1.005). Training loss ~0.25-0.27.
+- Memory (`train-monitor-30b-14dec.log`): lowest MemAvailable 21.9 GB (before the evaluation), process GPU peak 88.7 GiB (cap 90); mem guard no action (level 1 at 85 % used). GPU max 66 C.
+- Plan: stop 16:25; expect ~step 490 today; step-500 evaluation probably tomorrow.
+
 ### 13 Dec 2026, 16:23 (PC C): 30B training day 3 stopped cleanly at step 380/796 (user's request)
 - STOP file written by hand 16:20:58 (user: "stop for today"); `train.py` "16:23:41 stopped at step 380: checkpoint saved". **`checkpoint-380` complete** (checkpoint-360 rotated out). 47.7 % done.
 - Day 3: steps 256 → 380 (124 steps) in 4 h 23 min including loading and one 523 s evaluation, ≈ 127 s/step. Training loss ~0.24–0.33 (run average since resume 0.259). **Dev loss 0.3033 at step 300** (no evaluation at 400 today).

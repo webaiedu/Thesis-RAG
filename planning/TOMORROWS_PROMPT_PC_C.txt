@@ -1,5 +1,5 @@
-START PROMPT FOR PC C (this PC, spark-2aaa): NEXT SESSION AFTER 13 DEC
-For: 14 Dec 2026     Written: 13 Dec 2026, ~16:30 (30B training day 3 done: step 380/796, stopped cleanly at 16:23)
+START PROMPT FOR PC C (this PC, spark-2aaa): NEXT SESSION AFTER 14 DEC
+For: 15 Dec 2026     Written: 14 Dec 2026, ~16:30 (30B training day 4 done: step 493/796, stopped cleanly at 16:19)
 =====================================================================================
 
 BEFORE YOU PASTE THE PROMPT (in a normal terminal)
@@ -15,25 +15,25 @@ BEFORE YOU PASTE THE PROMPT (in a normal terminal)
 3. Paste everything between the two lines below.
 
 -------------------------------------------------------------------------------------
-This is PC C (spark-2aaa, ~/Desktop/Thesis-RAG, branch main). Read CLAUDE.md, planning/NEXT_STEPS.md (top section), the 13 Dec entries of planning/THESIS_LOG_PC_C.md (newest first), finetune/README.md, then git pull --rebase --autostash. Use only free, local tools; no paid APIs. No system updates on this PC until the benchmark is finished.
+This is PC C (spark-2aaa, ~/Desktop/Thesis-RAG, branch main). Read CLAUDE.md, planning/NEXT_STEPS.md (top section), the 14 Dec entries of planning/THESIS_LOG_PC_C.md (newest first), finetune/README.md, then git pull --rebase --autostash. Use only free, local tools; no paid APIs. No system updates on this PC until the benchmark is finished.
 
 Rules for PC C: my log is planning/THESIS_LOG_PC_C.md (dated entry for every change or action, append only, newest first); my start prompt is planning/TOMORROWS_PROMPT_PC_C.txt (write it at the end of the day). Never edit PC A's files (THESIS_LOG_PC_A.md, TOMORROWS_PROMPT_PC_A.txt). Commit/push only when I say "commit". The repo is public: no e-mails, links or secrets in git. Never start any training or memory test without my explicit go in this session. Never change anything that affects the benchmark (backend/src/bot.config.ts keeps "Ainkhoj", eval/make_questions.py, prompts, test sets). PC hours: 09:30-16:30 only, never overnight.
 
-FIRST: tell me in short what was done on 13 Dec and today's plan. Keep replies short (fewer tokens). Then wait for my go to resume the training.
+FIRST: tell me in short what was done on 14 Dec and today's plan. Keep replies short (fewer tokens). Then wait for my go to resume the training.
 
-State at end of 13 Dec (PC C not used 10-12 Dec):
-  - 30B training day 3: 11:58-16:23, steps 256 -> 380 of 796 (47.7 %), stopped cleanly early at my request (STOP by hand 16:20:58); checkpoint-380 complete. ~127 s/step.
-  - Dev loss 0.3213 (100) -> 0.3086 (200) -> 0.3033 (300); each evaluation ~8.7 min. Training loss ~0.24-0.33.
-  - Memory: lowest MemAvailable 21.4 GB at 14:46 (step ~330, NOT during an evaluation), with process GPU memory peak 88.8 GiB (cap 90; 9 Dec peak 86.2). Mem guard no action (level 1 at 85 % used = ~18 GB available: only ~3 GB headroom). Step-300 evaluation: 30.2 GB. GPU max 72 C, no warnings.
-  - Claude Code on PC C: local .claude/settings.local.json (model sonnet, advisor opus, subagents haiku; not in git).
+State at end of 14 Dec:
+  - 30B training day 4: 12:10-16:19, steps 380 -> 493 of 796 (61.9 %), stopped cleanly at my request (STOP by hand 16:18:19; "stopped at step 493: checkpoint saved"); checkpoint-493 complete (checkpoint-398 = epoch-1 end, kept). ~127 s/step.
+  - Dev loss 0.3213 (100) -> 0.3086 (200) -> 0.3033 (300) -> 0.2996 (400); evaluation ~524 s. Training loss ~0.24-0.27 (day-4 average 0.243).
+  - Memory: lowest MemAvailable 21.9 GB (not during the evaluation), process GPU peak 88.7 GiB (cap 90). Mem guard no action (level 1 at 85 % used). GPU max 67 C, 0 warnings. Page cache could not be dropped (sudo asks for a password): the cache was only ~1 GB, CUDA free 114 GiB: fine.
+  - Training started at ~12:10 (not 09:30), so only ~113 steps; the step-500 evaluation comes right after the resume.
 
-Today's plan (14 Dec): 30B training day 4, after my go.
+Today's plan (15 Dec): 30B training day 5, after my go.
   1. Checks: drop-cache done (CUDA free >= ~109 GiB: finetune/.venv/bin/python -c "import torch;print(torch.cuda.mem_get_info())"), mem guard RUNNING, temp guard active, nothing else on the GPU (only gnome-remote-desktop-daemon ~176 MiB is fine), no LM Studio/llmster/retrieval server, no other train.py, no STOP file in finetune/out/qwen3-30b-a3b-ft/.
-  2. Resume with the SAME command (it continues from checkpoint-380 by itself):
-       PYTHONUNBUFFERED=1 systemd-run --user --scope --unit=qwen30b-train-14dec -p MemoryMax=64G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/qwen3-30b.json --gpu-cap-gib 90 --answer-only-logits   (log eval/runs/logs/train-30b-14dec.log, detached with setsid nohup)
-     Take the PID from the scope's cgroup.procs (systemctl --user show -p ControlGroup --value qwen30b-train-14dec.scope). Never use pkill -f / pgrep -f without a [b]racket pattern. Stop leftover watchers by PID only.
-  3. Watchers (scripts in finetune/out/qwen3-30b-a3b-ft-watchers/): finetune/memwatch.sh <pid> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/memwatch-30b-14dec.log; train-monitor.sh <pid> <cgroup dir> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/train-monitor-30b-14dec.log; stop-at-1625.sh <pid> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/train-30b-14dec-stop.log; plus a background alert (run_in_background loop, exits on the first event) on WARN / Traceback / Error / STOPPED / nan / guard actions / eval_loss / process end. Ignore the known transformers FutureWarning (gradient_checkpointing_kwargs) in the alert. Watch the MemAvailable low (21.4 GB on 13 Dec) and process GPU memory near the 90 GiB cap.
-  4. Report the resume, the dev loss at step 400 (and 500 if reached), s/step and memory. Epoch 1 ends at step 398 (its checkpoint is kept). If it stops before 16:25 for another reason: retry once (same command); if that also stops, wait for me.
-  5. Expected today: ~steps 381-560 (~6.4 h at ~127 s/step + 2 dev evaluations of ~9 min). Remaining after day 3: 416 steps ~= 15.6 h ~= 2.5 day sessions (14, 15, part of 16 Dec). Then: adapter to PC A for the GGUF export, GGUF back (sha256), then the 30B after-runs.
+  2. Resume with the SAME command (it continues from checkpoint-493 by itself):
+       PYTHONUNBUFFERED=1 systemd-run --user --scope --unit=qwen30b-train-15dec -p MemoryMax=64G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/qwen3-30b.json --gpu-cap-gib 90 --answer-only-logits   (log eval/runs/logs/train-30b-15dec.log, detached with setsid nohup)
+     Take the PID from the scope's cgroup.procs (systemctl --user show -p ControlGroup --value qwen30b-train-15dec.scope). Never use pkill -f / pgrep -f without a [b]racket pattern. Stop leftover watchers by PID only.
+  3. Watchers (scripts in finetune/out/qwen3-30b-a3b-ft-watchers/): finetune/memwatch.sh <pid> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/memwatch-30b-15dec.log; train-monitor.sh <pid> <cgroup dir> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/train-monitor-30b-15dec.log; stop-at-1625.sh <pid> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/train-30b-15dec-stop.log; plus a background alert (run_in_background loop, exits on the first event) on WARN / Traceback / Error / STOPPED / nan / guard actions / eval_loss / process end. Ignore the known transformers FutureWarning (gradient_checkpointing_kwargs) in the alert. Watch the MemAvailable low (21.4 GB on 13 Dec, 21.9 GB on 14 Dec; use an alert at < 19 GB, the guard acts at ~18 GB) and process GPU memory near the 90 GiB cap.
+  4. Report the resume, the dev loss at step 500 (and 600 if reached), s/step and memory. Epoch 1 ended at step 398 (checkpoint kept). If it stops before 16:25 for another reason: retry once (same command); if that also stops, wait for me.
+  5. Expected today: from 09:30 start ~steps 494-690 (~6.4 h at ~127 s/step + 2 dev evaluations at 500 and 600 of ~9 min). Remaining after day 4: 303 steps ~= 10.7 h + evaluations (500, 600, 700, final) ~= 11.3 h ~= 1.8 day sessions (15 and part of 16 Dec). Then: adapter to PC A for the GGUF export, GGUF back (sha256), then the 30B after-runs.
   6. End of day: log entry + write this file for the next day; commit when I say "commit".
 -------------------------------------------------------------------------------------
