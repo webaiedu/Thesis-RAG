@@ -1,5 +1,7 @@
 # State at 13 Dec 13:4x (PC A; restart for the model split, then Gemma after-runs)
 
+**Update 15 Dec 13:06 (PC A):** ALL Gemma after-runs DONE (E1, E2, E3 = 3,969 answers each, N1 = 1,323; 0 errors, 0 bad). Not judged: the 80B judging (~10 h) waits for the user's go. The only 'unsupported' refusals (E1 and E3, one question x 9 settings) are on an out-of-scope question (EU GDPR) whose expected route IS `unsupported`: correct behaviour, not the problem described on 13 Dec.
+
 **Update 13 Dec 16:2x (PC A):** Gemma after-runs: E3 (law 3,285 + files 684) DONE; E2 law 258/3,285; chain stopped 16:16 (rerun `eval/runs/logs/echain.sh` to resume, ~8 h left: E2, E1, N1). Finding: with the fine-tuned search a few questions end as the 'unsupported' refusal (FALLBACK_MIN_SCORE calibrated on the base bge-m3). Frozen-code check uses `baseline-v1` (tag `baseline-v1.1` does not exist).
 
 Start prompt: `planning/TOMORROWS_PROMPT_PC_A.txt` (restart prompt for 13 Dec). Details: `planning/THESIS_LOG_PC_A.md`, 13 Dec entries.

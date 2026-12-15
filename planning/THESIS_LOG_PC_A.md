@@ -24,6 +24,24 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 15 Dec 2026, 16:22 (PC A): stopped for the day (user: "we will do the planning and the rest tomorrow")
+- No judging started; nothing ran after 13:05. GPU clean (desktop daemon only), mem guard + temp guard running.
+- Start prompt for 16 Dec written: plan update with the user first (human-scored set H, 80B training decision), then the Gemma judging (8 runs, 13,230 answers, ~10 h) after the user's go.
+
+### 15 Dec 2026, 13:06 (PC A): ALL GEMMA AFTER-RUNS DONE (E1, E2, E3, N1); not judged; refusal finding corrected
+- **Progress:** chain 11:36-13:05 (PID 99286, finished by itself). E1 law 114 + files 684, N1 law 1,095 + files 228 = 2,121 answers in ~1.5 h. Totals: E1, E2, E3 = 3,969 each, N1 = 1,323; together 13,230 answers.
+- **Validity (all 8 files re-read):** expected counts, 0 errors, 0 duplicate keys, 0 empty, 0 `<think>`, 0 saved cut answers, right answer model in every record; N1 has no sources. Every finishReason is `stop`, except the 18 fixed refusals (no model call).
+- **Cut answers redone longer (lines in cut.jsonl):** E3 law 3 (2 different answers, one redone twice), E2 law 2, E2 files 1, E1 0, N1 0.
+- **Fixed 'unsupported' refusals:** E3 law 9, E1 law 9, E2 0, N1 0, files 0. Both 9s are the same single question (h-6f1fbb4425a0) at all 9 settings.
+- **CORRECTION to the 13-14 Dec finding:** that question is "What are the GDPR fines for a data breach in the EU?", type `out_of_scope`, `expected_route: unsupported` in test.jsonl. So the refusal is the expected behaviour, not a loss. With the base search (B0, E2) a best hit just above FALLBACK_MIN_SCORE 0.56 (0.561) let it through to the model as `law`. The refusals appear only with the fine-tuned search. One question only: no general claim about the threshold; frozen code not changed.
+- **Clean-up:** both models unloaded, LM Studio server stopped, retrieval servers 98074 / 98075 stopped by PID; GPU clean (desktop daemon only, 55 C); both guards still running.
+- **Next:** Gemma judging (80B judge, ~10 h) waits for the user's go; plan update (human-scored set) still open; no compare / statistics.
+
+### 15 Dec 2026, 11:37 (PC A): Gemma after-runs RESUMED (E1 law rest, E1 files, N1)
+- **Checks:** mem guard running (115 GB avail), temp guard running (GPU 37 C), free GPU 113.8 GiB, only gnome-remote-desktop on the GPU, no train.py, git in sync with origin. Frozen code: `git diff baseline-v1` = only the approved 24 Nov cut-off change + comment-only bot.config.ts; retrieval/*.py unchanged.
+- **Set-up:** LM Studio server; google/gemma-4-e4b + gemma-4-e4b-ft both ctx 131072, Parallel 4; retrieval 8000 (base bge-m3, PID 98075) + 8001 (bge-m3-ft + chroma_db_ft, PID 98074; env checked). backend/.env unchanged.
+- **Start 11:36:** `eval/runs/logs/echain.sh`, main PID 99286 (log echain-15dec.log). E1 law 3,171 done, 114 left; then E1 files 684, N1 1,323. Estimate ~2 h.
+
 ### 14 Dec 2026, 16:3x (PC A): stopped for the day (user); E3 + E2 complete, E1 law 3,171/3,285
 - **Progress:** chain 12:04-16:2x. E2 law (3,027 left) and E2 files done; E1 law 3,171/3,285 (stopped with ~4 min left; resumes exactly). Left: E1 law 114, E1 files 684, N1 1,323 (~2 h).
 - **Results so far (answers only, not judged):** all runs 0 errors, 0 bad, 0 duplicate keys, 0 saved cut answers. Cut answers redone longer: E3 law 2, E2 law 2, E2 files 1, E1 0. Fixed "unsupported" refusals: E3 law 9, E2 law 0, E1 law 8, files 0. So refusals appear only with the fine-tuned search (E3, E1), not with base search (E2): consistent with FALLBACK_MIN_SCORE calibrated on the base bge-m3 (frozen code, not changed).
