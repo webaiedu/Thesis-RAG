@@ -12,6 +12,29 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 15 Dec 2026, 16:25 (PC C): 30B training day 5 stopped cleanly at step 619/796 (user's request)
+- STOP file by hand 16:23:37 (user: "stop cleanly for today"); `train.py` "16:24:46 stopped at step 619: checkpoint saved". **`checkpoint-619` complete** (global_step 619, 154 MB; checkpoint-398 = epoch-1 end, kept; checkpoint-493 rotated out). STOP file removed by train.py. 77.8 % done.
+- Day 5: steps 493 -> 619 (126 steps) 11:41-16:24 incl. loading and 2 evaluations, ~126 s/step. Day-5 average training loss 0.2391 (`train_runtime` 16,860 s).
+- **Dev loss series:** 0.3213 (100) / 0.3086 (200) / 0.3033 (300) / 0.2996 (400) / **0.2971 (500)** / **0.2955 (600)**; evaluations 519 s each.
+- Memory: lowest MemAvailable **28.3 GB** (better than 21.4 / 21.9 GB on 13/14 Dec), process GPU peak **82.2 GiB** (cap 90), cgroup peak 56.2 GiB (loading). Mem guard no action, 0 WARN lines, GPU max 72 C. memwatch ended by itself; train-monitor and stop timer stopped by PID; GPU free (only gnome-remote-desktop-daemon 176 MiB).
+- **Left: 177 steps ~= 6.2 h + step-700 evaluation + the end-of-run re-evaluation of both epoch-end checkpoints (398, 796; ~9 min each; `train.py` keeps the one with the lower dev loss as `adapter/`) ~= 6.7 h.** From a 09:30 start that ends ~16:15, just before the 16:25 timer; a later start moves the last steps to 17 Dec. Start prompt for 16 Dec written (`planning/TOMORROWS_PROMPT_PC_C.txt`).
+
+### 15 Dec 2026, 15:44 (PC C): step-600 dev evaluation
+- **Dev loss 0.2955 at step 600** (series 0.3213 / 0.3086 / 0.3033 / 0.2996 / 0.2971 / 0.2955; evaluation 519.5 s; epoch 1.508). Training loss at step 600: 0.254.
+- Speed: steps 505 -> 600 in 12:16:52-15:36:13 = ~126 s/step.
+- Memory: lowest MemAvailable 28.3 GB, process GPU memory peak 82.2 GiB (cap 90), cgroup peak 56.2 GiB (loading). GPU max 72 C. 0 WARN lines, no guard action. Alert restarted (new lines only); STOP timer 16:25 still set (expect ~step 615-620).
+
+### 15 Dec 2026, 12:07 (PC C): step-500 dev evaluation
+- **Dev loss 0.2971 at step 500** (series 0.3213 / 0.3086 / 0.3033 / 0.2996 / 0.2971; evaluation 519.2 s; epoch 1.257). Training loss at step 500: 0.258.
+- Memory (`train-monitor-30b-15dec.log`): lowest MemAvailable 28.5 GB, process GPU memory peak 82.2 GiB (cap 90), cgroup peak 56.2 GiB (loading). GPU max 66 C. No warnings, no guard action. Alert restarted for new lines only.
+
+### 15 Dec 2026, 11:41 (PC C): 30B training day 5 resumed (user's go)
+- `git pull` brought PC A's Gemma E2 run files only; nothing changes PC C's plan.
+- **Checks (11:40):** CUDA free 114.0 GiB of 121.7, MemAvailable 115 GB (buff/cache 2 GB); mem guard running (pid 41293), temp guard service active (GPU 36 C); GPU: only gnome-remote-desktop-daemon (176 MiB); nothing on :1234/:8000, no other train.py; no STOP file; `checkpoint-493` + `checkpoint-398` present.
+- **Run (11:41:37):** same command as 9/13/14 Dec under scope `qwen30b-train-15dec` (MemoryMax=64G, MemorySwapMax=0, `--gpu-cap-gib 90 --answer-only-logits`), detached, **PID 95965** (from the scope's cgroup.procs), log `eval/runs/logs/train-30b-15dec.log` ("free now 113.8"). Resumes from checkpoint-493.
+- Watchers: memwatch (pid 96370, `memwatch-30b-15dec.log`), train-monitor (96371, `train-monitor-30b-15dec.log`), STOP timer 16:25 (96372, `train-30b-15dec-stop.log`), background alert (MemAvailable < 19 GB, process GPU >= 89.5 GiB, errors, guard actions, eval_loss, process end).
+- Late start (11:41), so expected today: about step 610-620, dev evaluations at 500 and 600.
+
 ### 14 Dec 2026, 16:19 (PC C): 30B training day 4 stopped cleanly at step 493/796 (user's request)
 - STOP file by hand 16:18:19; `train.py` "16:19:28 stopped at step 493: checkpoint saved". **`checkpoint-493` complete** (checkpoint-398, epoch-1 end, kept). 61.9 % done.
 - Day 4: steps 380 -> 493 (113 steps) 12:10-16:19, ~127 s/step, one 524 s evaluation. Dev loss 0.2996 at 400 (series 0.3213 / 0.3086 / 0.3033 / 0.2996). Training loss day-4 average 0.243.
