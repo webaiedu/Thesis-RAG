@@ -24,6 +24,15 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 17 Dec 2026, 15:40 (PC A): stopped for the day (user); E3 law judging 1,886 / 3,285
+- 15:36 stopped by hand (script PID, then score.py), 80B unloaded, LM Studio server stopped, 16:15 timer cancelled. GPU clean (desktop only), 112 GiB RAM available.
+- E3 law: 1,886 judgments, 0 errors, 0 bad lines (+357 this run, ~15/min). Left: 11,992 Gemma after-answers, ~13 h, about 2 day sessions. No compare.
+- Start prompt updated; commit, pull, push.
+
+### 17 Dec 2026, 15:15 (PC A): Gemma judging resumed (user: "start")
+- Checks 15:10: mem guard + temp guard running, GPU free, no other job, git in sync, frozen code unchanged since the last commits. Raters (read-only): 15 / 18,468 answers, questions 0 / 513. PC C: latest pushed entry 15 Dec (step 619/796).
+- 15:12 started `gemma-after-judge-17dec.sh` (80B, 131072 / Parallel 4): E3 law from 1,529 / 3,285. A timer stops it at 16:15 (script PID, then score.py, unload, server stop). Reports only, no compare.
+
 ### 17 Dec 2026, 14:0x (PC A): stopped for the day (user); E3 law judging 1,529 / 3,285
 - Judge stopped by exact PIDs (script 244442, then score.py 244870): 1,529 judgments, 0 errors, 0 duplicates. 80B unloaded, LM Studio server stopped, GPU clean (desktop daemon only, 54 C), mem guard running.
 - Left to judge: 12,349 answers (~11 h, about 2 day sessions). Origin has no new PC C commit.

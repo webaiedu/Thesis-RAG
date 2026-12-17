@@ -1,5 +1,5 @@
 START PROMPT FOR PC A: NEXT SESSION AFTER 17 DEC (resume the Gemma judging; Sonnet works, Opus advisor)
-Written: 17 Dec 2026, ~14:00
+Written: 17 Dec 2026, ~15:40
 
 BEFORE YOU PASTE THE PROMPT
 0. On a new day, first in a normal terminal:  sync; echo 3 | sudo tee /proc/sys/vm/drop_caches
@@ -16,7 +16,7 @@ The name inside the system prompt stays "Ainkhoj" until the benchmark is finishe
 FIRST: check the date, mem guard (bash benchmark/mem_guard.sh status), temp guard (bash benchmark/temp_guard_autostart.sh status), free GPU >= ~100 GiB, nothing else on the GPU, frozen-code check, git fetch (pull before the run starts). Report briefly. No system updates. No training without my explicit go.
 
 THEN, after my go: resume the Gemma judging:  cd eval/runs/logs && nohup setsid bash gemma-after-judge-17dec.sh >> gemma-after-judge-stdout.log 2>&1 &
-  - Done: E3 law 1,529 / 3,285. Left: 12,349 answers (rest of E3 law, E3 files, E3 file-only, E3 Banglish, E1, E2, N1), ~11 h = about 2 day sessions. Resumable. 80B context 131072 / Parallel 4 (the script checks). Reports only, NO compare.
+  - Done: E3 law 1,886 / 3,285 (0 errors). Left: 11,992 answers (rest of E3 law, E3 files, E3 file-only, E3 Banglish, E1, E2, N1), ~13 h at ~15/min = about 2 day sessions. Resumable. 80B context 131072 / Parallel 4 (the script checks). Reports only, NO compare.
   - Never answer and judge at the same time. Stop ~16:15: the script first by its exact PID, then score.py, unload, stop the LM Studio server, log it.
 
 Also tell me: how much the raters have done (read-only: admin_progress), and PC C's state from its log (30B training was at step 619/796 on 15 Dec).
