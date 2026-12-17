@@ -12,6 +12,31 @@ A running record of what PC C did, why, and what we found, written for the thesi
 
 ## Timeline (newest first)
 
+### 17 Dec 2026, 15:40 (PC C): 30B training day 6 stopped cleanly at step 717/796 (user's request)
+- STOP file by hand 15:38 (user: "stop for today"); `train.py` "15:39:59 stopped at step 717: checkpoint saved". **`checkpoint-717` complete**; `checkpoint-398` (epoch-1 end) kept; STOP file removed by train.py. 90.1 % done.
+- Day 6: steps 619 -> 717 (98 steps) 12:01-15:40 incl. loading and one evaluation, ~126 s/step; average training loss 0.2386. Dev loss 0.2953 at step 700.
+- Memory: lowest MemAvailable 20.2 GB and process GPU peak 90.1 GiB (both during the step-700 evaluation); no guard action, no WARN lines, GPU max 69 C. memwatch and train-monitor ended by themselves; STOP timer stopped by PID; GPU free (only gnome-remote-desktop-daemon 176 MiB).
+- **Left: 79 steps ~= 2.8 h + re-evaluation of both epoch-end checkpoints (398, 796; ~9 min each) ~= 3.1 h.** Start prompt for 18 Dec written; user asked to pull and push.
+
+### 17 Dec 2026, 15:06 (PC C): step-700 dev evaluation
+- **Dev loss 0.2953 at step 700** (series 0.3213 / 0.3086 / 0.3033 / 0.2996 / 0.2971 / 0.2955 / 0.2953; evaluation 520.3 s; epoch 1.76). Training loss at step 700: 0.248.
+- Memory during the evaluation: MemAvailable 20.2 GB (lowest), process GPU peak 90.1 GiB (torch cap 90; nvidia-smi figure). No WARN lines, no guard action. GPU max 67 C.
+
+### 17 Dec 2026, 13:05 (PC C): short memory peak, training continues
+- My alert fired: process GPU memory 92,249 MiB (90.1 GiB, alert line 89.5) with MemAvailable ~20 GB. Short peak: by 13:02-13:04 it was 82.8 GiB and 28.0 GB (step 645, GPU <= 67 C). No WARN lines, no guard action.
+- Alert restarted with the GPU line at 91.5 GiB (MemAvailable < 19 GB unchanged; the guards are unchanged).
+
+### 17 Dec 2026, 12:01 (PC C): 30B training day 6 resumed from checkpoint-619 (user's go)
+- Page cache: the user ran the drop command ("done"); CUDA free 114.1 GiB before the start (113.9 in the run log), MemAvailable 115 GB.
+- Same command as before, scope `qwen30b-train-17dec`, detached, **PID 94510**, log `eval/runs/logs/train-30b-17dec.log`.
+- Watchers: memwatch (pid 94722), STOP timer 16:25 (94724), train-monitor (94725), background alert (MemAvailable < 19 GB, process GPU >= 89.5 GiB, errors, guard actions, eval_loss, process end). Boot guards (mem, temp) running.
+
+### 17 Dec 2026, 11:55 (PC C): pre-run checks (no training started yet)
+- No PC C training on 16 Dec (last `train_log.jsonl` entry: 15 Dec 16:24, step 619). `git pull`: already up to date.
+- Guards after boot (~11:39): mem guard running (pid 46944), temp guard service enabled / active (GPU 37 C).
+- MemAvailable 115 GB, CUDA free 109.6 GiB (buff/cache 6 GB); GPU: only gnome-remote-desktop-daemon (176 MiB); nothing on :1234/:8000, no train.py, no STOP file; `checkpoint-619` + `checkpoint-398` present.
+- Expected if resumed ~12:05: stop by the 16:25 timer at about step 735-740 (step-700 evaluation ~14:55); the remaining steps, both epoch-end evaluations and the adapter move to 18 Dec.
+
 ### 15 Dec 2026, 16:25 (PC C): 30B training day 5 stopped cleanly at step 619/796 (user's request)
 - STOP file by hand 16:23:37 (user: "stop cleanly for today"); `train.py` "16:24:46 stopped at step 619: checkpoint saved". **`checkpoint-619` complete** (global_step 619, 154 MB; checkpoint-398 = epoch-1 end, kept; checkpoint-493 rotated out). STOP file removed by train.py. 77.8 % done.
 - Day 5: steps 493 -> 619 (126 steps) 11:41-16:24 incl. loading and 2 evaluations, ~126 s/step. Day-5 average training loss 0.2391 (`train_runtime` 16,860 s).

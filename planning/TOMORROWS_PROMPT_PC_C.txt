@@ -1,5 +1,5 @@
-START PROMPT FOR PC C (this PC, spark-2aaa): NEXT SESSION AFTER 15 DEC
-For: 16 Dec 2026     Written: 15 Dec 2026, ~16:30 (30B training day 5 done: step 619/796, stopped cleanly at 16:24)
+START PROMPT FOR PC C (this PC, spark-2aaa): NEXT SESSION AFTER 17 DEC
+For: 18 Dec 2026     Written: 17 Dec 2026, ~15:45 (30B training day 6 done: step 717/796, stopped cleanly at 15:40)
 =====================================================================================
 
 BEFORE YOU PASTE THE PROMPT (in a normal terminal)
@@ -15,25 +15,25 @@ BEFORE YOU PASTE THE PROMPT (in a normal terminal)
 3. Paste everything between the two lines below.
 
 -------------------------------------------------------------------------------------
-This is PC C (spark-2aaa, ~/Desktop/Thesis-RAG, branch main). Read CLAUDE.md, planning/NEXT_STEPS.md (top section), the 15 Dec entries of planning/THESIS_LOG_PC_C.md (newest first), finetune/README.md, then git pull --rebase --autostash. Use only free, local tools; no paid APIs. No system updates on this PC until the benchmark is finished.
+This is PC C (spark-2aaa, ~/Desktop/Thesis-RAG, branch main). Read CLAUDE.md, planning/NEXT_STEPS.md (top section), the 17 Dec entries of planning/THESIS_LOG_PC_C.md (newest first), finetune/README.md, then git pull --rebase --autostash. Use only free, local tools; no paid APIs. No system updates on this PC until the benchmark is finished.
 
 Rules for PC C: my log is planning/THESIS_LOG_PC_C.md (dated entry for every change or action, append only, newest first); my start prompt is planning/TOMORROWS_PROMPT_PC_C.txt (write it at the end of the day). Never edit PC A's files (THESIS_LOG_PC_A.md, TOMORROWS_PROMPT_PC_A.txt). Commit/push only when I say "commit". The repo is public: no e-mails, links or secrets in git. Never start any training or memory test without my explicit go in this session. Never change anything that affects the benchmark (backend/src/bot.config.ts keeps "Ainkhoj", eval/make_questions.py, prompts, test sets). PC hours: 09:30-16:30 only, never overnight.
 
-FIRST: tell me in short what was done on 15 Dec and today's plan. Keep replies short (fewer tokens). Then wait for my go to resume the training.
+FIRST: tell me in short what was done on 17 Dec and today's plan. Keep replies short (fewer tokens). Then wait for my go to resume the training.
 
-State at end of 15 Dec:
-  - 30B training day 5: 11:41-16:24, steps 493 -> 619 of 796 (77.8 %), stopped cleanly at my request (STOP by hand 16:23:37; "stopped at step 619: checkpoint saved"); checkpoint-619 complete (checkpoint-398 = epoch-1 end, kept). ~126 s/step.
-  - Dev loss 0.3213 (100) / 0.3086 (200) / 0.3033 (300) / 0.2996 (400) / 0.2971 (500) / 0.2955 (600); evaluation ~519 s. Day-5 average training loss 0.239.
-  - Memory: lowest MemAvailable 28.3 GB, process GPU peak 82.2 GiB (cap 90). Mem guard no action, 0 warnings, GPU max 72 C. Page cache drop needs the sudo password (cache was ~2 GB, CUDA free 114 GiB: fine).
+State at end of 17 Dec:
+  - 30B training day 6: 12:01-15:40, steps 619 -> 717 of 796 (90.1 %), stopped cleanly at my request ("stopped at step 717: checkpoint saved"); checkpoint-717 complete (checkpoint-398 = epoch-1 end, kept). ~126 s/step.
+  - Dev loss 0.3213 (100) / 0.3086 (200) / 0.3033 (300) / 0.2996 (400) / 0.2971 (500) / 0.2955 (600) / 0.2953 (700); evaluation ~520 s. Day-6 average training loss 0.239.
+  - Memory: lowest MemAvailable 20.2 GB, process GPU peak 90.1 GiB (both during the step-700 evaluation). No guard action, 0 warnings, GPU max 69 C.
 
-Today's plan (16 Dec): 30B training day 6 = the LAST training day, after my go.
+Today's plan (18 Dec): finish the 30B training (~3.1 h), after my go.
   1. Checks: CUDA free >= ~109 GiB (finetune/.venv/bin/python -c "import torch;print(torch.cuda.mem_get_info())"), mem guard RUNNING, temp guard active, nothing else on the GPU (only gnome-remote-desktop-daemon ~176 MiB is fine), no LM Studio/llmster/retrieval server, no other train.py, no STOP file in finetune/out/qwen3-30b-a3b-ft/.
-  2. Resume with the SAME command (it continues from checkpoint-619 by itself):
-       PYTHONUNBUFFERED=1 systemd-run --user --scope --unit=qwen30b-train-16dec -p MemoryMax=64G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/qwen3-30b.json --gpu-cap-gib 90 --answer-only-logits   (log eval/runs/logs/train-30b-16dec.log, detached with setsid nohup)
-     Take the PID from the scope's cgroup.procs (systemctl --user show -p ControlGroup --value qwen30b-train-16dec.scope). Never use pkill -f / pgrep -f without a [b]racket pattern. Stop leftover watchers by PID only.
-  3. Watchers (scripts in finetune/out/qwen3-30b-a3b-ft-watchers/): finetune/memwatch.sh <pid> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/memwatch-30b-16dec.log; train-monitor.sh <pid> <cgroup dir> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/train-monitor-30b-16dec.log; stop-at-1625.sh <pid> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/train-30b-16dec-stop.log; plus a background alert (run_in_background loop, exits on the first event; restart it after each event, new lines only) on WARN / Traceback / Error / STOPPED / nan / guard actions / eval_loss / "dev loss" / "done: adapter" / process end. Ignore the known transformers FutureWarning in the alert. MemAvailable alert < 19 GB (guard acts at ~18 GB), process GPU >= 89.5 GiB.
-  4. Remaining: 177 steps ~= 6.2 h + step-700 evaluation (~9 min) + at the end train.py re-evaluates both epoch-end checkpoints (398 and 796, ~9 min each) and saves the one with the lower dev loss as finetune/out/qwen3-30b-a3b-ft/adapter/ ("done: adapter ... (dev loss ...)"; run.json gets best_checkpoint + dev_loss_per_epoch). Total ~6.7 h: from a 09:30 start it ends ~16:15. IMPORTANT: once step 796 is reached (final evaluations running), end the stop timer by PID so it cannot write a STOP file during the final evaluations; if a STOP file is left after the run, remove it. If the start is late and the 16:25 timer stops it before step 796: normal clean stop, finish on 17 Dec.
-  5. Report the resume, dev loss at 700, the two epoch-end dev losses and the chosen adapter, s/step and memory. If it stops before 16:25 for another reason: retry once (same command); if that also stops, wait for me.
-  6. After the run: check adapter/ (adapter_config.json + adapter_model.safetensors), write sha256 of adapter/ files (finetune/out/qwen3-30b-a3b-ft-adapter.sha256) for the copy to PC A. Next (not today unless I say): adapter to PC A for export.sh (merge + GGUF Q4_K_M + --base control + check_gpu.sh), GGUF back to PC C (compare sha256), then the 30B after-runs (E1/E2/E3 x 9 settings + N1 x 3, ~30 h).
+  2. Resume with the SAME command (it continues from checkpoint-717 by itself):
+       PYTHONUNBUFFERED=1 systemd-run --user --scope --unit=qwen30b-train-18dec -p MemoryMax=64G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/qwen3-30b.json --gpu-cap-gib 90 --answer-only-logits   (log eval/runs/logs/train-30b-18dec.log, detached with setsid nohup)
+     Take the PID from the scope's cgroup.procs (systemctl --user show -p ControlGroup --value qwen30b-train-18dec.scope). Never use pkill -f / pgrep -f without a [b]racket pattern (a plain pgrep also matches the shell running it). Stop leftover watchers by PID only.
+  3. Watchers (scripts in finetune/out/qwen3-30b-a3b-ft-watchers/): finetune/memwatch.sh <pid> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/memwatch-30b-18dec.log; train-monitor.sh <pid> <cgroup dir> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/train-monitor-30b-18dec.log; stop-at-1625.sh <pid> finetune/out/qwen3-30b-a3b-ft eval/runs/logs/train-30b-18dec-stop.log; plus a background alert (run_in_background loop, exits on the first event) on WARN / Traceback / Error / STOPPED / nan / guard actions / eval_loss / "dev loss" / "done: adapter" / process end. Ignore the transformers FutureWarning. MemAvailable alert < 19 GB, process GPU >= 91.5 GiB.
+  4. Remaining: 79 steps ~= 2.8 h, then train.py re-evaluates both epoch-end checkpoints (398 and 796, ~9 min each) and saves the one with the lower dev loss as finetune/out/qwen3-30b-a3b-ft/adapter/ ("done: adapter ... (dev loss ...)"; run.json gets best_checkpoint + dev_loss_per_epoch). IMPORTANT: once step 796 is reached (final evaluations running), end the stop timer and its sleep by PID so it cannot write a STOP file; if a STOP file is left after the run, remove it.
+  5. Report the resume, the two epoch-end dev losses and the chosen adapter, s/step and memory. If it stops for another reason: retry once (same command); if that also stops, wait for me.
+  6. After the run: check adapter/ (adapter_config.json + adapter_model.safetensors), write sha256 of adapter/ files (finetune/out/qwen3-30b-a3b-ft-adapter.sha256) for the copy to PC A. Next (when I say): adapter to PC A for export.sh (merge + GGUF Q4_K_M + --base control + check_gpu.sh), GGUF back to PC C (compare sha256), then the 30B after-runs (E1/E2/E3 x 9 settings + N1 x 3, ~30 h).
   7. End of day: log entry + write this file for the next day; commit when I say "commit".
 -------------------------------------------------------------------------------------
