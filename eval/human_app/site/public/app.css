@@ -219,6 +219,10 @@ kbd { font: 500 11px/16px var(--mono); padding: 0 4px; border-radius: 4px; borde
 .grid9 { display: grid; grid-template-columns: 48px repeat(3, 40px); gap: 4px; align-items: center; }
 .grid9 .h { font: 400 11px/16px var(--mono); color: var(--muted); text-align: center; }
 .grid9 .h.row { text-align: left; }
+.grid9 .ph.off { color: var(--muted); }
+.grid9 button.soon { background: var(--raised); color: var(--muted); border-style: dashed; opacity: .45; cursor: not-allowed; }
+.grid9 button.soon:hover { border-color: var(--line-strong); }
+.grid9 .ph { grid-column: 1 / -1; margin-top: 6px; font: 600 12px/18px var(--mono); }
 .grid9 button { position: relative; height: 32px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface);
                 font: 500 12px/1 var(--mono); color: var(--text-2); cursor: pointer; padding: 0;
                 transition: background-color .15s var(--ease), border-color .15s var(--ease); }

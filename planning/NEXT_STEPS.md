@@ -1,3 +1,17 @@
+# State at 17 Dec 14:0x (PC A; before + after scoring live, Gemma judging started)
+
+Start prompt: `planning/TOMORROWS_PROMPT_PC_A.txt`. Details: `planning/THESIS_LOG_PC_A.md`, 17 Dec entries.
+
+| Item | Status |
+|---|---|
+| **User decisions (17 Dec)** | humans rate before (B0) + after (E3) together, labelled; H = what they rate; Claude scores H (not shown which); 80B judges all after-answers, filtered to H later; **80B not fine-tuned for now** (`STATS_PLAN.md` §5) |
+| **Scoring page** | live: 513 Gemma questions with 18 answers (9 + 9); 30B 9 + greyed "after" grid; 80B 9. 4,617 after answers match the run files |
+| **Gemma judging** | E3 law **1,529 / 3,285**, 0 errors; 12,349 answers left (~11 h). Resume: `bash eval/runs/logs/gemma-after-judge-17dec.sh` |
+| **30B (PC C)** | step 619/796 at the last pushed record (15 Dec) |
+| **When the 30B after-runs exist** | add `qwen3-30b` to `AFTER` in `eval/human.py`, `python3 human.py push-after`; remove it from `AFTER_PENDING` in the store's `Code.gs` |
+| **Still open** | refusals reported separately?; statistics only after all judging + the user says the human scoring is finished |
+
+---
 # State at 13 Dec 13:4x (PC A; restart for the model split, then Gemma after-runs)
 
 **Update 15 Dec 13:06 (PC A):** ALL Gemma after-runs DONE (E1, E2, E3 = 3,969 answers each, N1 = 1,323; 0 errors, 0 bad). Not judged: the 80B judging (~10 h) waits for the user's go. The only 'unsupported' refusals (E1 and E3, one question x 9 settings) are on an out-of-scope question (EU GDPR) whose expected route IS `unsupported`: correct behaviour, not the problem described on 13 Dec.

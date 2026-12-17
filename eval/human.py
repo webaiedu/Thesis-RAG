@@ -43,6 +43,7 @@ RUNS = HERE / "runs"
 MODELS = {"gemma": "B0/gemma", "qwen3-30b": "B0/qwen3-30b", "qwen3-next-80b": "B0/qwen3-next-80b"}
 MODEL_ORDER = list(MODELS)
 SELF_MODEL = "qwen3-next-80b"
+AFTER = {"gemma": "E3/gemma"}          # after fine-tuning (fine-tuned search + model), rated next to B0
 TESTS = (("law", HERE / "data" / "test.jsonl", ""), ("file", HERE / "data" / "test_files.jsonl", "-files"))
 EFFORTS, TECHS = ["low", "mid", "high"], ["low", "auto", "high"]
 METRICS = ["correctness", "faithfulness", "technicality_fit"]
@@ -88,6 +89,24 @@ def load_questions():
     return out
 
 
+def addon_answers(model, variant):
+    """key -> answer for a model's add-on runs (file-only C-..., Banglish D-...) of B0 or E3."""
+    out = {}
+    for _, _, suffix in ADDON_TESTS:
+        p = RUNS / f"{variant}/{model}{suffix}" / "answers.jsonl"
+        if p.exists():
+            out.update({a["key"]: a for a in S.read_jsonl(p)})
+    return out
+
+
+def all_questions():
+    """load_questions() plus the add-on sets (kept out of load_questions so the priority ranks don't move)."""
+    out = load_questions()
+    for name, path, _ in ADDON_TESTS:
+        out.update({qid: {**q, "_test": name} for qid, q in S.load_test(path).items()})
+    return out
+
+
 def priority(questions):
     """Fixed order of all questions; special types and domain x language cells spread round-robin."""
     rng = random.Random(SEED)
@@ -102,11 +121,13 @@ def priority(questions):
     return {qid: n for n, qid in enumerate(order, 1)}
 
 
-def run_answers(model):
+def run_answers(model, runs=MODELS):
     """key -> answer for a model's law + file runs (whatever exists)."""
     out = {}
     for _, _, suffix in TESTS:
-        p = RUNS / (MODELS[model] + suffix) / "answers.jsonl"
+        if model not in runs:
+            break
+        p = RUNS / (runs[model] + suffix) / "answers.jsonl"
         if p.exists():
             for a in S.read_jsonl(p):
                 out[a["key"]] = a
@@ -236,8 +257,12 @@ def all_answers():
     """key -> (model, answer) for every model run on disk."""
     out = {}
     for m in MODELS:
-        for k, a in run_answers(m).items():
-            out[k] = (m, a)
+        for runs in (MODELS, AFTER):
+            for k, a in run_answers(m, runs).items():
+                out[k] = (m, a)
+        for variant, runs in (("B0", MODELS), ("E3", AFTER)):
+            if m in runs:
+                out.update({k: (m, a) for k, a in addon_answers(m, variant).items()})
     return out
 
 
@@ -447,6 +472,61 @@ def push_addons(args):
         print("CHECK: the queue did not grow by the expected number (already pushed before? questions missing in the store?)")
 
 
+def push_after(args):
+    """Send the after-fine-tuning answers (AFTER runs) and attach them to the existing bundles (17 Dec), so a rater
+    scores before and after together. Refuses unless every question has all 9 settings. Existing rows, ratings and
+    claims are not touched."""
+    questions = load_questions()
+    rank = priority(questions)
+    rows, used = [], set()
+    for model in AFTER:
+        ans = {(a["id"], *setting(a)): a for a in run_answers(model, AFTER).values()}
+        want = [(q, e, t) for q in sorted(questions, key=rank.get) for e in EFFORTS for t in TECHS]
+        missing = [w for w in want if not (ans.get(w) or {}).get("reply")]
+        if missing:
+            sys.exit(f"{model}: {len(missing)} after answers missing (first {missing[0]}); not sending anything")
+        rows += [answer_row(ans[w], model, used) for w in want]
+        extra = {(a["id"], *setting(a)): a for a in addon_answers(model, "E3").values()}
+        want = [(q, e, t) for _, path, _ in ADDON_TESTS for q in S.load_test(path) for e in EFFORTS for t in TECHS]
+        missing = [w for w in want if not (extra.get(w) or {}).get("reply")]
+        if missing:
+            sys.exit(f"{model}: {len(missing)} add-on after answers missing (first {missing[0]}); not sending anything")
+        rows += [answer_row(extra[w], model, used) for w in want]
+    if len({r[0] for r in rows}) != len(rows) or not all(r[0].startswith("E3|") for r in rows):
+        sys.exit("unexpected answer keys; not sending anything")
+    ch = S.chunks()
+    gone = sorted(i for i in used if i not in ch)
+    crow = [[i, cell(ch[i].get("text", ""))] for i in sorted(used) if i in ch]
+    bundles = len(rows) // 9
+    print(f"after answers: {len(rows)} rows = {bundles} bundles; {len(crow)} cited chunks"
+          + (f"; {len(gone)} cited ids not in the database: {gone[:3]}" if gone else ""))
+    if args.dry:
+        print("dry run: first", rows[0][:7], "\n         last ", rows[-1][:7])
+        return
+    head = ["key", "qid", "model", "model_label", "effort", "technicality", "route", "corrected", "reply", "sources", "file"]
+    for tab_name, hd, body in (("chunks", ["id", "text"], crow), ("answers", head, rows)):
+        added, part, size = 0, [], 0
+        for r in body + [None]:
+            if r is not None:
+                part.append(r)
+                size += sum(len(str(v).encode()) for v in r) + 20
+            if part and (r is None or size > 1_500_000):
+                res = store_call("admin_import_rows", {"name": tab_name, "rows": [hd] + part})
+                if res.get("left"):
+                    sys.exit(f"{tab_name}: the store stopped early ({res}); run push-after again")
+                added += res["added"]
+                part, size = [], 0
+        print(f"{tab_name}: {len(body)} rows, {added} new")
+    res = store_call("admin_attach_after")
+    print(f"attached {res['attached']}; bundles with after answers {res['with_after']} (expected {bundles}); bad {res['bad'][:5]}")
+    for model in AFTER:
+        got = store_call("admin_audit", {"model": model}, timeout=600)
+        md5 = lambda v: hashlib.md5(v.encode()).hexdigest()
+        wrong = [r[0] for r in rows if r[2] == model and (got["answers"].get(r[0]) or [""])[0] != md5(r[8])]
+        print(f"{model}: {sum(r[2] == model for r in rows)} after answers checked against the store, {len(wrong)} differ "
+              f"{wrong[:3]}; queue rows {got['queue']['rows']}, bad {len(got['queue']['bad'])}")
+
+
 def pull_qreviews():
     """Every keep/remove choice of the questions rating (rater ids anonymous) -> data/human/question_reviews.jsonl."""
     rows = store_call("admin_qratings")
@@ -516,8 +596,13 @@ def claude_todo(known=None):
     rank = priority(load_questions())
     todo = []
     for c in sorted(cells, key=lambda c: (rank.get(c[0], 10**6), EFFORTS.index(c[1]), TECHS.index(c[2]))):
-        todo += [k for _, k in sorted(by_cell[c]) if k not in done]
+        todo += [k for _, k in sorted(by_cell[c], key=lambda x: (x[0], alias(x[1]))) if k not in done]
     return todo
+
+
+def alias(key):
+    """The id Claude sees: a key starts with B0 / E3, which would tell it before from after fine-tuning."""
+    return "k-" + hashlib.sha256(key.encode()).hexdigest()[:16]
 
 
 def claude_batch(args):
@@ -525,7 +610,7 @@ def claude_batch(args):
     todo = claude_todo(known)
     if not todo:
         sys.exit("nothing for Claude to score (pull the human ratings first).")
-    questions = load_questions()
+    questions = all_questions()
     chunk = todo[: args.size]
     print(f"# Claude batch: {len(chunk)} of {len(todo)} answers still to score\n"
           "Score each answer with the j1 rubric (HUMAN_GUIDE.md). You don't see any human or judge scores.\n"
@@ -536,7 +621,7 @@ def claude_batch(args):
         m, a = known[k]
         q = questions[a["id"]]
         e, t = setting(a)
-        print(f"=== {k}\n(expected handling: {q.get('expected_route', 'law')}"
+        print(f"=== {alias(k)}\n(expected handling: {q.get('expected_route', 'law')}"
               f"{', the user attached a file' if a.get('file') else ''}; language {q.get('lang')}; "
               f"technicality {t} = {S.TECH_HINT[t]}; effort {e})")
         h = history_text(q)
@@ -550,10 +635,11 @@ def claude_batch(args):
 
 def claude_add(args):
     known = all_answers()
+    real = {alias(k): k for k in known}
     good, bad = [], []
     for r in S.read_jsonl(args.file):
         try:
-            c = clean(r, "claude")
+            c = clean({**r, "key": real.get(r["key"], r["key"])}, "claude")
             if c["key"] not in known:
                 raise ValueError("unknown key")
             c["time"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -593,8 +679,8 @@ def status(args):
 def judge80_by_key():
     h = S.judge_config_hash()
     out = {}
-    for p in MODELS.values():
-        for _, _, suffix in TESTS:
+    for p in list(MODELS.values()) + list(AFTER.values()):
+        for _, _, suffix in TESTS + ADDON_TESTS:
             f = RUNS / (p + suffix) / "judgments.jsonl"
             if f.exists():
                 for j in S.read_jsonl(f):
@@ -749,6 +835,8 @@ def main():
     p.add_argument("--dry", action="store_true", help="build the rows and print a sample, send nothing")
     p = sub.add_parser("push-addons", help="answer rating: add the add-on B0 answers (file-only C, Banglish D; 3 models x 648)")
     p.add_argument("--dry", action="store_true", help="build and check the rows, send nothing")
+    p = sub.add_parser("push-after", help="answer rating: add the after-fine-tuning answers next to the before ones")
+    p.add_argument("--dry", action="store_true", help="build and check the rows, send nothing")
     sub.add_parser("status")
     p = sub.add_parser("claude-batch")
     p.add_argument("--size", type=int, default=20)
@@ -756,7 +844,7 @@ def main():
     p.add_argument("file")
     sub.add_parser("analyze")
     a = ap.parse_args()
-    {"export": export, "push": push, "push-qreview": push_qreview, "push-qreview-addons": push_qreview_addons, "push-addons": push_addons, "pull": pull, "status": status, "claude-batch": claude_batch, "claude-add": claude_add,
+    {"export": export, "push": push, "push-qreview": push_qreview, "push-qreview-addons": push_qreview_addons, "push-addons": push_addons, "push-after": push_after, "pull": pull, "status": status, "claude-batch": claude_batch, "claude-add": claude_add,
      "analyze": analyze}[a.cmd](a)
 
 

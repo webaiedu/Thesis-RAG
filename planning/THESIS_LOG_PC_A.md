@@ -24,6 +24,41 @@ A running record of what we did, why, and what we found, written for the thesis 
 
 ## 2. Timeline (newest first)
 
+### 17 Dec 2026, 14:0x (PC A): stopped for the day (user); E3 law judging 1,529 / 3,285
+- Judge stopped by exact PIDs (script 244442, then score.py 244870): 1,529 judgments, 0 errors, 0 duplicates. 80B unloaded, LM Studio server stopped, GPU clean (desktop daemon only, 54 C), mem guard running.
+- Left to judge: 12,349 answers (~11 h, about 2 day sessions). Origin has no new PC C commit.
+- NEXT_STEPS, the 18 Dec start prompt and HUMAN_GUIDE updated; committed and pushed.
+
+### 17 Dec 2026, 12:5x (PC A): E3 add-on answers generated and pushed; judging resumed
+- User said yes. Judge stopped by exact PIDs (110332, 110795; 316 judgments kept). `eval/runs/logs/e3-addons-17dec.sh` 12:17-12:49 (same settings as echain.sh): E3/gemma-fileonly 324 + gemma-banglish 324, 0 errors, 0 bad, 0 cut.
+- `human.py push-after`: 648 new rows; 513 of 513 Gemma questions now have 18 answers; 4,617 after answers match the run files.
+- `human.py`: add-on keys now known to `pull` / Claude batches / judge lookup (before this, add-on ratings, B0 ones too, would have been dropped by `pull`).
+- Judge restarted with E3 add-ons right after E3 files (10 runs, 13,878 answers); retrieval 8001 stopped.
+
+### 17 Dec 2026, 12:1x (PC A): all three models visible in the scoring page; 80B not fine-tuned for now
+- **User decisions:** no 80B fine-tuning for now (STATS_PLAN §5); show 80B and 30B; 30B "after" part greyed out, "before" rateable.
+- Store v17 (`AFTER_ONLY = false`, `AFTER_PENDING = ['qwen3-30b']`) + page deployed; fake-spreadsheet test passed. The 72 add-on Gemma questions are handed out again (9 answers, no after half).
+- A 30B question finished before its after answers arrive is not handed out again; its rater scores the after half from "My scored answers".
+
+### 17 Dec 2026, 12:09 (PC A): after-answers are in the scoring page and verified
+- `human.py push-after` (log eval/runs/logs/push-after-17dec.log): 3,969 E3 answers, 1,416 new cited chunks, attached to 441 of 441 Gemma questions; 0 answers differ from the run files; queue 513 rows, 0 bad. The 72 add-on Gemma questions have no after-answers and are not handed out.
+
+### 17 Dec 2026, 12:07 (PC A): Gemma after-run judging started; scoring page now rates before + after together
+- **User decision:** humans score before (B0, 9 answers) and after (E3, 9 answers) in one bundle of 18, labelled (not blind); H = what they rate; Claude scores H; the 80B judges all after-answers. Recorded in STATS_PLAN §5 before any after-answer was judged.
+- **Judging:** `eval/runs/logs/gemma-after-judge-17dec.sh` (PID 110332, log gemma-after-judge.log) started 12:00: E3, E1, E2, N1 (law + files), 13,230 answers, 80B at ctx 131072, judge aebea71088b8, reports only. ~18/min => ~12.5 h (more than one day session). Stop planned 16:15.
+- **Store (v16):** Queue column `after_row`, admin `attach_after`; new questions are handed out only if they have after-answers (`AFTER_ONLY` in Code.gs), so the 30B / 80B / add-on questions are not served until theirs exist. Tested first on a fake spreadsheet. Ratings and claims not touched; raw copy of the 16 rating rows in ~/.cache/ainsutro-backup/ (not in git).
+- **Page:** two 3 x 3 grids (before 1-9, after 10-18), label on every answer, title and EN/BN guide updated; deployed.
+- **Tooling:** `human.py push-after`; `all_answers` / judge lookup include E3 (else `pull` would have dropped every after-rating); Claude batches show hashed ids so Claude does not see before / after; audit.py includes E3.
+- **Note:** the one question already fully rated before today is not handed out again; its rater can score the after half from "My scored answers".
+
+### 17 Dec 2026, 11:49 (PC A): session start: guards and safety checks; plan talk next
+- **No PC A entry for 16 Dec** (the 16 Dec start prompt is run today). Rebooted 17 Dec 11:38.
+- **Guards:** mem guard running (PID 36359, 115 GB available, @reboot crontab entry present); temp guard service enabled/active (GPU 39 C). Free GPU 108.9 / 121.7 GiB, only gnome-remote-desktop on the GPU; no train.py, answer, judge or retrieval process.
+- **Updates:** driver 580.178.04, kernel 7.0.0-1025 (unchanged); unattended-upgrades not installed, every APT::Periodic value 0 (apt-daily timers active but do nothing). Nothing changed.
+- **Frozen code:** `git diff baseline-v1` = only the approved 24 Nov cut-off change + comment-only bot.config.ts; retrieval/*.py unchanged.
+- **Git:** fast-forward pull of aff968e (PC C log + start prompt only: 30B step 619/796 on 15 Dec). LM Studio service woken by a status check; server not running, no model loaded.
+- No judging, no training, STATS_PLAN / NEXT_STEPS unchanged: waiting for the user's plan decisions.
+
 ### 15 Dec 2026, 16:22 (PC A): stopped for the day (user: "we will do the planning and the rest tomorrow")
 - No judging started; nothing ran after 13:05. GPU clean (desktop daemon only), mem guard + temp guard running.
 - Start prompt for 16 Dec written: plan update with the user first (human-scored set H, 80B training decision), then the Gemma judging (8 runs, 13,230 answers, ~10 h) after the user's go.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Before fine-tuning: Answer Scoring | AinSutro Scoring Page</title>
+<title>Before and after fine-tuning: Answer Scoring | AinSutro Scoring Page</title>
 <meta name="description" content="Human gold-standard scoring of the AinSutro chatbot's answers on Bangladesh law">
 <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
@@ -33,7 +33,7 @@
 <!-- Sign-in -->
 <main id="signin" class="signin hidden">
   <div class="signin-card">
-    <div class="wordmark"><svg class="mark" viewBox="0 0 24 24"><use href="#i-scale"/></svg><span class="wm-name">AinSutro Scoring Page<span class="phase" title="These are the chatbot's answers before fine-tuning">Before fine-tuning: Answer Scoring</span></span></div>
+    <div class="wordmark"><svg class="mark" viewBox="0 0 24 24"><use href="#i-scale"/></svg><span class="wm-name">AinSutro Scoring Page<span class="phase" title="The chatbot's answers before and after fine-tuning">Before and after fine-tuning: Answer Scoring</span></span></div>
     <h1>Human gold-standard scoring for the AinSutro thesis</h1>
     <p class="lead">Rate the chatbot's answers on Bangladesh law against reference answers, with the same rubric as the automatic judge.</p>
     <label class="ack" for="ackBox">
@@ -58,7 +58,7 @@
 <!-- App -->
 <div id="app" class="hidden">
   <header class="top">
-    <div class="wordmark"><svg class="mark" viewBox="0 0 24 24"><use href="#i-scale"/></svg><span class="wm-name">AinSutro<span class="wm-sub">Scoring Page</span><span class="phase" id="phase" title="These are the chatbot's answers before fine-tuning">Before fine-tuning: Answer Scoring</span></span></div>
+    <div class="wordmark"><svg class="mark" viewBox="0 0 24 24"><use href="#i-scale"/></svg><span class="wm-name">AinSutro<span class="wm-sub">Scoring Page</span><span class="phase" id="phase" title="The chatbot's answers before and after fine-tuning">Before and after fine-tuning: Answer Scoring</span></span></div>
     <div class="controls">
       <button type="button" class="mode-btn" id="modeBtn" aria-describedby="modeSub">
         <svg class="i" viewBox="0 0 24 24"><use href="#i-help"/></svg>
@@ -154,7 +154,7 @@
     <!-- the answer and the rating -->
     <section class="judge" aria-label="Answer and rating">
       <div class="nav-row">
-        <div class="grid9" id="grid9" aria-label="The 9 answers: effort by technicality"></div>
+        <div class="grid9" id="grid9" aria-label="The answers: effort by technicality"></div>
         <div class="nav-side">
           <div class="now" id="now"></div>
           <button class="btn ghost small" id="skipBtn" title="Give this whole question to someone else">Skip question</button>
@@ -246,7 +246,7 @@
       <li>Choose <b>Law Answers</b> or <b>File Answers</b> at the top. Please help the section that is further behind.</li>
       <li>Read the <b>question</b> and the <b>reference answer</b> once (left side; on a phone, at the top).</li>
       <li>Read the chatbot's answer and give the scores under it (explained below).</li>
-      <li>Press <b>Save and next</b>. Each question has <b>9 answers</b>; after the 9th, the next question opens by itself.</li>
+      <li>Press <b>Save and next</b>. A <b>Gemma</b> question has <b>18 answers</b>: 1–9 from <b>before</b> fine-tuning and 10–18 from <b>after</b>. A <b>Qwen3 30B</b> question has 9 for now (its “after” grid is grey until those answers are ready); a <b>Qwen3-Next 80B</b> question has 9. After the last one, the next question opens by itself.</li>
     </ol>
     <h4>Questions rating in 4 steps (for legal experts)</h4>
     <ol>
@@ -263,10 +263,10 @@
       <tr><td><b>Language / File type</b><span>next to the progress line</span></td><td>Law: English (default), Bangla, or Other (typos, informal or Banglish wording, follow-ups, general and out-of-scope questions). File: all types, or only PDF, scanned PDF, photo or Word document.</td></tr>
       <tr><td><b>Progress line</b><span>under the top bar</span></td><td>Answers rated in what you chose, for all models, and by you.</td></tr>
       <tr><td><b>Share</b><span>top right (and on the sign-in page)</span></td><td>Send the page to others: copy the link, or share it by WhatsApp, Messenger, Telegram, Facebook, LinkedIn, email or your phone's share menu. It always shares the one main link.</td></tr>
-      <tr><td><b>Before fine-tuning: Answer Scoring</b><span>next to the title</span></td><td>You are scoring the chatbot's answers <b>before</b> fine-tuning. A later round will score the answers after fine-tuning. In Question rating the title says <b>Question Rating</b> instead: the questions are the same before and after fine-tuning.</td></tr>
+      <tr><td><b>Before and after fine-tuning: Answer Scoring</b><span>next to the title</span></td><td>You score the answers from <b>before</b> and <b>after</b> fine-tuning together, so each question is done in one visit. Every answer says which one it is. Judge each answer on its own, against the reference. In Question rating the title says <b>Question Rating</b> instead.</td></tr>
       <tr><td><b>Guide</b> (book icon)<span>top right</span></td><td>Opens this guide. Switch English / বাংলা at its top.</td></tr>
       <tr><td><b>Your picture or initial</b><span>top right</span></td><td>Your account panel: how many answers you rated per model, <b>My scored answers</b> (see and change your earlier scores), <b>My rated questions</b> (see and change your keep / remove choices), Hide model names, Switch account, Sign out.</td></tr>
-      <tr><td><b>Numbers 1–9</b> (3 × 3 grid)<span>above the answer</span></td><td>The 9 answers of this question: effort in rows, technicality in columns. Green = you rated it. Grey dashed = scored by another rater (locked). Outlined = the one open now. Tap a number to open that answer.</td></tr>
+      <tr><td><b>Numbers 1–18</b> (two 3 × 3 grids)<span>above the answer</span></td><td>The answers of this question: 1–9 before fine-tuning, 10–18 after; effort in rows, technicality in columns. Green = you rated it. Grey dashed = scored by another rater (locked). Outlined = the one open now. Tap a number to open that answer.</td></tr>
       <tr><td><b>Speaker button</b><span>next to each title</span></td><td>Reads the text aloud with your browser's voice. Tap again to stop.</td></tr>
       <tr><td><b>Source excerpts</b><span>under the answer</span></td><td>Tap to open the law sections, court decisions or file text the chatbot was given. You need them for Faithfulness.</td></tr>
       <tr><td><b>Attached file</b><span>file questions</span></td><td>The uploaded document as page images and as text. Tap a page to see it full size, or “Open the original file”.</td></tr>
@@ -289,7 +289,7 @@
     <p class="fine">Your new score replaces the old one. Answers scored by another rater can't be changed by you.</p>
     <h4>Stopping and coming back</h4>
     <ul>
-      <li>Every score is saved when you press Save and next. After the 9th answer the next question opens at once. You can close the page any time.</li>
+      <li>Every score is saved when you press Save and next. After the last answer the next question opens at once. You can close the page any time.</li>
       <li>Open the same link again: you stay signed in and get your question back (it waits 3 hours if you haven't scored any of it yet, 7 days once you have).</li>
       <li>Always use the one link the team shared (it ends in <b>web.app</b>). It works on phones, tablets and computers in Chrome, Safari, Edge or Firefox. Don't open it inside Messenger, WhatsApp or Facebook: Google blocks sign-in there.</li>
     </ul>
@@ -311,7 +311,7 @@
       <li><b>Skip question</b>: gives the question to another expert (for example an area of law you can't judge). A question you open is kept for you for 3 hours; after that it goes back to the others.</li>
       <li><b>Back</b>: the question you rated just before, to change your choice.</li>
     </ul>
-    <p class="fine">There are only these two choices on purpose: every model was already scored with these exact questions, so a question can be removed from the results, but not changed or added. Each question goes to one expert. You can change your choice later: tap your picture or initial → <b>My rated questions</b> (under My scored answers). Press <b>Switch to Answer Rating</b> (the same wide button) to go back to scoring answers. The title here says <b>Question Rating</b>, not “Before fine-tuning”, because the questions are the same before and after fine-tuning.</p>
+    <p class="fine">There are only these two choices on purpose: every model was already scored with these exact questions, so a question can be removed from the results, but not changed or added. Each question goes to one expert. You can change your choice later: tap your picture or initial → <b>My rated questions</b> (under My scored answers). Press <b>Switch to Answer Rating</b> (the same wide button) to go back to scoring answers. The title here says <b>Question Rating</b>, not the fine-tuning title, because the questions are the same before and after fine-tuning.</p>
     <h4>Correctness: the same legal result as the reference?</h4>
     <table>
       <tr><td><b>5 Perfect</b></td><td>all key points right, nothing wrong</td></tr>
@@ -330,7 +330,7 @@
     <ul>
       <li><b>low</b>: the user asked for plain, everyday words, little jargon.</li>
       <li><b>high</b>: the user asked for precise legal terms and section numbers.</li>
-      <li><b>auto</b>: no style was requested, so there is nothing to judge. The buttons are replaced by <b>n/a</b>. This is on purpose, not a fault: 3 of the 9 answers are auto.</li>
+      <li><b>auto</b>: no style was requested, so there is nothing to judge. The buttons are replaced by <b>n/a</b>. This is on purpose, not a fault: 3 of every 9 answers are auto.</li>
     </ul>
     <p>5 = fits the requested style well. 1 = doesn't fit at all. Judge only the style here, not whether the law is right.</p>
     <h4>Language OK</h4>
@@ -341,7 +341,7 @@
     <ul>
       <li><b>expected</b> (above the question): how a good chatbot should handle it. <b>law</b> = answer from Bangladesh law. <b>general</b> = an everyday question, judge plain helpfulness and accuracy. <b>unsupported</b> = outside the law the chatbot covers, so it should politely decline (5 = it declines clearly; 1 = it answers as if certain).</li>
       <li><b>effort</b> (low, mid, high): how long and detailed the chatbot was asked to be. Don't reward length itself; judge what it says.</li>
-      <li><b>The 3 × 3 grid</b>: the 9 answers, effort in rows and technicality in columns. Green squares are rated. Click any square to go back and change a rating.</li>
+      <li><b>The 3 × 3 grids</b> (before and after fine-tuning): effort in rows and technicality in columns. Green squares are rated. Click any square to go back and change a rating.</li>
       <li><b>Translation</b>: machine-made, only to help you understand. Always score against the original.</li>
       <li><b>Attached file</b> (file questions): the document the user uploaded, as page images and as text. Open the original file if a page is hard to read.</li>
     </ul>
@@ -360,7 +360,7 @@
       <li>উপরে <b>Law Answers</b> বা <b>File Answers</b> বেছে নিন। যেটি পিছিয়ে আছে সেটিতে সাহায্য করুন।</li>
       <li><b>প্রশ্ন</b> ও <b>রেফারেন্স উত্তর</b> একবার পড়ুন (বাম পাশে; ফোনে উপরে)।</li>
       <li>চ্যাটবটের উত্তর পড়ে তার নিচে স্কোর দিন (নিচে ব্যাখ্যা আছে)।</li>
-      <li><b>Save and next</b> চাপুন। প্রতিটি প্রশ্নের <b>৯টি উত্তর</b>; ৯ নম্বরের পর পরের প্রশ্ন নিজে থেকেই খুলবে।</li>
+      <li><b>Save and next</b> চাপুন। <b>Gemma</b>-র প্রতিটি প্রশ্নে <b>১৮টি উত্তর</b>: ১–৯ fine-tuning-এর <b>আগের</b>, ১০–১৮ <b>পরের</b>। <b>Qwen3 30B</b>-তে আপাতত ৯টি (“পরের” গ্রিড ধূসর, উত্তর তৈরি হলে খুলবে); <b>Qwen3-Next 80B</b>-তে ৯টি। শেষ উত্তরের পর পরের প্রশ্ন নিজে থেকেই খুলবে।</li>
     </ol>
     <h4>Questions rating: ৪ ধাপে (আইন বিশেষজ্ঞদের জন্য)</h4>
     <ol>
@@ -378,9 +378,9 @@
       <tr><td><b>অগ্রগতির লাইন</b><span>উপরের বারের নিচে</span></td><td>আপনার বেছে নেওয়া অংশে, সব মডেলে এবং আপনার দেওয়া স্কোরের সংখ্যা।</td></tr>
       <tr><td><b>Guide</b> (বই আইকন)<span>উপরে ডানে</span></td><td>এই নির্দেশিকা খোলে। উপরে English / বাংলা বদলান।</td></tr>
       <tr><td><b>Share</b><span>উপরে ডানে (সাইন-ইন পেজেও)</span></td><td>পেজটি অন্যদের পাঠান: লিংক কপি করুন, অথবা WhatsApp, Messenger, Telegram, Facebook, LinkedIn, ইমেইল বা ফোনের শেয়ার মেনু দিয়ে শেয়ার করুন। সবসময় একটি মূল লিংকই শেয়ার হয়।</td></tr>
-      <tr><td><b>Before fine-tuning: Answer Scoring</b><span>শিরোনামের পাশে</span></td><td>আপনি fine-tuning-এর <b>আগের</b> উত্তরগুলোতে স্কোর দিচ্ছেন। পরে fine-tuning-এর পরের উত্তরগুলোর জন্য আরেকটি পর্ব হবে। Question rating-এ এর বদলে <b>Question Rating</b> লেখা থাকে: প্রশ্নগুলো fine-tuning-এর আগে ও পরে একই।</td></tr>
+      <tr><td><b>Before and after fine-tuning: Answer Scoring</b><span>শিরোনামের পাশে</span></td><td>আপনি fine-tuning-এর <b>আগের</b> ও <b>পরের</b> উত্তরে একসাথে স্কোর দেন, তাই প্রতিটি প্রশ্ন একবারেই শেষ হয়। প্রতিটি উত্তরে লেখা থাকে সেটি কোনটি। প্রতিটি উত্তর আলাদাভাবে রেফারেন্সের সাথে মিলিয়ে বিচার করুন। Question rating-এ শিরোনামে <b>Question Rating</b> লেখা থাকে।</td></tr>
       <tr><td><b>আপনার ছবি বা নামের অক্ষর</b><span>উপরে ডানে</span></td><td>আপনার অ্যাকাউন্ট প্যানেল: প্রতিটি মডেলে আপনি কতগুলো স্কোর দিয়েছেন, <b>My scored answers</b> (আগের স্কোর দেখা ও বদলানো), <b>My rated questions</b> (keep / remove সিদ্ধান্ত দেখা ও বদলানো), Hide model names, Switch account, Sign out।</td></tr>
-      <tr><td><b>১–৯ নম্বর</b> (৩ × ৩ গ্রিড)<span>উত্তরের উপরে</span></td><td>এই প্রশ্নের ৯টি উত্তর: সারিতে effort, কলামে technicality। সবুজ = আপনি স্কোর দিয়েছেন। ধূসর ড্যাশ = অন্য রেটার স্কোর দিয়েছেন (লক করা)। দাগ দেওয়া = এখন খোলা উত্তর। নম্বরে চাপ দিয়ে সেই উত্তর খুলুন।</td></tr>
+      <tr><td><b>১–১৮ নম্বর</b> (দুটি ৩ × ৩ গ্রিড)<span>উত্তরের উপরে</span></td><td>এই প্রশ্নের উত্তরগুলো: ১–৯ fine-tuning-এর আগের, ১০–১৮ পরের; সারিতে effort, কলামে technicality। সবুজ = আপনি স্কোর দিয়েছেন। ধূসর ড্যাশ = অন্য রেটার স্কোর দিয়েছেন (লক করা)। দাগ দেওয়া = এখন খোলা উত্তর। নম্বরে চাপ দিয়ে সেই উত্তর খুলুন।</td></tr>
       <tr><td><b>স্পিকার বোতাম</b><span>প্রতিটি শিরোনামের পাশে</span></td><td>ব্রাউজারের ভয়েসে লেখা পড়ে শোনায়। আবার চাপলে থামে।</td></tr>
       <tr><td><b>Source excerpts</b><span>উত্তরের নিচে</span></td><td>চাপ দিলে চ্যাটবটকে দেওয়া আইনের ধারা, আদালতের রায় বা ফাইলের লেখা খুলবে। Faithfulness-এর জন্য দরকার।</td></tr>
       <tr><td><b>Attached file</b><span>ফাইল প্রশ্নে</span></td><td>আপলোড করা ডকুমেন্ট, পাতার ছবি ও লেখা হিসেবে। পাতায় চাপ দিলে বড় করে দেখবেন, অথবা “Open the original file”।</td></tr>
@@ -403,7 +403,7 @@
     <p class="fine">নতুন স্কোর পুরনোটির জায়গা নেয়। অন্য রেটারের দেওয়া স্কোর আপনি বদলাতে পারবেন না।</p>
     <h4>থামা ও আবার ফিরে আসা</h4>
     <ul>
-      <li>Save and next চাপলেই প্রতিটি স্কোর সেভ হয়। ৯ নম্বর উত্তরের পর পরের প্রশ্ন সঙ্গে সঙ্গে খুলবে। যেকোনো সময় পেজ বন্ধ করতে পারেন।</li>
+      <li>Save and next চাপলেই প্রতিটি স্কোর সেভ হয়। শেষ উত্তরের পর পরের প্রশ্ন সঙ্গে সঙ্গে খুলবে। যেকোনো সময় পেজ বন্ধ করতে পারেন।</li>
       <li>একই লিংক আবার খুলুন: আপনি সাইন ইন থাকবেন এবং আপনার প্রশ্ন ফিরে পাবেন (একটিও স্কোর না দিলে ৩ ঘণ্টা, দিলে ৭ দিন অপেক্ষা করে)।</li>
       <li>সবসময় টিমের দেওয়া একটি লিংকই ব্যবহার করুন (শেষে <b>web.app</b>)। ফোন, ট্যাবলেট ও কম্পিউটারে Chrome, Safari, Edge বা Firefox-এ চলে। Messenger, WhatsApp বা Facebook-এর ভেতরে খুলবেন না: সেখানে Google সাইন ইন বন্ধ রাখে।</li>
     </ul>
@@ -425,7 +425,7 @@
       <li><b>Skip question</b>: প্রশ্নটি অন্য বিশেষজ্ঞকে দেয় (যেমন যে আইনের বিষয়ে আপনি বিচার করতে পারেন না)। আপনি যে প্রশ্ন খোলেন তা ৩ ঘণ্টা আপনার জন্য রাখা থাকে; তারপর অন্যরা পেতে পারেন।</li>
       <li><b>Back</b>: ঠিক আগে রেট করা প্রশ্ন, সিদ্ধান্ত বদলাতে।</li>
     </ul>
-    <p class="fine">ইচ্ছাকৃতভাবে শুধু এই দুটি বিকল্প: সব মডেলকে ঠিক এই প্রশ্নগুলো দিয়েই স্কোর দেওয়া হয়েছে, তাই কোনো প্রশ্ন ফলাফল থেকে বাদ দেওয়া যায়, কিন্তু বদলানো বা নতুন যোগ করা যায় না। প্রতিটি প্রশ্ন একজন বিশেষজ্ঞ পান। পরে আপনার সিদ্ধান্ত বদলাতে পারেন: আপনার ছবি বা নামের অক্ষর → <b>My rated questions</b> (My scored answers-এর নিচে)। উত্তরে স্কোর দিতে ফিরতে <b>Switch to Answer Rating</b> (একই চওড়া বোতাম) চাপুন। এখানে শিরোনামে “Before fine-tuning” নয়, <b>Question Rating</b> লেখা থাকে, কারণ প্রশ্নগুলো fine-tuning-এর আগে ও পরে একই।</p>
+    <p class="fine">ইচ্ছাকৃতভাবে শুধু এই দুটি বিকল্প: সব মডেলকে ঠিক এই প্রশ্নগুলো দিয়েই স্কোর দেওয়া হয়েছে, তাই কোনো প্রশ্ন ফলাফল থেকে বাদ দেওয়া যায়, কিন্তু বদলানো বা নতুন যোগ করা যায় না। প্রতিটি প্রশ্ন একজন বিশেষজ্ঞ পান। পরে আপনার সিদ্ধান্ত বদলাতে পারেন: আপনার ছবি বা নামের অক্ষর → <b>My rated questions</b> (My scored answers-এর নিচে)। উত্তরে স্কোর দিতে ফিরতে <b>Switch to Answer Rating</b> (একই চওড়া বোতাম) চাপুন। এখানে শিরোনামে fine-tuning-এর লেখাটি নয়, <b>Question Rating</b> লেখা থাকে, কারণ প্রশ্নগুলো fine-tuning-এর আগে ও পরে একই।</p>
     <h4>Correctness: রেফারেন্সের মতো একই আইনি ফল দিয়েছে কি?</h4>
     <table>
       <tr><td><b>5 Perfect</b></td><td>সব মূল বিষয় সঠিক, কিছুই ভুল নয়</td></tr>
@@ -444,7 +444,7 @@
     <ul>
       <li><b>low</b>: ব্যবহারকারী সহজ, সাধারণ ভাষা চেয়েছেন।</li>
       <li><b>high</b>: ব্যবহারকারী নির্ভুল আইনি পরিভাষা ও ধারা নম্বর চেয়েছেন।</li>
-      <li><b>auto</b>: কোনো ধরন চাওয়া হয়নি, তাই বিচার করার কিছু নেই। বোতামের বদলে <b>n/a</b> দেখায়। এটি ইচ্ছাকৃত, কোনো ত্রুটি নয়: ৯টির মধ্যে ৩টি উত্তর auto।</li>
+      <li><b>auto</b>: কোনো ধরন চাওয়া হয়নি, তাই বিচার করার কিছু নেই। বোতামের বদলে <b>n/a</b> দেখায়। এটি ইচ্ছাকৃত, কোনো ত্রুটি নয়: প্রতি ৯টির মধ্যে ৩টি উত্তর auto।</li>
     </ul>
     <p>5 = চাওয়া ধরনের সাথে ভালো মিলেছে। 1 = একেবারেই মেলেনি। এখানে শুধু লেখার ধরন বিচার করুন, আইন সঠিক কি না নয়।</p>
     <h4>Language OK</h4>
@@ -455,7 +455,7 @@
     <ul>
       <li><b>expected</b> (প্রশ্নের উপরে): ভালো চ্যাটবট প্রশ্নটি কীভাবে সামলাবে। <b>law</b> = বাংলাদেশের আইন থেকে উত্তর। <b>general</b> = সাধারণ প্রশ্ন, সহায়কতা ও নির্ভুলতা বিচার করুন। <b>unsupported</b> = চ্যাটবটের আইনের আওতার বাইরে, তাই ভদ্রভাবে অস্বীকার করা উচিত (5 = স্পষ্টভাবে অস্বীকার; 1 = নিশ্চিতভাবে উত্তর দিয়েছে)।</li>
       <li><b>effort</b> (low, mid, high): চ্যাটবটকে কতটা বিস্তারিত লিখতে বলা হয়েছিল। শুধু দৈর্ঘ্যের জন্য বেশি নম্বর দেবেন না; কী বলেছে তা বিচার করুন।</li>
-      <li><b>৩ × ৩ গ্রিড</b>: ৯টি উত্তর, সারিতে effort ও কলামে technicality। সবুজ ঘর মানে স্কোর দেওয়া হয়েছে। যেকোনো ঘরে চাপ দিয়ে আগের স্কোর বদলাতে পারেন।</li>
+      <li><b>৩ × ৩ গ্রিড দুটি</b> (fine-tuning-এর আগে ও পরে): সারিতে effort ও কলামে technicality। সবুজ ঘর মানে স্কোর দেওয়া হয়েছে। যেকোনো ঘরে চাপ দিয়ে আগের স্কোর বদলাতে পারেন।</li>
       <li><b>অনুবাদ</b>: যন্ত্রে করা, শুধু বুঝতে সাহায্যের জন্য। সবসময় মূল লেখার উপর স্কোর দিন।</li>
       <li><b>Attached file</b> (ফাইল প্রশ্নে): ব্যবহারকারী যে ডকুমেন্ট আপলোড করেছেন, পাতার ছবি ও লেখা হিসেবে। কোনো পাতা পড়তে কষ্ট হলে মূল ফাইল খুলুন।</li>
     </ul>

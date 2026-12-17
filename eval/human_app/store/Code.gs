@@ -30,6 +30,12 @@ const TECHS = ['low', 'auto', 'high'];
 const BATCH = 400;                                       // rows per write
 const TIME_BUDGET_MS = 270000;                           // stop long jobs before Apps Script's 6-min limit
 const RUBRIC = 'j1';
+// 17 Dec: before and after fine-tuning are rated together. A queue row with after_row has 18 answers (9 before =
+// B0, keys 'B0|...'; 9 after = fine-tuned search + model, keys 'E3|...'). While any question has both halves, only
+// such questions are handed out, so nobody has to come back for the second half. false = hand out every question.
+const AFTER_ONLY = false;
+// Models whose after answers are still to come: the page shows their after grid greyed out (the 80B is not fine-tuned).
+const AFTER_PENDING = ['qwen3-30b'];
 
 const HEAD = {
   Questions: ['qid', 'rank', 'overlap', 'test', 'lang', 'domain', 'type', 'expected_route', 'file', 'history',
@@ -38,7 +44,7 @@ const HEAD = {
   Answers: ['key', 'qid', 'model', 'model_label', 'effort', 'technicality', 'route', 'corrected', 'reply',
             'sources', 'file'],
   Queue: ['bundle', 'qid', 'model', 'rank', 'need', 'answer_row', 'question_row', 'claim_rater', 'claim_time',
-          'rated', 'done_raters', 'skipped_by'],
+          'rated', 'done_raters', 'skipped_by', 'after_row'],
   Ratings: ['time', 'rater', 'key', 'bundle', 'qid', 'model', 'effort', 'technicality', 'correctness',
             'faithfulness', 'technicality_fit', 'language_ok', 'refused', 'note', 'second', 'rater_name', 'rubric'],
   Acks: ['time', 'rater', 'rater_name', 'version'],     // the legal-background acknowledgement on the sign-in page
@@ -92,6 +98,44 @@ function ratingRows() { return MEMO.ratings || (MEMO.ratings = rowsOf(tab('Ratin
 
 /** Clear the cross-request caches that depend on imported data (after an import or a new queue). */
 function clearDataCache() { CacheService.getScriptCache().removeAll(['qinfo2']); }
+
+/** The bundle's answer rows: the 9 before fine-tuning, then (when attached) the 9 after. */
+function answerRows(r) {
+  const sh = tab('Answers'), n = HEAD.Answers.length;
+  const before = sh.getRange(Number(r[Q.answer_row]), 1, 9, n).getValues();
+  return Number(r[Q.after_row]) ? before.concat(sh.getRange(Number(r[Q.after_row]), 1, 9, n).getValues()) : before;
+}
+function nAnswers(r) { return Number(r[Q.after_row]) ? 18 : 9; }
+function phaseOf(key) { return String(key).indexOf('E3|') === 0 ? 'after' : 'before'; }
+
+/** Point each queued bundle at its 9 after-fine-tuning rows. Writes only the after_row column, never claims or ratings. */
+function attachAfter() {
+  clearDataCache();
+  return withLock(() => {
+    const groups = {};
+    rowsOf(tab('Answers'), 6).forEach((r, i) => {
+      if (phaseOf(r[0]) !== 'after') return;
+      const b = r[1] + '|' + r[2];
+      const g = groups[b] || (groups[b] = { first: i + 2, n: 0, ok: true, combos: {} });
+      if (g.first + g.n !== i + 2) g.ok = false;
+      g.combos[r[4] + '/' + r[5]] = 1;
+      g.n++;
+    });
+    const sh = tab('Queue'), vals = rowsOf(sh, HEAD.Queue.length);
+    let attached = 0;
+    const bad = [];
+    const col = vals.map(r => {
+      if (r[Q.after_row]) return [String(r[Q.after_row])];
+      const g = groups[String(r[Q.bundle])];
+      if (!g) return [''];
+      if (!g.ok || g.n !== 9 || Object.keys(g.combos).length !== 9) { bad.push(String(r[Q.bundle])); return ['']; }
+      attached++;
+      return [String(g.first)];
+    });
+    if (col.length) sh.getRange(2, Q.after_row + 1, col.length, 1).setValues(col);
+    return { attached: attached, bad: bad, with_after: col.filter(x => x[0]).length };
+  });
+}
 
 function rowsOf(sh, ncols) {
   const n = sh.getLastRow() - 1;
@@ -264,6 +308,7 @@ function buildQueue() {
     });
     const groups = {};
     rowsOf(tab('Answers'), 3).forEach((r, i) => {
+      if (phaseOf(r[0]) === 'after') return;          // attached to the existing bundle by attachAfter()
       const b = r[1] + '|' + r[2];
       if (!groups[b]) groups[b] = { qid: String(r[1]), model: String(r[2]), first: i + 2, n: 0, contiguous: true };
       const g = groups[b];
@@ -276,7 +321,7 @@ function buildQueue() {
       const g = groups[b];
       const q = qinfo[g.qid];
       if (queued.has(b) || !q || g.n !== EFFORTS.length * TECHS.length || !g.contiguous) return;
-      rows.push([b, g.qid, g.model, q.rank, q.overlap ? 2 : 1, g.first, q.row, '', '', '', '', '']);
+      rows.push([b, g.qid, g.model, q.rank, q.overlap ? 2 : 1, g.first, q.row, '', '', '', '', '', '']);
     });
     rows.sort((a, b) => a[3] - b[3] || MODEL_ORDER.indexOf(a[2]) - MODEL_ORDER.indexOf(b[2]));
     if (rows.length) appendText(tab('Queue'), rows);
@@ -387,7 +432,7 @@ function doPost(e) {
                     import_rows: () => importRows(d.name, d.rows), build_queue: () => ({ added: buildQueue() }),
                     audit: () => auditModel(d.model), bench: () => bench(d.n), bench3: () => bench3(d.n),
                     // questions rating
-                    qbuild: () => ({ added: qBuild() }), qratings: exportQRatings, qprogress: () => qProgress('') };
+                    qbuild: () => ({ added: qBuild() }), attach_after: attachAfter, qratings: exportQRatings, qprogress: () => qProgress('') };
     if (req.action.indexOf('admin_') === 0) {
       if (req.secret !== API_SECRET) throw new Error('forbidden');
       const f = admin[req.action.slice(6)];
@@ -512,7 +557,7 @@ function abandonedKeys(bundle, done, u) {
 /** When a rater takes over a question: the answers already scored by unfinished raters (or by them) count as done. */
 function takeoverRated(r, u) {
   const done = list(r[Q.done_raters]);
-  const keys = tab('Answers').getRange(Number(r[Q.answer_row]), 1, 9, 1).getValues().map(x => String(x[0]));
+  const keys = answerRows(r).map(x => String(x[0]));
   const scored = abandonedKeys(r[Q.bundle], done, u), mine = myKeys(u, r[Q.bundle]);
   return keys.map((k, i) => (scored[k] || mine[k] ? String(i) : '')).filter(String).join(',');
 }
@@ -608,6 +653,7 @@ function getNext(u, section, filter) {
     if (!vals.length) return 0;
     const now = Date.now();
     let mine = -1, best = -1;
+    const hold = AFTER_ONLY && vals.some(r => Number(r[Q.after_row]));
     for (let i = 0; i < vals.length; i++) {
       const r = vals[i];
       if (!matches(qi[String(r[Q.qid])], section, want) || (wantModel !== 'all' && String(r[Q.model]) !== wantModel)) {
@@ -623,6 +669,7 @@ function getNext(u, section, filter) {
       const live = claimLive(r, now);
       if (live && r[Q.claim_rater] === u.id) { mine = i; break; }
       if (live || list(r[Q.skipped_by]).indexOf(u.id) >= 0) continue;
+      if (hold && !Number(r[Q.after_row])) continue;
       if (best < 0 || better(r, vals[best]) < 0) best = i;
     }
     const i = mine >= 0 ? mine : best;
@@ -679,8 +726,7 @@ function loadBundle(row, u) {
   const qrow = Number(qr[Q.question_row]);
   const q = objOf(HEAD.Questions, tab('Questions').getRange(qrow, 1, 1, HEAD.Questions.length).getValues()[0]);
   const tr = translationFor(qrow, q);
-  const ans = tab('Answers').getRange(Number(qr[Q.answer_row]), 1, 9, HEAD.Answers.length).getValues()
-    .map(r => objOf(HEAD.Answers, r));
+  const ans = answerRows(qr).map(r => objOf(HEAD.Answers, r));
   const ids = [];
   ans.forEach(a => JSON.parse(a.sources || '[]').forEach(s => { if (ids.indexOf(s.id) < 0) ids.push(s.id); }));
   const text = chunkTexts(ids);
@@ -692,6 +738,7 @@ function loadBundle(row, u) {
   const locked = abandonedKeys(qr[Q.bundle], list(qr[Q.done_raters]), u);
   return {
     row: row, bundle: qr[Q.bundle],
+    after_pending: !Number(qr[Q.after_row]) && AFTER_PENDING.indexOf(String(qr[Q.model])) >= 0,
     question: {
       qid: q.qid, lang: q.lang, domain: q.domain, type: q.type, expected_route: q.expected_route, file: q.file,
       history: q.history, question: q.question, reference: q.reference, file_truth: q.file_truth,
@@ -700,11 +747,12 @@ function loadBundle(row, u) {
     answers: ans.map(a => {
       const ex = excerpts(a, q, text);
       return {
-        key: a.key, model_label: a.model_label, effort: a.effort, technicality: a.technicality,
+        key: a.key, phase: phaseOf(a.key), model_label: a.model_label, effort: a.effort, technicality: a.technicality,
         route: a.route, reply: a.reply, excerpts: ex, has_excerpts: ex.length > 0, rating: mine[a.key] || null,
         locked: !mine[a.key] && !!locked[a.key],     // scored by a rater who left it unfinished: not scored again
       };
-    }).sort((x, y) => EFFORTS.indexOf(x.effort) - EFFORTS.indexOf(y.effort) ||
+    }).sort((x, y) => (x.phase === 'after') - (y.phase === 'after') ||
+                      EFFORTS.indexOf(x.effort) - EFFORTS.indexOf(y.effort) ||
                       TECHS.indexOf(x.technicality) - TECHS.indexOf(y.technicality)),
     progress: progressFor(u.id, false),
   };
@@ -752,7 +800,7 @@ function submit(u, row, bundle, rating) {
     const sh = tab('Queue');
     row = findRow(sh, row, bundle);
     const r = sh.getRange(row, 1, 1, HEAD.Queue.length).getValues()[0];
-    const ans = tab('Answers').getRange(Number(r[Q.answer_row]), 1, 9, HEAD.Answers.length).getValues();
+    const ans = answerRows(r);
     const idx = ans.findIndex(x => x[0] === rating.key);
     if (idx < 0) throw new Error('This answer is not part of the question.');
     const a = ans[idx];
@@ -785,7 +833,7 @@ function submit(u, row, bundle, rating) {
       const rated = new Set(list(r[Q.rated]));
       rated.add(String(idx));
       r[Q.rated] = Array.from(rated).join(',');
-      if (rated.size >= 9) {
+      if (rated.size >= ans.length) {
         doneBefore.push(u.id);
         r[Q.done_raters] = doneBefore.join(',');
         r[Q.claim_rater] = '';
@@ -830,10 +878,11 @@ function myRatings(u) {
     const t = r[0] instanceof Date ? r[0].toISOString() : String(r[0]);
     if (t > o.last) o.last = t;
   });
-  const qi = qinfo();
+  const qi = qinfo(), size = {};
+  rowsOf(tab('Queue'), HEAD.Queue.length).forEach(r => { size[String(r[Q.bundle])] = nAnswers(r); });
   return Object.keys(by).map(b => {
     const o = by[b], q = qi[o.qid] || {};
-    return { bundle: b, qid: o.qid, model: MODEL_LABEL[o.model] || o.model, rated: Object.keys(o.keys).length,
+    return { bundle: b, qid: o.qid, model: MODEL_LABEL[o.model] || o.model, rated: Object.keys(o.keys).length, total: size[b] || 9,
              last: o.last, section: q.sec || 'law', group: q.group || '', question: String(q.question || '').slice(0, 200) };
   }).sort((a, b) => (a.last < b.last ? 1 : -1));
 }
@@ -891,23 +940,28 @@ function progressFor(id, withRaters) {
   const qi = qinfoLite(), sec = {};
   Object.keys(qi).forEach(k => { sec[k] = qi[k].sec; });
   const per = {}, bySec = { law: { done: 0, total: 0 }, file: { done: 0, total: 0 } }, groups = {};
-  let done = 0;
+  let done = 0, all = 0;
+  const scored = {}, hold = AFTER_ONLY && vals.some(r => Number(r[Q.after_row])), open = {};
+  ratingRows().forEach(r => { (scored[String(r[3])] || (scored[String(r[3])] = {}))[String(r[2])] = 1; });
   vals.forEach(r => {
-    const m = String(r[Q.model]);
+    const m = String(r[Q.model]), n = nAnswers(r);
     per[m] = per[m] || { model: m, done: 0, total: 0 };
-    per[m].total += 9;
-    const d = list(r[Q.done_raters]).length > 0 ? 9 : list(r[Q.rated]).length;
+    per[m].total += n;
+    all += n;
+    if (!hold || n === 18) open[m] = 1;
+    const d = list(r[Q.done_raters]).length > 0
+      ? Math.min(n, Object.keys(scored[String(r[Q.bundle])] || {}).length) : list(r[Q.rated]).length;
     per[m].done += d;
     done += d;
     const x = bySec[sec[String(r[Q.qid])] === 'file' ? 'file' : 'law'];
-    x.total += 9;
+    x.total += n;
     x.done += d;
     const info = qi[String(r[Q.qid])];
     if (info) {
       // per group, per model, and per model+section+group (the page shows the rater's current choice)
       [info.sec + ':' + info.group, m + '|', m + '|' + info.sec, m + '|' + info.sec + ':' + info.group].forEach(k => {
         const g = groups[k] || (groups[k] = { done: 0, total: 0 });
-        g.total += 9; g.done += d;
+        g.total += n; g.done += d;
       });
     }
   });
@@ -922,14 +976,14 @@ function progressFor(id, withRaters) {
     counts[r[1]] = (counts[r[1]] || 0) + 1;
     if (r[1] === id) mineBy[String(r[5])] = (mineBy[String(r[5])] || 0) + 1;
   });
-  const total = vals.length * 9;
+  const total = all;
   const out = {
     done: done, total: total, pct: total ? Math.round(1000 * done / total) / 10 : 0, mine: counts[id] || 0,
     models: MODEL_ORDER.filter(m => per[m]).map(m => per[m]),
     sections: bySec,
     groups: groups,
     mineByModel: mineBy,
-    modelsIn: Object.keys(per),        // models whose answers are in the scoring page
+    modelsIn: Object.keys(open),       // models a rater can get now (with AFTER_ONLY: those with after answers)
   };
   if (withRaters) {
     out.raters = Object.keys(counts).sort((a, b) => counts[b] - counts[a])

@@ -1,59 +1,29 @@
-START PROMPT FOR PC A (this PC): 16 DEC (plan update first, then the Gemma judging; Sonnet works, Opus advisor)
-For: next session (16 Dec 2026)     Written: 15 Dec 2026, ~16:2x (ALL Gemma after-runs done; nothing judged)
-=====================================================================================
- 
+START PROMPT FOR PC A: NEXT SESSION AFTER 17 DEC (resume the Gemma judging; Sonnet works, Opus advisor)
+Written: 17 Dec 2026, ~14:00
+
 BEFORE YOU PASTE THE PROMPT
-0. On a NEW day (after a reboot or the next morning), first in a normal terminal:
-     sync; echo 3 | sudo tee /proc/sys/vm/drop_caches        (prints 3)
-1. cd ~/Desktop/Thesis-RAG && claude    (model split is in .claude/settings.local.json: Sonnet works, Opus advises)
+0. On a new day, first in a normal terminal:  sync; echo 3 | sudo tee /proc/sys/vm/drop_caches
+1. cd ~/Desktop/Thesis-RAG && claude
 2. Paste everything between the two lines below.
 
 -------------------------------------------------------------------------------------
-This is PC A (~/Desktop/Thesis-RAG, branch main). Use few tokens: short replies, targeted reads (grep / sed -n), no broad file dumps. Model split: Sonnet works, Opus only advises (before committing to a plan, on a stubborn error, final check); Haiku subagents only for big searches.
+This is PC A (~/Desktop/Thesis-RAG, branch main). Use few tokens: short replies, targeted reads. Model split: Sonnet works, Opus only advises; Haiku subagents only for big searches.
 
-Read CLAUDE.md, the top section of planning/NEXT_STEPS.md, the 15 Dec + 14 Dec entries of planning/THESIS_LOG_PC_A.md (newest first), finetune/README.md steps 8-9. Use only free, local tools. Do NOT git pull with autostash while answer runs write tracked eval/runs/ files (check git status/fetch first, before any run starts). README.md has an uncommitted edit of mine: leave it.
+Read CLAUDE.md, the top section of planning/NEXT_STEPS.md and the 17 Dec entries of planning/THESIS_LOG_PC_A.md. Free, local tools only. README.md has an uncommitted edit of mine: leave it.
 
-The chatbot is AinSutro; the name inside the system prompt stays "Ainkhoj" until the whole benchmark is finished: never change backend/src/bot.config.ts, eval/make_questions.py, prompts, answer.config.ts, router or retrieval code (frozen; check below).
+The name inside the system prompt stays "Ainkhoj" until the benchmark is finished; frozen code stays frozen (check: git diff baseline-v1 -- backend/src retrieval/*.py shows only the approved 24 Nov cut-off change + a comment in bot.config.ts).
 
-FIRST (short): check guards and safety, report, then step 1 (planning WITH me). No judging and no training before I say go:
-  - mem guard: bash benchmark/mem_guard.sh status ; temp guard: bash benchmark/temp_guard_autostart.sh status
-  - free GPU memory (finetune/.venv python: torch.cuda.mem_get_info()) >= ~100 GiB; nvidia-smi: only gnome-remote-desktop-daemon; no train.py; nothing else on the GPU; never answer and judge at the same time; no training today.
-  - Frozen-code check: the tag baseline-v1.1 does NOT exist. Use `git diff baseline-v1 -- backend/src retrieval/*.py`: it must show ONLY the approved 24 Nov cut-off change (answer.config caps, chat.service maxTokens option, llm.service finishReason, run-eval.ts) + a comment-only bot.config.ts edit; retrieval/*.py must be unchanged.
+FIRST: check the date, mem guard (bash benchmark/mem_guard.sh status), temp guard (bash benchmark/temp_guard_autostart.sh status), free GPU >= ~100 GiB, nothing else on the GPU, frozen-code check, git fetch (pull before the run starts). Report briefly. No system updates. No training without my explicit go.
 
-STEP 1: PLAN UPDATE WITH ME (talk first; change STATS_PLAN.md / NEXT_STEPS.md only after I decide). Agreed direction (14 Dec): the 80B judges ALL after-answers; humans re-score only H (the question + setting slots they rated before fine-tuning); Claude scores H too. Open questions:
-  - Which after-variant do humans rate against B0? (proposal: E3 = fine-tuned search + fine-tuned Gemma)
-  - How many questions / answers are in H (all rated ones or a sample)?
-  - Same raters before and after, list shuffled and unlabelled (blind)? (proposal: yes)
-  - Refusals reported separately? The scoring page needs the after-answers added.
+THEN, after my go: resume the Gemma judging:  cd eval/runs/logs && nohup setsid bash gemma-after-judge-17dec.sh >> gemma-after-judge-stdout.log 2>&1 &
+  - Done: E3 law 1,529 / 3,285. Left: 12,349 answers (rest of E3 law, E3 files, E3 file-only, E3 Banglish, E1, E2, N1), ~11 h = about 2 day sessions. Resumable. 80B context 131072 / Parallel 4 (the script checks). Reports only, NO compare.
+  - Never answer and judge at the same time. Stop ~16:15: the script first by its exact PID, then score.py, unload, stop the LM Studio server, log it.
 
-STEP 2 (only after my explicit go): GEMMA JUDGING with the 80B judge, ~10 h = ~1.5-2 day sessions, resumable.
-  - Runs (all answers complete and valid): runs/E1, runs/E2, runs/E3, runs/N1, each /gemma (--test data/test.jsonl) and /gemma-files (--test data/test_files.jsonl). 13,230 answers.
-  - No script exists yet for these 8 runs: copy eval/runs/logs/addon-judge-9dec.sh (it loads the 80B at context 131072 / Parallel 4, checks the context before each run, resumes) and change only the run list, the log name and the end text. Run from eval/: `python3 -u score.py judge <run> --test <file>`, then `score.py report`. Reports only, NO compare.
-  - Nothing else on the GPU; stop ~16:15-16:25: the script first by its exact PID, then score.py, check output, unload, log it.
+Also tell me: how much the raters have done (read-only: admin_progress), and PC C's state from its log (30B training was at step 619/796 on 15 Dec).
 
-80B (NO training without my explicit go; decision pending):
-  - User decision 13 Dec: the 80B is fine-tuned (STATS_PLAN.md §5 note written). Memory test PASSED 13 Dec: peak 55.0 GiB allocated / 76.5 reserved (cap 95), lowest MemAvailable 31 GB, 29.9 min per step on the longest batch, dev eval 34.5 min, GPU <= 67 C, board <= 77 C, no guard action.
-  - Full-run estimate ~100-165 h (15-25 day sessions, or ~4-7 days day+night). The Gemma after-runs are done, so this decision is now due: I decide whether/how to train (A day sessions, B day+night, C skip = 2 Dec plan). Ask me once, as part of the plan update.
-  - Training command when I say go: PYTHONUNBUFFERED=1 systemd-run --user --scope --unit=qwen80b-<date> -p MemoryMax=60G -p MemorySwapMax=0 finetune/.venv/bin/python finetune/train.py --config finetune/configs/qwen3-next-80b.json --answer-only-logits --gpu-cap-gib 95 (nohup setsid, log in eval/runs/logs/, PID from the scope's cgroup.procs, memwatch.sh + alert; STOP 16:25 via touch finetune/out/qwen3-next-80b-a3b-ft/STOP unless night runs are approved).
+Decided 17 Dec (do not reopen): humans rate before + after together, labelled; H = what they rate; Claude scores H and is not shown which is which; the 80B judges all after-answers; the 80B is not fine-tuned for now. Open: refusals reported separately?
 
-Later (order): Gemma judging (80B judge, ~10 h) -> 80B decision; PC C: 30B training (step 493/796 on 14 Dec, ~11 h left; check its log for newer) -> export on PC A -> GGUF back -> PC C 30B after-runs; copy finetune/out/bge-m3-ft + retrieval/chroma_db_ft to PC C (check finetune/out/*.sha256 right after copying, before any server start). Statistics only after all judging AND I say the human scoring is finished.
+Later: PC C finishes the 30B -> export on PC A -> GGUF back -> PC C 30B after-runs (needs finetune/out/bge-m3-ft + retrieval/chroma_db_ft on PC C; compare finetune/out/*.sha256 right after copying, before any server start) -> add qwen3-30b to AFTER in eval/human.py, `python3 human.py push-after`, drop it from AFTER_PENDING in eval/human_app/store/Code.gs -> 80B judges the 30B after-runs. Statistics only after all judging AND I say the human scoring is finished.
 
-Rules: give a time estimate before each long step; run everything in the background with a log; don't stop runs yourself except to protect the PC (memory/heat); when I say stop: stop the watcher first, then the run by its exact PID (never pgrep/pkill patterns), check output, log it. Log every change/action in planning/THESIS_LOG_PC_A.md (dated with `date`, newest first, append only); never edit PC B's/PC C's files. When I say "commit": git pull --rebase (not while runs write eval/runs/), commit/push PC A's files; never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json), the scoring page link, .claude/, eval/runs/logs/, eval/data/human/question_reviews.jsonl, finetune/models/, finetune/out/, retrieval/chroma_db_ft. Thesis: "Privacy Driven AI Protection: Safeguarding Sensitive Information in RAG Systems Using Multi-Layer Filtering" (fine-tuning AND privacy; planning/PRIVACY_PLAN.md). At the end of the day, update planning/TOMORROWS_PROMPT_PC_A.txt for the next session.
+Log every change in planning/THESIS_LOG_PC_A.md (dated with `date`, newest first, append only); never edit PC B's / PC C's files. When I say "commit": commit/push PC A's files; never commit secrets (Secret.gs, .clasp.json, .firebaserc, eval/data/human/api.json, eval/data/human/firebase.json, eval/expert_review/contacts.json), the scoring page link, .claude/, eval/runs/logs/, eval/data/human/question_reviews.jsonl, finetune/models/, finetune/out/, retrieval/chroma_db_ft. At the end of the day update planning/TOMORROWS_PROMPT_PC_A.txt.
 -------------------------------------------------------------------------------------
-
-STATE AT 15 DEC ~16:2x (newest; read first)
-- ALL Gemma after-runs DONE at 13:05: E1, E2, E3 = 3,969 answers each (law 3,285 + files 684), N1 = 1,323 (1,095 + 228). 0 errors, 0 bad, 0 duplicates, 0 saved cut answers. NOT judged. I said: planning and the rest on 16 Dec.
-- Refusals: E1 9, E3 9, E2 0, N1 0: all the same question (h-6f1fbb4425a0, EU GDPR fines), which is out of scope with expected_route 'unsupported', so refusing is CORRECT. This replaces the 13 Dec "finding" that the fine-tuned search loses answers.
-- Nothing running: models unloaded, LM Studio server + both retrieval servers stopped, GPU clean, mem guard + temp guard on.
-- The 15 Dec work (E1 rest, E1/gemma-files, N1, log, NEXT_STEPS, this prompt) is NOT committed unless git log shows a 15 Dec PC A commit.
-
-STATE AT 14 DEC ~16:3x (older)
-- 14 Dec: chain ran 12:04-16:2x. E2 law + files DONE; E1 law 3,171/3,285 (stopped at my request with ~4 min left; resumes exactly). Counts so far (unsupported refusals / cut answers redone longer): E3 law 9 / 2, E3 files 0 / 0, E2 law 0 / 2, E2 files 0 / 1, E1 law 8 / 0. 0 saved cut answers, 0 bad, 0 duplicates.
-- Everything stopped by exact PID (chain 97059 + subshell, node run-eval), LM Studio models unloaded + server stopped, both retrieval servers stopped, GPU clean (desktop daemon only). Mem guard + temp guard still on.
-- PLAN TALK 14 Dec (NOT recorded in STATS_PLAN yet, "update the plan tomorrow"): H = answers the humans rate before fine-tuning (by question + setting). After fine-tuning: 80B judges ALL after-answers (as planned), humans re-score ONLY the H slots, Claude scores H too. Proposed (not decided): blind shuffled before/after list, humans rate E3 vs B0 only, maybe a sample, same raters, report refusals separately. User will update the plan on 15 Dec: ask him first; change NOTHING in STATS_PLAN/NEXT_STEPS until he says.
-- 80B training decision still pending (decide after the Gemma after-runs; PC C 30B at step 380/796).
-
-STATE AT 13 DEC ~16:3x (older)
-- E3 (law + files) finished; E2 law 258/3,285; chain stopped 16:16 at my request. Nothing running; GPU free; LM Studio models unloaded and server stopped; both retrieval servers stopped; mem guard + temp guard on.
-- 13 Dec decisions: 80B IS fine-tuned (STATS_PLAN §5); memory test PASSED (peak 55 GiB, ~30 min/step, est. 100-165 h); I decide after the Gemma after-runs whether/how to train.
-- Committed and pushed 13 Dec evening (README.md edit of mine left uncommitted).

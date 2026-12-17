@@ -8,6 +8,7 @@ For every answer the store returns MD5 fingerprints of the reply and of the exce
 excerpts built exactly as score.py excerpts_for builds them for the judge. It also checks the questions and that
 every queue entry points at its own question and its own 9 answers. Expected: "TOTAL PROBLEMS: 0".
 """
+import os
 import csv, json, hashlib, sys, time
 from pathlib import Path
 MODELS_ARG = sys.argv[1:] or ['gemma', 'qwen3-30b']
@@ -39,7 +40,8 @@ total_bad = 0
 exp_overlap = sorted(r['qid'] for r in csv.DictReader(open('data/human/upload/questions.csv', encoding='utf-8')) if r['overlap'] == '1')
 for model in MODELS_ARG:
     t0 = time.time(); res = H.store_call('admin_audit', {'model': model}, timeout=600); got = res['answers']
-    rows = [json.loads(l) for run in (f'runs/B0/{model}', f'runs/B0/{model}-files') for l in open(f'{run}/answers.jsonl')]
+    rows = [json.loads(l) for v in ('B0', 'E3') for run in (f'runs/{v}/{model}', f'runs/{v}/{model}-files')
+            if os.path.exists(f'{run}/answers.jsonl') for l in open(f'{run}/answers.jsonl')]
     bad = {'missing': [], 'extra': [], 'reply': [], 'excerpts': [], 'count': []}
     keys = {r['key'] for r in rows}
     bad['extra'] = [k for k in got if k not in keys]

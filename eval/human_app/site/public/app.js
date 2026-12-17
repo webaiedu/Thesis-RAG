@@ -36,7 +36,7 @@ function fillModels() {
   const v = modelValue(), inn = modelsIn();
   $('modelSel').innerHTML = MODELS.map(([k, t]) => {
     const off = k !== 'all' && inn && inn.indexOf(k) < 0;
-    return `<option value="${k}"${k === v ? ' selected' : ''}${off ? ' disabled' : ''}>${esc(t)}${off ? ' (not in yet)' : ''}</option>`;
+    return `<option value="${k}"${k === v ? ' selected' : ''}${off ? ' disabled' : ''}>${esc(t)}${off ? ' (waiting for after fine-tuning answers)' : ''}</option>`;
   }).join('');
 }
 
@@ -309,24 +309,38 @@ async function renderQuestion() {
   }
 }
 
+const PHASE_NAME = { before: 'Before fine-tuning', after: 'After fine-tuning' };
+
 function grid() {
   const g = $('grid9');
-  let h = '<span></span>' + TECHS.map(t => `<span class="h">${t}</span>`).join('');
+  const phases = [...new Set(B.answers.map(a => a.phase || 'before'))];
+  let h = '';
+  phases.forEach(ph => {
+    if (phases.length > 1 || B.after_pending) h += `<span class="ph">${PHASE_NAME[ph]}</span>`;
+    h += '<span></span>' + TECHS.map(t => `<span class="h">${t}</span>`).join('');
   EFFORTS.forEach(e => {
     h += `<span class="h row">${e}</span>`;
     TECHS.forEach(t => {
-      const i = B.answers.findIndex(a => a.effort === e && a.technicality === t);
+      const i = B.answers.findIndex(a => (a.phase || 'before') === ph && a.effort === e && a.technicality === t);
       if (i < 0) { h += '<span></span>'; return; }
       const a = B.answers[i];
       h += `<button type="button" data-i="${i}" class="${a.rating ? 'done' : a.locked ? 'other' : ''} ${i === cur ? 'cur' : ''}" ` +
            `title="${a.locked ? 'Scored by another rater' : ''}" ` +
-           `aria-label="Answer ${i + 1}: effort ${e}, technicality ${t}${a.rating ? ', rated' : a.locked ? ', scored by another rater' : ''}" aria-current="${i === cur}">${i + 1}</button>`;
+           `aria-label="Answer ${i + 1}, ${PHASE_NAME[ph]}: effort ${e}, technicality ${t}${a.rating ? ', rated' : a.locked ? ', scored by another rater' : ''}" aria-current="${i === cur}">${i + 1}</button>`;
     });
   });
+  });
+  if (B.after_pending) {                       // this model's after answers are not ready: shown greyed out
+    h += `<span class="ph off">${PHASE_NAME.after} (not ready yet)</span><span></span>` + TECHS.map(t => `<span class="h">${t}</span>`).join('');
+    EFFORTS.forEach((e, row) => {
+      h += `<span class="h row">${e}</span>` + TECHS.map((t, col) =>
+        `<button type="button" class="soon" disabled title="After fine-tuning answer: not ready yet">${10 + row * 3 + col}</button>`).join('');
+    });
+  }
   g.innerHTML = `<span class="h row">effort</span><span class="h" style="grid-column: span 3">technicality</span>` + h;
-  g.querySelectorAll('button').forEach(b => b.onclick = () => show(Number(b.dataset.i)));
+  g.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => show(Number(b.dataset.i)));
   const done = B.answers.filter(a => a.rating).length;
-  $('now').innerHTML = `Answer <b>${cur + 1}</b> of 9 · ${done} rated`;
+  $('now').innerHTML = `Answer <b>${cur + 1}</b> of ${B.answers.length} · ${done} rated`;
   // Skip only before the first answer is scored (otherwise someone else would score the same answers again)
   $('skipBtn').classList.toggle('hidden', !!B.review || done > 0);
 }
@@ -346,7 +360,8 @@ function show(i) {
   if (TTS.btn && TTS.btn.dataset.say === 'answer') TTS.stop();
   cur = i;
   const a = B.answers[i], r = a.rating, showModel = !$('hideModel').checked;
-  $('ameta').innerHTML = [showModel ? ['model ', a.model_label] : null, ['effort ', a.effort], ['technicality ', a.technicality],
+  $('ameta').innerHTML = [B.after_pending || B.answers.some(x => x.phase === 'after') ? ['', PHASE_NAME[a.phase]] : null,
+                          showModel ? ['model ', a.model_label] : null, ['effort ', a.effort], ['technicality ', a.technicality],
                           a.route ? ['routed to ', a.route] : null]
     .filter(Boolean).map(([k, v]) => `<span>${esc(k)}<b>${esc(v)}</b></span>`).join('');
   $('answer').innerHTML = md(a.reply); langTag($('answer'), a.reply);
@@ -419,10 +434,10 @@ function modeLabels() {
   const q = MODE === 'questions';
   document.body.classList.toggle('qmode', q);
   // "Before fine-tuning" belongs to the answers only: the questions are the same before and after fine-tuning
-  const phase = q ? 'Question Rating' : 'Before fine-tuning: Answer Scoring';
+  const phase = q ? 'Question Rating' : 'Before and after fine-tuning: Answer Scoring';
   document.title = phase + ' | AinSutro Scoring Page';
   $('phase').textContent = phase;
-  $('phase').title = q ? 'Check each benchmark question: keep or remove' : 'These are the chatbot\'s answers before fine-tuning';
+  $('phase').title = q ? 'Check each benchmark question: keep or remove' : 'The chatbot\'s answers before and after fine-tuning';
   $('modeLbl').textContent = q ? 'Switch to Answer Rating' : 'Switch to Question Rating';
   $('modeSub').textContent = q ? 'Back to scoring the chatbot\'s answers' : 'Check if each question is good or should be removed';
   $('modeBtn').setAttribute('aria-label', q ? 'Switch to Answer rating: score the chatbot\'s answers'
@@ -673,7 +688,7 @@ function mineTree(list) {
     const when = m.last ? new Date(m.last).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
     return `<button type="button" class="mine-row" data-b="${esc(m.bundle)}">` +
       `<span class="q" lang="${isBangla(m.question) ? 'bn' : 'en'}">${esc(m.question)}</span>` +
-      `<span class="meta">${m.rated} of 9 scored · ${esc(when)}</span>` +
+      `<span class="meta">${m.rated} of ${m.total || 9} scored · ${esc(when)}</span>` +
       `<span class="edit">See and change my scores ›</span></button>`;
   };
   let h = `<p class="mine-total">You have scored <b>${answers}</b> answers in <b>${list.length}</b> question${list.length === 1 ? '' : 's'}.</p>`;
@@ -816,7 +831,7 @@ function wire() {
   $('rateForm').addEventListener('focusin', e => { if (e.target.type === 'radio') e.target.parentElement.classList.add('focus'); });
   $('rateForm').addEventListener('focusout', e => { if (e.target.type === 'radio') e.target.parentElement.classList.remove('focus'); });
   $('back').onclick = () => { if (cur > 0) show(cur - 1); };
-  $('skipBtn').onclick = () => { if (B && confirm('Give this whole question (all 9 answers) to someone else?')) next(api('skip', { row: B.row, bundle: B.bundle, section: SECTION, filter: filterObj() })); };
+  $('skipBtn').onclick = () => { if (B && confirm(`Give this whole question (all ${B.answers.length} answers) to someone else?`)) next(api('skip', { row: B.row, bundle: B.bundle, section: SECTION, filter: filterObj() })); };
   document.querySelectorAll('.controls .seg button').forEach(b => b.onclick = () => { if (SECTION === b.dataset.sec) return; pickSection(b.dataset.sec); next(); });
   $('guideBtn').onclick = () => guide(true);
   $('guideOk').onclick = () => guide(false);
